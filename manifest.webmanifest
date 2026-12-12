@@ -1,0 +1,16 @@
+{
+  "name": "Beaver.flow · Code Fauna",
+  "short_name": "Beaver.flow",
+  "description": "Engenharia de dados em 10 mundos, com o castor Beaver.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1EEE1",
+  "theme_color": "#29463F",
+  "icons": [
+    { "src": "img/icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icone-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
