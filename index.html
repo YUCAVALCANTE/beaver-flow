@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Beaver.flow · Code Fauna</title>
+<meta name="description" content="Beaver.flow: aprenda engenharia de dados construindo canais, reservatórios e estações com o castor Beaver. Gratuito, bilíngue e open source, parte da Code Fauna.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Beaver.flow · Build the flow.">
+<meta property="og:description" content="Engenharia de dados em 10 mundos: fontes, ETL, camadas, qualidade, orquestração, streaming, linhagem e custo. Gratuito e open source.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fontes/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/beaver.css">
+</head>
+<body>
+<a class="pular" href="#principal" data-t="pular">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-int">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna<span class="so-leitor" data-t="voltarLeitor"> (voltar ao ecossistema)</span></a>
+    <a class="marca" href="#inicio">
+      <img src="img/icone.svg" alt="" width="34" height="34">
+      <span><strong>Beaver.flow</strong><small data-t="marcaSub">engenharia de dados</small></span>
+    </a>
+    <nav class="menu" aria-label="Seções" data-t-aria="menuAria">
+      <a href="#ementa" data-t="navEmenta">Ementa</a>
+      <a href="#missao" data-t="navMissao">Como funciona</a>
+      <a href="#equipe" data-t="navEquipe">Equipe</a>
+    </nav>
+    <div class="controles">
+      <button type="button" class="b-pilula" id="b-idioma" aria-label="Mudar o idioma para inglês" data-t-aria="idiomaAria"><span aria-hidden="true" data-t="idiomaBotao">EN</span></button>
+      <button type="button" class="b-pilula" id="b-movimento" aria-pressed="false"><span class="ico-mov" aria-hidden="true"></span><span data-t="movimentoBotao">Pausar animações</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+
+  <section class="heroi" id="inicio" aria-labelledby="titulo">
+    <div class="heroi-texto">
+      <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-t="selo">Em construção · conheça a ementa</span></p>
+      <h1 id="titulo">Beaver<span class="ponto-flow">.flow</span></h1>
+      <p class="slogan">Build the flow.</p>
+      <p class="lead" data-t="lead">Uma comunidade ribeirinha precisa de canais, reservatórios e estações de tratamento para receber informações confiáveis. Com o castor Beaver, você constrói fluxos de dados que continuam funcionando quando chegam novos lotes ou uma estação falha.</p>
+      <div class="acoes">
+        <a class="b-principal" href="#ementa" data-t="verEmenta">Ver a ementa</a>
+        <a class="b-secundario" href="#missao" data-t="comoFunciona">Como funciona</a>
+      </div>
+      <ul class="fatos">
+        <li><strong>10</strong> <span data-t="fatoMundos">mundos</span></li>
+        <li><strong>4</strong> <span data-t="fatoAtos">atos</span></li>
+        <li><strong>PT · EN</strong> <span data-t="fatoIdiomas">bilíngue</span></li>
+        <li><strong>0</strong> <span data-t="fatoCusto">custo, sempre</span></li>
+      </ul>
+    </div>
+    <figure class="diorama" id="diorama">
+      <div class="diorama-palco" id="cena" role="img" aria-label="Diorama de um rio com estações de tratamento. Pacotes de dados descem o canal, passam pelas camadas Bronze, Silver e Gold e chegam à comunidade, enquanto o castor Beaver observa." data-t-aria="cenaAria"></div>
+      <figcaption class="legenda-cena" data-t="cenaLegenda">Arte conceitual. Os pacotes de dados passam por Bronze, Silver e Gold.</figcaption>
+    </figure>
+  </section>
+
+  <section class="faixa-proposito" aria-labelledby="t-proposito">
+    <div class="wrap">
+      <h2 id="t-proposito" class="titulo-secao" data-t="propTitulo">Terminar sem erro não é o mesmo que estar certo.</h2>
+      <p class="sub" data-t="propTexto">O Beaver.flow ensina a pensar em fluxos, dependências, qualidade, rastreabilidade e recuperação de falhas. Cada ideia vira uma peça do rio que você pode ver, montar e testar.</p>
+      <ul class="metaforas">
+        <li><span class="ico ico-agua" aria-hidden="true"></span><b data-t="metAgua">Água</b><span class="seta" aria-hidden="true">→</span><span data-t="metDados">dados</span></li>
+        <li><span class="ico ico-canal" aria-hidden="true"></span><b data-t="metCanais">Canais</b><span class="seta" aria-hidden="true">→</span><span>pipelines</span></li>
+        <li><span class="ico ico-reserva" aria-hidden="true"></span><b data-t="metReservatorios">Reservatórios</b><span class="seta" aria-hidden="true">→</span><span data-t="metArmazenamento">armazenamento</span></li>
+        <li><span class="ico ico-estacao" aria-hidden="true"></span><b data-t="metEstacoes">Estações</b><span class="seta" aria-hidden="true">→</span><span data-t="metTransformacao">transformação e controle</span></li>
+      </ul>
+      <p class="nota" data-t="metNota">Vazão e capacidade são analogias: linhas por segundo e bytes não são litros.</p>
+    </div>
+  </section>
+
+  <section class="ementa" id="ementa" aria-labelledby="t-ementa">
+    <div class="wrap">
+      <p class="sobretitulo" data-t="ementaSobre">Ementa</p>
+      <h2 id="t-ementa" class="titulo-secao" data-t="ementaTitulo">Da nascente à nuvem, em 10 mundos</h2>
+      <p class="sub" data-t="ementaSub">A jornada segue o rio em quatro atos. Toque em um mundo para ver a missão e o que mostra que você aprendeu.</p>
+      <div class="ementa-acoes">
+        <button type="button" class="b-secundario b-peq" id="b-abrir-todos" data-t="abrirTodos">Abrir todos</button>
+      </div>
+    </div>
+    <div class="rio-mapa" id="rio-mapa">
+      <svg class="rio-linha" id="rio-linha" aria-hidden="true" focusable="false"></svg>
+      <div class="atos" id="atos"></div>
+    </div>
+  </section>
+
+  <section class="missao" id="missao" aria-labelledby="t-missao">
+    <div class="wrap">
+      <p class="sobretitulo" data-t="missaoSobre">Como funciona</p>
+      <h2 id="t-missao" class="titulo-secao" data-t="missaoTitulo">Toda missão segue o fluxo</h2>
+      <p class="sub" data-t="missaoSub">Antes de ver o resultado, você registra uma previsão. Depois compara, explica e tenta de novo sem perder nada.</p>
+      <ol class="ciclo" id="ciclo"></ol>
+      <div class="cartoes-missao" id="missoes"></div>
+      <article class="projeto-final">
+        <div class="pf-ico" aria-hidden="true"></div>
+        <div>
+          <h3 data-t="pfTitulo">Projeto final</h3>
+          <p id="projeto-final"></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="equipe" id="equipe" aria-labelledby="t-equipe">
+    <div class="wrap">
+      <p class="sobretitulo" data-t="equipeSobre">Equipe do rio</p>
+      <h2 id="t-equipe" class="titulo-secao" data-t="equipeTitulo">Quem constrói o fluxo com você</h2>
+      <div class="personagens" id="personagens"></div>
+    </div>
+  </section>
+
+  <section class="principios" aria-labelledby="t-principios">
+    <div class="wrap">
+      <h2 id="t-principios" class="titulo-secao" data-t="princTitulo">Feito para aprender no seu ritmo</h2>
+      <ul class="lista-principios">
+        <li><b data-t="pr1t">Sem cronômetro</b><span data-t="pr1">Alertas de atraso e falha aparecem com rótulos, nunca como pressão de tempo.</span></li>
+        <li><b data-t="pr2t">Errar faz parte</b><span data-t="pr2">Pistas em três níveis, tentativas sem perder progresso e soluções alternativas aceitas.</span></li>
+        <li><b data-t="pr3t">Qualidade conta</b><span data-t="pr3">Não basta vazão: integridade e rastreabilidade são condições para concluir um mundo.</span></li>
+        <li><b data-t="pr4t">Acessível</b><span data-t="pr4">Modo de lista do pipeline, conexão de módulos pelo teclado e controle da animação da água.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trilha" aria-labelledby="t-trilha">
+    <div class="wrap trilha-int">
+      <div>
+        <h2 id="t-trilha" class="titulo-secao" data-t="trilhaTitulo">Parte da trilha de dados e IA</h2>
+        <p class="sub" data-t="trilhaTexto">Na Code Fauna, o Beaver.flow vem depois de análise e armazenamento, com Nautilus.math em paralelo.</p>
+      </div>
+      <p class="trilha-caminho"><span>Coral.py</span><span>Sepia.lab</span><span aria-hidden="true">→</span><span>Mole.sql</span><span aria-hidden="true">→</span><strong>Beaver.flow</strong></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-int">
+    <p><strong>Beaver.flow</strong> <span data-t="rodapeParte">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. <span data-t="rodapeSlogan">Different worlds. Different languages. One journey.</span></p>
+    <p class="pequeno"><span data-t="rodapeLicenca">Código sob AGPL-3.0 e conteúdo sob CC BY-NC-SA 4.0.</span> <a href="https://github.com/YUCAVALCANTE/beaver-flow" data-t="rodapeCodigo">Código no GitHub</a></p>
+  </div>
+</footer>
+
+<script src="js/textos.js"></script>
+<script src="js/ementa.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/pagina.js"></script>
+</body>
+</html>
