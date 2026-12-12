@@ -145,7 +145,7 @@
   /* ---------- como funciona ---------- */
   function montarMissao() {
     $("#ciclo").innerHTML = E.ciclo.map(function (c, i) {
-      return '<li class="etapa revelar"><span class="etapa-num"><span class="so-leitor">' + esc(t("etapa")) + " </span>0" + (i + 1) + '</span><span class="etapa-txt">' + esc(tx(c)) + "</span></li>";
+      return '<li class="etapa revelar"><span class="etapa-ico">' + A.icone(["agenda", "qualidade", "fluxo", "corredeira", "rastro"][i]) + '</span><span class="etapa-num"><span class="so-leitor">' + esc(t("etapa")) + " </span>0" + (i + 1) + '</span><span class="etapa-txt">' + esc(tx(c)) + "</span></li>";
     }).join("") + '<li class="ciclo-cano" aria-hidden="true"><span class="gota-cano g1"></span><span class="gota-cano g2"></span><span class="gota-cano g3"></span></li>';
     $("#missoes").innerHTML = E.missoes.map(function (m, i) {
       return '<article class="cartao-missao revelar"><p class="sobretitulo">' + esc(t("missaoReferencia")) + " " + (i + 1) + "</p><h3>" + esc(tx(m.nome)) + "</h3><p>" + esc(tx(m.texto)) + "</p></article>";
