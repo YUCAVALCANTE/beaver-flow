@@ -306,3 +306,7 @@ h1 { font-size: clamp(3rem, 7.4vw, 5.6rem); font-weight: 700; margin-top: 18px; 
 
 /* Telas de 320 px (auditoria de acessibilidade de 13/12/2026, WCAG 1.4.10): o topo quebra linha em vez de passar da tela. */
 @media (max-width: 380px) { .topo-int { flex-wrap: wrap; row-gap: 8px; padding-left: 16px; padding-right: 16px; } }
+/* O título do topo nunca força a página a rolar para o lado, mesmo com uma fonte reserva mais larga. */
+.heroi > * { min-width: 0; }
+h1 { overflow-wrap: break-word; }
+@media (max-width: 380px) { h1 { font-size: 2.6rem; } }
