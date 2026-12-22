@@ -1,0 +1,236 @@
+{
+ "id": "estacao-sobrecarregada",
+ "mundo": 8,
+ "quem": "reed",
+ "titulo": {
+  "pt": "A estação sobrecarregada",
+  "en": "The overloaded station"
+ },
+ "resumo": {
+  "pt": "Paralelismo e desequilíbrio: quando uma partição fica com quase tudo.",
+  "en": "Parallelism and skew: when one partition gets almost everything."
+ },
+ "seo": {
+  "slug": "desbalanceamento-de-dados-skew",
+  "titulo": {
+   "pt": "Desbalanceamento de dados (skew) em processamento paralelo: aula grátis",
+   "en": "Data skew in parallel processing: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda o que é processamento paralelo, por que uma partição sobrecarregada (skew) atrasa tudo e como escolher uma divisão equilibrada.",
+   "en": "Learn what parallel processing is, why an overloaded partition (skew) slows everything down and how to choose a balanced split."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Temos cinco estações trabalhando ao mesmo tempo, cada uma com uma parte do lote. Quatro terminam em um minuto. A quinta leva meia hora. Adivinha quanto demora o lote?",
+    "en": "We have five stations working at the same time, each with part of the batch. Four finish in a minute. The fifth takes half an hour. Guess how long the batch takes?"
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "O lote espera a mais lenta",
+    "en": "The batch waits for the slowest"
+   },
+   "texto": {
+    "pt": "Processar em paralelo é dividir o trabalho entre várias estações. O lote só termina quando a última estação acabar. Se a divisão deixa uma estação com quase tudo (desequilíbrio, ou \"skew\"), o paralelismo não ajuda. Dividir por um campo onde um valor domina, como o bairro onde mora quase todo mundo, causa isso.",
+    "en": "Processing in parallel means splitting the work among several stations. The batch only finishes when the last station is done. If the split leaves one station with almost everything (imbalance, or \"skew\"), parallelism doesn't help. Splitting by a field where one value dominates, like the neighbourhood where almost everyone lives, causes this."
+   },
+   "figura": [
+    {
+     "ico": "escala",
+     "t": {
+      "pt": "5 estações",
+      "en": "5 stations"
+     }
+    },
+    {
+     "ico": "corredeira",
+     "t": {
+      "pt": "1 sobrecarregada",
+      "en": "1 overloaded"
+     }
+    },
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "Todos esperam",
+      "en": "Everyone waits"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "previsao",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Quatro estações levam 1 minuto e a quinta leva 30 minutos, todas ao mesmo tempo. Em quantos minutos o lote termina?",
+    "en": "Four stations take 1 minute and the fifth takes 30 minutes, all at the same time. In how many minutes does the batch finish?"
+   },
+   "resposta": 30,
+   "fb": {
+    "pt": "O lote espera a estação mais lenta: 30 minutos, mesmo com quatro estações paradas à toa.",
+    "en": "The batch waits for the slowest station: 30 minutes, with four stations sitting idle."
+   },
+   "dicas": [
+    {
+     "pt": "Elas rodam juntas, não em fila.",
+     "en": "They run together, not in a line."
+    },
+    {
+     "pt": "O lote termina quando a última termina.",
+     "en": "The batch finishes when the last one does."
+    },
+    {
+     "pt": "30.",
+     "en": "30."
+    }
+   ]
+  },
+  {
+   "tipo": "particao",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "O lote tem 1.000 leituras e 5 estações. A Ilha concentra 800 leituras. Qual divisão deixa as estações equilibradas?",
+    "en": "The batch has 1,000 readings and 5 stations. The Island holds 800 readings. Which split keeps the stations balanced?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Uma estação por bairro (e duas vazias)",
+      "en": "One station per neighbourhood (and two empty)"
+     },
+     "cargas": [
+      800,
+      120,
+      80,
+      0,
+      0
+     ],
+     "ok": false,
+     "fb": {
+      "pt": "A estação da Ilha ficou com 800: o lote espera por ela.",
+      "en": "The Island station got 800: the batch waits for it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pelo final do id_leitura",
+      "en": "By the last digit of id_leitura"
+     },
+     "cargas": [
+      200,
+      199,
+      201,
+      200,
+      200
+     ],
+     "ok": true,
+     "fb": {
+      "pt": "Cada estação com cerca de 200: todas terminam juntas.",
+      "en": "Each station with about 200: all finish together."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tudo numa estação só",
+      "en": "Everything in one station"
+     },
+     "cargas": [
+      1000,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ok": false,
+     "fb": {
+      "pt": "Sem divisão não há paralelismo.",
+      "en": "No split, no parallelism."
+     }
+    }
+   ],
+   "fb": {
+    "pt": "Para dividir o trabalho, use um campo que espalha bem, mesmo que não seja o mais usado nas perguntas.",
+    "en": "To split work, use a field that spreads well, even if it isn't the one questions use most."
+   },
+   "dicas": [
+    {
+     "pt": "Procure a barra mais alta de cada opção.",
+     "en": "Look for the tallest bar in each option."
+    },
+    {
+     "pt": "Bairro tem um valor dominante.",
+     "en": "Neighbourhood has a dominant value."
+    },
+    {
+     "pt": "Pelo final do id_leitura.",
+     "en": "By the last digit of id_leitura."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Mais estações sempre deixam o lote mais rápido?",
+    "en": "Do more stations always make the batch faster?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: se a divisão for desequilibrada, a mais cheia continua segurando tudo",
+      "en": "No: if the split is unbalanced, the fullest one still holds everything up"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Primeiro equilibre, depois aumente.",
+      "en": "Right. Balance first, then scale up."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, sempre",
+      "en": "Yes, always"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dez estações com a Ilha numa só ainda esperam os 800.",
+      "en": "Ten stations with the Island in one still wait for the 800."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, desde que sejam caras",
+      "en": "Yes, as long as they're expensive"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Preço não resolve desequilíbrio.",
+      "en": "Price doesn't fix imbalance."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O que segura o lote?",
+     "en": "What holds the batch up?"
+    },
+    {
+     "pt": "A estação mais cheia.",
+     "en": "The fullest station."
+    },
+    {
+     "pt": "Não, sem equilíbrio não adianta.",
+     "en": "No, without balance it doesn't help."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

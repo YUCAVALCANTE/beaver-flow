@@ -1,0 +1,192 @@
+{
+ "atos": [
+  {
+   "id": "nascente",
+   "n": "01",
+   "nome": {
+    "pt": "Nascente",
+    "en": "Headwaters"
+   }
+  },
+  {
+   "id": "tratamento",
+   "n": "02",
+   "nome": {
+    "pt": "Tratamento",
+    "en": "Treatment"
+   }
+  },
+  {
+   "id": "expansao",
+   "n": "03",
+   "nome": {
+    "pt": "Expansão",
+    "en": "Expansion"
+   }
+  },
+  {
+   "id": "resiliencia",
+   "n": "04",
+   "nome": {
+    "pt": "Resiliência",
+    "en": "Resilience"
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Source",
+   "icone": "fonte",
+   "ato": "nascente",
+   "competencia": {
+    "pt": "Origens, formatos e ingestão",
+    "en": "Sources, formats and ingestion"
+   },
+   "missoes": [
+    "de-onde-vem",
+    "duas-fontes"
+   ]
+  },
+  {
+   "n": 2,
+   "nome": "Flow",
+   "icone": "fluxo",
+   "ato": "nascente",
+   "competencia": {
+    "pt": "ETL e ELT",
+    "en": "ETL and ELT"
+   },
+   "missoes": [
+    "etl-ou-elt",
+    "ordem-das-pecas"
+   ]
+  },
+  {
+   "n": 3,
+   "nome": "Reservoir",
+   "icone": "reservatorio",
+   "ato": "tratamento",
+   "competencia": {
+    "pt": "Warehouse, lake e lakehouse",
+    "en": "Warehouse, lake and lakehouse"
+   },
+   "missoes": [
+    "tres-reservatorios",
+    "escolher-reservatorio"
+   ]
+  },
+  {
+   "n": 4,
+   "nome": "Layers",
+   "icone": "camadas",
+   "ato": "tratamento",
+   "competencia": {
+    "pt": "Bronze, Silver e Gold",
+    "en": "Bronze, Silver and Gold"
+   },
+   "missoes": [
+    "tres-camadas",
+    "rastrear-indicador"
+   ]
+  },
+  {
+   "n": 5,
+   "nome": "Quality",
+   "icone": "qualidade",
+   "ato": "tratamento",
+   "competencia": {
+    "pt": "Contratos, nulos e duplicidades",
+    "en": "Contracts, nulls and duplicates"
+   },
+   "missoes": [
+    "cheia-de-registros",
+    "contrato-do-lote"
+   ]
+  },
+  {
+   "n": 6,
+   "nome": "Schedule",
+   "icone": "agenda",
+   "ato": "expansao",
+   "competencia": {
+    "pt": "Dependências e orquestração",
+    "en": "Dependencies and orchestration"
+   },
+   "missoes": [
+    "ordem-das-tarefas",
+    "estacao-em-atraso"
+   ]
+  },
+  {
+   "n": 7,
+   "nome": "Rapids",
+   "icone": "corredeira",
+   "ato": "expansao",
+   "competencia": {
+    "pt": "Batch e streaming",
+    "en": "Batch and streaming"
+   },
+   "missoes": [
+    "lote-ou-correnteza",
+    "eventos-atrasados"
+   ]
+  },
+  {
+   "n": 8,
+   "nome": "Scale",
+   "icone": "escala",
+   "ato": "expansao",
+   "competencia": {
+    "pt": "Particionamento e processamento distribuído",
+    "en": "Partitioning and distributed processing"
+   },
+   "missoes": [
+    "particoes",
+    "estacao-sobrecarregada"
+   ]
+  },
+  {
+   "n": 9,
+   "nome": "Trace",
+   "icone": "rastro",
+   "ato": "resiliencia",
+   "competencia": {
+    "pt": "Lineage e observabilidade",
+    "en": "Lineage and observability"
+   },
+   "missoes": [
+    "indicador-mudou",
+    "observar-o-rio"
+   ]
+  },
+  {
+   "n": 10,
+   "nome": "Cloud",
+   "icone": "nuvem",
+   "ato": "resiliencia",
+   "competencia": {
+    "pt": "Capacidade, custo e governança",
+    "en": "Capacity, cost and governance"
+   },
+   "missoes": [
+    "frequencia-e-custo",
+    "governanca"
+   ]
+  },
+  {
+   "n": 11,
+   "nome": "Delta",
+   "icone": "rio",
+   "ato": "resiliencia",
+   "projeto": true,
+   "competencia": {
+    "pt": "Projeto final: o rio completo",
+    "en": "Final project: the whole river"
+   },
+   "missoes": [
+    "rio-completo"
+   ]
+  }
+ ]
+}

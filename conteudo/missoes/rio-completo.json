@@ -1,0 +1,610 @@
+{
+ "id": "rio-completo",
+ "mundo": 11,
+ "quem": "beaver",
+ "titulo": {
+  "pt": "O rio completo",
+  "en": "The whole river"
+ },
+ "resumo": {
+  "pt": "Projeto final: da nascente ao painel, com qualidade, ordem, linhagem e cuidado.",
+  "en": "Final project: from source to dashboard, with quality, order, lineage and care."
+ },
+ "seo": {
+  "slug": "projeto-final-pipeline-de-dados",
+  "titulo": {
+   "pt": "Projeto final: monte um pipeline de dados completo",
+   "en": "Final project: build a complete data pipeline"
+  },
+  "descricao": {
+   "pt": "Monte um pipeline de dados completo, da ingestão de duas fontes ao indicador final, com padronização, deduplicação, testes de qualidade, orquestração e governança.",
+   "en": "Build a complete data pipeline, from ingesting two sources to the final indicator, with standardisation, deduplication, quality tests, orchestration and governance."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "beaver",
+   "texto": {
+    "pt": "Chegou a hora. A associação quer o consumo por bairro, confiável, todo dia. Você já conhece cada peça do rio. Agora é montar ele inteiro.",
+    "en": "It's time. The association wants usage by neighbourhood, reliable, every day. You already know every piece of the river. Now build the whole thing."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "beaver",
+   "titulo": {
+    "pt": "O que a comunidade pediu",
+    "en": "What the community asked for"
+   },
+   "texto": {
+    "pt": "Duas fontes (os medidores e o medidor da Ilha), datas misturadas, um reenvio, uma leitura negativa e uma casa que não existe. Entrega: o total de litros por bairro do dia 2026-03-01, com os problemas separados e explicáveis.",
+    "en": "Two sources (the meters and the Island meter), mixed dates, a resend, a negative reading and a house that doesn't exist. Deliverable: total litres per neighbourhood for 2026-03-01, with problems set aside and explainable."
+   },
+   "figura": [
+    {
+     "ico": "fonte",
+     "t": {
+      "pt": "Duas fontes",
+      "en": "Two sources"
+     }
+    },
+    {
+     "ico": "qualidade",
+     "t": {
+      "pt": "Qualidade",
+      "en": "Quality"
+     }
+    },
+    {
+     "ico": "soma",
+     "t": {
+      "pt": "Consumo por bairro",
+      "en": "Usage by neighbourhood"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "beaver",
+   "pedido": {
+    "pt": "Primeiro o Bronze para o Silver: junte as duas fontes no mesmo formato (leitura, casa, data, litros), com datas padronizadas e sem cópias.",
+    "en": "First Bronze to Silver: bring both sources into the same shape (reading, house, date, litres), with standardised dates and no copies."
+   },
+   "fontes": {
+    "medidores": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "01/03/2026",
+      "litros": 120
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "01/03/2026",
+      "litros": 150
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": -10
+     },
+     {
+      "id_leitura": "L8",
+      "id_casa": "C9",
+      "data": "2026-03-01",
+      "litros": 70
+     }
+    ],
+    "ilha": [
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "01/03/2026",
+      "litros": 200,
+      "bateria": "80%"
+     },
+     {
+      "id_leitura": "L6",
+      "id_casa": "C5",
+      "data": "01/03/2026",
+      "litros": 190,
+      "bateria": "78%"
+     }
+    ]
+   },
+   "inicio": "medidores",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Trazer as leituras da Ilha",
+      "en": "Bring in the Island readings"
+     },
+     "op": "unir",
+     "fonte": "ilha"
+    },
+    {
+     "nome": {
+      "pt": "Copiar leitura, casa, data e litros",
+      "en": "Copy reading, house, date and litres"
+     },
+     "op": "selecionar",
+     "colunas": [
+      "id_leitura",
+      "id_casa",
+      "data",
+      "litros"
+     ]
+    },
+    {
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "op": "padronizar_data",
+     "campo": "data"
+    },
+    {
+     "nome": {
+      "pt": "Tirar cópias pela leitura",
+      "en": "Remove copies by reading"
+     },
+     "op": "deduplicar",
+     "chave": [
+      "id_leitura"
+     ]
+    },
+    {
+     "nome": {
+      "pt": "Tirar cópias pela casa",
+      "en": "Remove copies by house"
+     },
+     "op": "deduplicar",
+     "chave": [
+      "id_casa"
+     ]
+    }
+   ],
+   "gabarito": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fb": {
+    "pt": "Sete leituras únicas, das duas fontes, no mesmo formato. A cópia de L2 ficou na caixa de cópias.",
+    "en": "Seven unique readings, from both sources, in the same shape. The L2 copy went to the copies box."
+   },
+   "dicas": [
+    {
+     "pt": "Quatro peças: trazer, formatar, padronizar, tirar cópias.",
+     "en": "Four pieces: bring in, shape, standardise, remove copies."
+    },
+    {
+     "pt": "A Ilha tem duas leituras da mesma casa, mas são leituras diferentes: a chave certa é a da leitura.",
+     "en": "The Island has two readings from the same house, but they're different readings: the right key is the reading's."
+    },
+    {
+     "pt": "Trazer a Ilha, Copiar as 4 colunas, Padronizar, Tirar cópias pela leitura.",
+     "en": "Bring in the Island, Copy the 4 columns, Standardise, Remove copies by reading."
+    }
+   ],
+   "prever": {
+    "pergunta": {
+     "pt": "Antes de rodar: quantas leituras devem sair?",
+     "en": "Before running: how many readings should come out?"
+    },
+    "campo": 7
+   }
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "beaver",
+   "pedido": {
+    "pt": "Agora a comporta e o Gold: só leituras com litros positivos e de casa cadastrada, somadas por bairro.",
+    "en": "Now the gate and Gold: only readings with positive litres and a registered house, summed by neighbourhood."
+   },
+   "fontes": {
+    "silver": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-01",
+      "litros": 150
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": -10
+     },
+     {
+      "id_leitura": "L8",
+      "id_casa": "C9",
+      "data": "2026-03-01",
+      "litros": 70
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "2026-03-01",
+      "litros": 200
+     },
+     {
+      "id_leitura": "L6",
+      "id_casa": "C5",
+      "data": "2026-03-01",
+      "litros": 190
+     }
+    ],
+    "cadastro": [
+     {
+      "id_casa": "C1",
+      "bairro": "Ribeira",
+      "moradores": 4
+     },
+     {
+      "id_casa": "C2",
+      "bairro": "Ribeira",
+      "moradores": 3
+     },
+     {
+      "id_casa": "C3",
+      "bairro": "Ponte",
+      "moradores": 5
+     },
+     {
+      "id_casa": "C4",
+      "bairro": "Ponte",
+      "moradores": 2
+     },
+     {
+      "id_casa": "C5",
+      "bairro": "Ilha",
+      "moradores": 6
+     }
+    ]
+   },
+   "inicio": "silver",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Regra: litros positivo",
+      "en": "Rule: positive litres"
+     },
+     "op": "validar",
+     "campo": "litros",
+     "regra": "positivo"
+    },
+    {
+     "nome": {
+      "pt": "Regra: casa existe no cadastro",
+      "en": "Rule: house exists in the house list"
+     },
+     "op": "juntar",
+     "fonte": "cadastro",
+     "chave": "id_casa",
+     "tipo": "inner"
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "bairro",
+     "campo": "litros",
+     "func": "soma"
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "id_casa",
+     "campo": "litros",
+     "func": "soma"
+    }
+   ],
+   "gabarito": [
+    0,
+    1,
+    2
+   ],
+   "fb": {
+    "pt": "Ribeira 210, Ponte 150, Ilha 390. Duas leituras rejeitadas, com motivo: L4 (negativa) e L8 (casa C9).",
+    "en": "Ribeira 210, Ponte 150, Island 390. Two readings rejected, with a reason: L4 (negative) and L8 (house C9)."
+   },
+   "dicas": [
+    {
+     "pt": "Duas regras e depois o indicador.",
+     "en": "Two rules, then the indicator."
+    },
+    {
+     "pt": "O indicador é por bairro, e o bairro vem do cadastro.",
+     "en": "The indicator is by neighbourhood, and the neighbourhood comes from the house list."
+    },
+    {
+     "pt": "Litros positivo, Casa existe, Somar por bairro.",
+     "en": "Positive litres, House exists, Sum by neighbourhood."
+    }
+   ],
+   "prever": {
+    "pergunta": {
+     "pt": "Antes de rodar: quantas leituras vão para os rejeitados?",
+     "en": "Before running: how many readings go to the rejects?"
+    },
+    "campo": 2
+   }
+  },
+  {
+   "tipo": "dag",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Organize a rotina diária do rio completo para o orquestrador.",
+    "en": "Arrange the whole river's daily routine for the orchestrator."
+   },
+   "tarefas": [
+    {
+     "id": "med",
+     "nome": {
+      "pt": "Ler os medidores",
+      "en": "Read the meters"
+     },
+     "deps": []
+    },
+    {
+     "id": "ilha",
+     "nome": {
+      "pt": "Ler o medidor da Ilha",
+      "en": "Read the Island meter"
+     },
+     "deps": []
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Ler o cadastro",
+      "en": "Read the house list"
+     },
+     "deps": []
+    },
+    {
+     "id": "sil",
+     "nome": {
+      "pt": "Montar o Silver",
+      "en": "Build Silver"
+     },
+     "deps": [
+      "med",
+      "ilha"
+     ]
+    },
+    {
+     "id": "com",
+     "nome": {
+      "pt": "Passar pela comporta",
+      "en": "Run through the gate"
+     },
+     "deps": [
+      "sil",
+      "cad"
+     ]
+    },
+    {
+     "id": "gold",
+     "nome": {
+      "pt": "Somar por bairro",
+      "en": "Sum by neighbourhood"
+     },
+     "deps": [
+      "com"
+     ]
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Atualizar o painel",
+      "en": "Update the dashboard"
+     },
+     "deps": [
+      "gold"
+     ]
+    }
+   ],
+   "fb": {
+    "pt": "Rotina pronta: as três leituras podem rodar juntas, e o resto segue a correnteza.",
+    "en": "Routine ready: the three reads can run together, and the rest follows the current."
+   },
+   "dicas": [
+    {
+     "pt": "Comece pelas três leituras.",
+     "en": "Start with the three reads."
+    },
+    {
+     "pt": "A comporta precisa do Silver e do cadastro.",
+     "en": "The gate needs Silver and the house list."
+    },
+    {
+     "pt": "Leituras, Silver, Comporta, Somar, Painel.",
+     "en": "Reads, Silver, Gate, Sum, Dashboard."
+    }
+   ]
+  },
+  {
+   "tipo": "jusante",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Amanhã o medidor da Ilha falha. Marque o que precisa rodar de novo quando ele voltar.",
+    "en": "Tomorrow the Island meter fails. Mark what needs to run again when it comes back."
+   },
+   "tarefas": [
+    {
+     "id": "med",
+     "nome": {
+      "pt": "Ler os medidores",
+      "en": "Read the meters"
+     },
+     "deps": []
+    },
+    {
+     "id": "ilha",
+     "nome": {
+      "pt": "Ler o medidor da Ilha",
+      "en": "Read the Island meter"
+     },
+     "deps": []
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Ler o cadastro",
+      "en": "Read the house list"
+     },
+     "deps": []
+    },
+    {
+     "id": "sil",
+     "nome": {
+      "pt": "Montar o Silver",
+      "en": "Build Silver"
+     },
+     "deps": [
+      "med",
+      "ilha"
+     ]
+    },
+    {
+     "id": "com",
+     "nome": {
+      "pt": "Passar pela comporta",
+      "en": "Run through the gate"
+     },
+     "deps": [
+      "sil",
+      "cad"
+     ]
+    },
+    {
+     "id": "gold",
+     "nome": {
+      "pt": "Somar por bairro",
+      "en": "Sum by neighbourhood"
+     },
+     "deps": [
+      "com"
+     ]
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Atualizar o painel",
+      "en": "Update the dashboard"
+     },
+     "deps": [
+      "gold"
+     ]
+    }
+   ],
+   "falhou": "ilha",
+   "fb": {
+    "pt": "A Ilha e tudo o que vem depois dela. Os medidores e o cadastro não rodam de novo.",
+    "en": "The Island and everything after it. The meters and the house list don't rerun."
+   },
+   "dicas": [
+    {
+     "pt": "Siga as setas a partir da Ilha.",
+     "en": "Follow the arrows from the Island."
+    },
+    {
+     "pt": "Inclua a própria Ilha.",
+     "en": "Include the Island itself."
+    },
+    {
+     "pt": "Ilha, Silver, Comporta, Somar, Painel.",
+     "en": "Island, Silver, Gate, Sum, Dashboard."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Para fechar: a associação quer publicar o painel na praça. O que vai nele?",
+    "en": "To close: the association wants to put the dashboard up in the square. What goes on it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Consumo por bairro, a data da última atualização e quantas leituras foram rejeitadas",
+      "en": "Usage by neighbourhood, the last update date and how many readings were rejected"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Números úteis, honestos sobre o que ficou de fora, e sem expor nenhuma família.",
+      "en": "Right. Useful numbers, honest about what was left out, and exposing no family."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O consumo de cada casa com o nome do responsável",
+      "en": "Each house's usage with the responsible person's name"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso expõe as famílias: não vai para a praça.",
+      "en": "That exposes the families: it doesn't go in the square."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só o total do rio, sem data",
+      "en": "Only the river total, with no date"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem data, ninguém sabe se o número é de hoje ou do ano passado.",
+      "en": "Without a date, nobody knows if the number is from today or last year."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Útil, honesto e seguro.",
+     "en": "Useful, honest and safe."
+    },
+    {
+     "pt": "Frescor também se mostra.",
+     "en": "Freshness is shown too."
+    },
+    {
+     "pt": "Bairro, data e rejeitados.",
+     "en": "Neighbourhood, date and rejects."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

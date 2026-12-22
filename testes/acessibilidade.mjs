@@ -1,8 +1,9 @@
 // Auditoria automática de acessibilidade do Beaver.flow com axe-core (regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas).
-// Enquanto o jogo não é jogável, audita a página do curso (ementa) no Chromium: computador, celular emulado e
+// Audita todas as telas do jogo (início, mapa do rio, revisão, "Já sei um pouco", certificado e um passo de cada tipo
+// de missão, laboratórios incluídos), a ementa, as aulas e a página 404 no Chromium: computador, celular emulado e
 // tela de 320 px, temas claro e escuro, português e inglês. Confere também rolagem horizontal (reflow) e alvos de
-// toque menores que 24 px (links no meio do texto são exceção da WCAG 2.5.8). Quando o jogo ficar jogável, as telas
-// dele entram aqui. Não substitui teste com leitor de tela nem com pessoas. Detalhes em ACESSIBILIDADE.md.
+// toque menores que 24 px (links no meio do texto são exceção da WCAG 2.5.8). Não substitui teste com leitor de tela
+// nem com pessoas. Detalhes em ACESSIBILIDADE.md.
 //
 // Uso, com o site servido localmente (python -m http.server 8000):
 //   npm i --no-save playwright axe-core
@@ -37,15 +38,35 @@ async function novaPagina(b, opts) {
 const MODOS = [['computador', { viewport: { width: 1280, height: 900 } }], ['celular', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }]];
 const IDIOMA_EN = '#b-idioma';
 
-// Telas: a página em português e em inglês, nos temas claro e escuro, e a página de erro 404.
+// Progresso semeado: todas as ilhas liberadas e cada missão parada no passo que queremos ver.
+const PASSOS = {
+  'de-onde-vem': [0, 'fala'], 'tres-reservatorios': [1, 'ideia'], 'duas-fontes': [2, 'classificar'], 'etl-ou-elt': [2, 'ordenar'],
+  'ordem-das-pecas': [3, 'fluxo'], 'escolher-reservatorio': [2, 'cenario'], 'rastrear-indicador': [2, 'marcar'],
+  'cheia-de-registros': [2, 'previsao'], 'contrato-do-lote': [4, 'escolha'], 'ordem-das-tarefas': [3, 'dag'],
+  'estacao-em-atraso': [3, 'jusante'], 'estacao-sobrecarregada': [3, 'particao'], 'indicador-mudou': [2, 'linhagem'],
+};
+const SEMENTE = { v: 1, liberado: 11, missoes: Object.fromEntries(Object.entries(PASSOS).map(([id, [passo]]) => [id, { passo, etapas: {} }])) };
+const TELAS = [
+  ['#/', 'jogo: início'], ['#/mapa', 'jogo: mapa do rio'], ['#/revisao', 'jogo: revisão'], ['#/diagnostico', 'jogo: Já sei um pouco'],
+  ['#/certificado', 'jogo: certificado'],
+  ...Object.entries(PASSOS).map(([id, [, tipo]]) => [`#/missao/${id}`, `missão: passo ${tipo}`]),
+  ['ementa/', 'ementa'], ['aulas/', 'lista de aulas'], ['aulas/arquitetura-medalhao-bronze-silver-gold/', 'aula'], ['404.html', 'página 404'],
+];
 const b = await chromium.launch();
 for (const [modo, opts] of MODOS) for (const tema of ['light', 'dark']) {
   console.log(`\n== ${modo}, tema ${tema === 'light' ? 'claro' : 'escuro'}`);
   const p = await novaPagina(b, { ...opts, colorScheme: tema, locale: 'pt-BR' });
-  await p.goto(BASE); await p.waitForTimeout(900); await auditar(p, 'página (português)');
-  const idioma = p.locator(IDIOMA_EN + ':visible').first();
-  if (await idioma.count()) { await idioma.click(); await p.waitForTimeout(400); await auditar(p, 'página (inglês)'); }
-  await p.goto(BASE + '404.html'); await p.waitForTimeout(400); await auditar(p, 'página 404');
+  await p.addInitScript(s => { try { if (location.protocol.startsWith('http') && !sessionStorage.getItem('semeado')) { localStorage.setItem('beaver-flow:v1', s); sessionStorage.setItem('semeado', '1'); } } catch { /* about:blank */ } }, JSON.stringify(SEMENTE));
+  for (const [rota, nome] of TELAS) {
+    await p.goto('about:blank'); await p.goto(BASE + rota); await p.waitForTimeout(rota.startsWith('#') ? 900 : 400);
+    await auditar(p, nome);
+  }
+  // Inglês: a troca de idioma no jogo e na ementa.
+  for (const rota of ['#/', 'ementa/']) {
+    await p.goto('about:blank'); await p.goto(BASE + rota); await p.waitForTimeout(700);
+    const idioma = p.locator(IDIOMA_EN + ':visible').first();
+    if (await idioma.count()) { await idioma.click(); await p.waitForTimeout(500); await auditar(p, `${rota === '#/' ? 'jogo' : 'ementa'} (inglês)`); await idioma.click(); await p.waitForTimeout(300); }
+  }
   await p.context().close();
 }
 await b.close();

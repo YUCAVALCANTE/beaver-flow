@@ -1,0 +1,367 @@
+{
+ "id": "estacao-em-atraso",
+ "mundo": 6,
+ "quem": "reed",
+ "titulo": {
+  "pt": "A estação em atraso",
+  "en": "The late station"
+ },
+ "resumo": {
+  "pt": "Falhas, novas tentativas e reprocessar só o que fica a jusante.",
+  "en": "Failures, retries and reprocessing only what lies downstream."
+ },
+ "seo": {
+  "slug": "falhas-e-reprocessamento-de-pipelines",
+  "titulo": {
+   "pt": "Falhas e reprocessamento em pipelines de dados: aula grátis",
+   "en": "Failures and reprocessing in data pipelines: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda o que fazer quando uma tarefa de um pipeline falha: tentar de novo, achar o que depende dela e reprocessar só o necessário.",
+   "en": "Learn what to do when a pipeline task fails: retry, find what depends on it and reprocess only what is needed."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Hoje a estação \"Juntar o bairro\" falhou: o cadastro chegou atrasado. O painel está com o número de ontem. Calma: dá para consertar sem rodar tudo.",
+    "en": "Today the \"Join the neighbourhood\" station failed: the house list arrived late. The dashboard is showing yesterday's number. Don't worry: we can fix it without rerunning everything."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "A jusante da falha",
+    "en": "Downstream of the failure"
+   },
+   "texto": {
+    "pt": "Quando uma tarefa falha, tudo o que depende dela, direta ou indiretamente, fica parado ou desatualizado: isso é o que está a jusante. O que está a montante (antes) já rodou certo e não precisa rodar de novo. Muitas falhas são passageiras, então o orquestrador tenta de novo algumas vezes, com uma espera entre as tentativas.",
+    "en": "When a task fails, everything that depends on it, directly or indirectly, is stuck or out of date: that's what lies downstream. What's upstream (before) already ran correctly and doesn't need to run again. Many failures are temporary, so the orchestrator retries a few times, waiting between attempts."
+   },
+   "figura": [
+    {
+     "ico": "corredeira",
+     "t": {
+      "pt": "Falhou: Juntar",
+      "en": "Failed: Join"
+     }
+    },
+    {
+     "ico": "fluxo",
+     "t": {
+      "pt": "A jusante: Somar, Painel",
+      "en": "Downstream: Sum, Dashboard"
+     }
+    },
+    {
+     "ico": "agenda",
+     "t": {
+      "pt": "Tentar de novo",
+      "en": "Retry"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "O cadastro chegou atrasado e \"Juntar\" falhou. Qual a primeira reação de um bom orquestrador?",
+    "en": "The house list arrived late and \"Join\" failed. What's a good orchestrator's first reaction?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Esperar um pouco e tentar de novo, algumas vezes",
+      "en": "Wait a bit and retry, a few times"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Atraso é falha passageira: uma nova tentativa com espera costuma resolver.",
+      "en": "Right. A delay is a temporary failure: a retry after waiting usually solves it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apagar o painel",
+      "en": "Delete the dashboard"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O painel com o número de ontem é melhor do que nenhum, e não é a causa.",
+      "en": "A dashboard with yesterday's number is better than none, and it isn't the cause."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Rodar tudo de novo, sem parar, até dar certo",
+      "en": "Rerun everything nonstop until it works"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem espera e sem limite, isso só gasta e pode piorar.",
+      "en": "Without waiting or a limit, that just wastes resources and can make things worse."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "A falha é passageira ou permanente?",
+     "en": "Is the failure temporary or permanent?"
+    },
+    {
+     "pt": "Atraso costuma passar sozinho.",
+     "en": "Delays usually pass on their own."
+    },
+    {
+     "pt": "Esperar e tentar de novo, com limite.",
+     "en": "Wait and retry, with a limit."
+    }
+   ]
+  },
+  {
+   "tipo": "jusante",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "\"Juntar o bairro\" falhou. Marque tudo o que precisa rodar de novo depois de consertar.",
+    "en": "\"Join the neighbourhood\" failed. Mark everything that needs to run again after the fix."
+   },
+   "tarefas": [
+    {
+     "id": "ler",
+     "nome": {
+      "pt": "Ler os medidores",
+      "en": "Read the meters"
+     },
+     "deps": []
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Ler o cadastro",
+      "en": "Read the house list"
+     },
+     "deps": []
+    },
+    {
+     "id": "pad",
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "deps": [
+      "ler"
+     ]
+    },
+    {
+     "id": "jun",
+     "nome": {
+      "pt": "Juntar o bairro",
+      "en": "Join the neighbourhood"
+     },
+     "deps": [
+      "pad",
+      "cad"
+     ]
+    },
+    {
+     "id": "sum",
+     "nome": {
+      "pt": "Somar por bairro",
+      "en": "Sum by neighbourhood"
+     },
+     "deps": [
+      "jun"
+     ]
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Atualizar o painel",
+      "en": "Update the dashboard"
+     },
+     "deps": [
+      "sum"
+     ]
+    }
+   ],
+   "falhou": "jun",
+   "fb": {
+    "pt": "Juntar, Somar e o Painel. Ler e Padronizar já estavam certos e ficam como estão.",
+    "en": "Join, Sum and the Dashboard. Read and Standardise were already right and stay as they are."
+   },
+   "dicas": [
+    {
+     "pt": "Siga as setas a partir de Juntar.",
+     "en": "Follow the arrows from Join."
+    },
+    {
+     "pt": "Inclua a própria tarefa que falhou.",
+     "en": "Include the task that failed itself."
+    },
+    {
+     "pt": "Juntar, Somar, Atualizar o painel.",
+     "en": "Join, Sum, Update the dashboard."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Juntar rodou de novo. O que garante que a soma não conte as leituras de hoje duas vezes?",
+    "en": "Join ran again. What guarantees the sum won't count today's readings twice?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A tarefa substitui os dados do dia em vez de acrescentar por cima (é idempotente)",
+      "en": "The task replaces the day's data instead of appending on top (it's idempotent)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Reescrever a partição do dia faz a segunda rodada dar o mesmo resultado que a primeira.",
+      "en": "Right. Rewriting the day's partition makes the second run give the same result as the first."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Torcer para não ter rodado pela metade antes",
+      "en": "Hope it didn't half-run before"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Torcer não é engenharia. Se rodou pela metade, acrescentar por cima duplica.",
+      "en": "Hoping isn't engineering. If it half-ran, appending duplicates."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Rodar só uma vez por semana",
+      "en": "Only run once a week"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Menos rodadas não resolvem a duplicação, só a escondem.",
+      "en": "Fewer runs don't fix duplication, they just hide it."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Lembre a cheia de registros do mundo 05.",
+     "en": "Remember the flood of records from world 05."
+    },
+    {
+     "pt": "Rodar duas vezes precisa dar o mesmo que rodar uma.",
+     "en": "Running twice must give the same as running once."
+    },
+    {
+     "pt": "Substituir o dia: idempotência.",
+     "en": "Replace the day: idempotency."
+    }
+   ]
+  },
+  {
+   "tipo": "jusante",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Agora quem falhou foi \"Padronizar as datas\". Marque o que precisa rodar de novo.",
+    "en": "Now \"Standardise the dates\" failed. Mark what needs to run again."
+   },
+   "tarefas": [
+    {
+     "id": "ler",
+     "nome": {
+      "pt": "Ler os medidores",
+      "en": "Read the meters"
+     },
+     "deps": []
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Ler o cadastro",
+      "en": "Read the house list"
+     },
+     "deps": []
+    },
+    {
+     "id": "pad",
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "deps": [
+      "ler"
+     ]
+    },
+    {
+     "id": "jun",
+     "nome": {
+      "pt": "Juntar o bairro",
+      "en": "Join the neighbourhood"
+     },
+     "deps": [
+      "pad",
+      "cad"
+     ]
+    },
+    {
+     "id": "sum",
+     "nome": {
+      "pt": "Somar por bairro",
+      "en": "Sum by neighbourhood"
+     },
+     "deps": [
+      "jun"
+     ]
+    },
+    {
+     "id": "vaz",
+     "nome": {
+      "pt": "Calcular aviso de vazamento",
+      "en": "Compute leak alert"
+     },
+     "deps": [
+      "pad"
+     ]
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Atualizar o painel",
+      "en": "Update the dashboard"
+     },
+     "deps": [
+      "sum",
+      "vaz"
+     ]
+    }
+   ],
+   "falhou": "pad",
+   "fb": {
+    "pt": "Padronizar, Juntar, Somar, o Aviso e o Painel. As duas leituras do começo não mudam.",
+    "en": "Standardise, Join, Sum, the Alert and the Dashboard. The two reads at the start don't change."
+   },
+   "dicas": [
+    {
+     "pt": "Padronizar tem dois caminhos a jusante.",
+     "en": "Standardise has two downstream paths."
+    },
+    {
+     "pt": "Um vai por Juntar e Somar, o outro pelo Aviso; os dois chegam no Painel.",
+     "en": "One goes through Join and Sum, the other through the Alert; both reach the Dashboard."
+    },
+    {
+     "pt": "Tudo menos Ler os medidores e Ler o cadastro.",
+     "en": "Everything except Read the meters and Read the house list."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

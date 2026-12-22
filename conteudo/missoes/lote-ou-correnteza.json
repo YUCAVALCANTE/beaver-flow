@@ -1,0 +1,263 @@
+{
+ "id": "lote-ou-correnteza",
+ "mundo": 7,
+ "quem": "beaver",
+ "titulo": {
+  "pt": "Balde ou correnteza",
+  "en": "Bucket or current"
+ },
+ "resumo": {
+  "pt": "Processamento em lote e em fluxo contínuo (streaming): quando cada um vale a pena.",
+  "en": "Batch and stream processing: when each is worth it."
+ },
+ "seo": {
+  "slug": "batch-vs-streaming",
+  "titulo": {
+   "pt": "Batch ou streaming? Processamento de dados explicado: aula grátis",
+   "en": "Batch vs streaming data processing explained: free lesson"
+  },
+  "descricao": {
+   "pt": "Entenda do zero a diferença entre processar dados em lote (batch) e em fluxo contínuo (streaming), com casos para decidir qual usar.",
+   "en": "Understand from scratch the difference between batch and streaming data processing, with cases to decide which to use."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "beaver",
+   "texto": {
+    "pt": "Até agora a gente buscou água de balde em balde: um lote por dia. Mas o sensor de cheia não pode esperar o balde do dia seguinte.",
+    "en": "So far we've fetched water bucket by bucket: one batch a day. But the flood sensor can't wait for the next day's bucket."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "beaver",
+   "titulo": {
+    "pt": "Lote e correnteza",
+    "en": "Batch and current"
+   },
+   "texto": {
+    "pt": "No lote (batch), os dados se acumulam e são processados de tempos em tempos: de hora em hora, uma vez por dia. É simples e barato. No fluxo contínuo (streaming), cada evento é processado assim que chega, em segundos. É rápido, mas dá mais trabalho e custa mais. A pergunta é: quanto tempo a decisão pode esperar?",
+    "en": "In batch, data piles up and is processed every so often: hourly, once a day. It's simple and cheap. In streaming, each event is processed as soon as it arrives, within seconds. It's fast, but more work and more expensive. The question is: how long can the decision wait?"
+   },
+   "figura": [
+    {
+     "ico": "reservatorio",
+     "t": {
+      "pt": "Lote: de tempos em tempos",
+      "en": "Batch: every so often"
+     }
+    },
+    {
+     "ico": "corredeira",
+     "t": {
+      "pt": "Correnteza: a cada evento",
+      "en": "Stream: every event"
+     }
+    },
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "Quanto a decisão espera?",
+      "en": "How long can it wait?"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "classificar",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Lote ou correnteza? Pense em quanto tempo cada decisão pode esperar.",
+    "en": "Batch or stream? Think about how long each decision can wait."
+   },
+   "categorias": [
+    {
+     "id": "lote",
+     "nome": {
+      "pt": "Lote",
+      "en": "Batch"
+     }
+    },
+    {
+     "id": "stream",
+     "nome": {
+      "pt": "Correnteza",
+      "en": "Stream"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "Relatório mensal de consumo por bairro",
+      "en": "Monthly usage report by neighbourhood"
+     },
+     "cat": "lote"
+    },
+    {
+     "texto": {
+      "pt": "Alerta de cheia quando o rio sobe rápido",
+      "en": "Flood alert when the river rises fast"
+     },
+     "cat": "stream"
+    },
+    {
+     "texto": {
+      "pt": "Conta de água de cada casa, no fim do mês",
+      "en": "Each house's water bill, at month end"
+     },
+     "cat": "lote"
+    },
+    {
+     "texto": {
+      "pt": "Fechar a válvula quando um cano estoura",
+      "en": "Close the valve when a pipe bursts"
+     },
+     "cat": "stream"
+    },
+    {
+     "texto": {
+      "pt": "Painel da reunião semanal da associação",
+      "en": "Dashboard for the association's weekly meeting"
+     },
+     "cat": "lote"
+    }
+   ],
+   "fb": {
+    "pt": "Só vale a correnteza quando esperar custa caro: cheia e cano estourado. O resto vai bem em lote.",
+    "en": "Streaming is only worth it when waiting is costly: floods and burst pipes. The rest does fine in batch."
+   },
+   "dicas": [
+    {
+     "pt": "Se esperar uma hora, alguém sai prejudicado?",
+     "en": "If it waits an hour, does anyone get hurt?"
+    },
+    {
+     "pt": "Cheia e cano estourado não podem esperar.",
+     "en": "Floods and burst pipes can't wait."
+    },
+    {
+     "pt": "Correnteza: alerta de cheia, válvula. Lote: o resto.",
+     "en": "Stream: flood alert, valve. Batch: the rest."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Alguém propõe fazer TUDO em correnteza, \"porque é mais moderno\". O que você responde?",
+    "en": "Someone proposes doing EVERYTHING as a stream, \"because it's more modern\". What do you say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Correnteza custa mais e dá mais trabalho; só vale onde esperar é caro",
+      "en": "Streaming costs more and takes more work; it's only worth it where waiting is costly"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. A escolha é pela necessidade, não pela moda.",
+      "en": "Right. The choice follows the need, not the fashion."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ótima ideia, quanto mais rápido melhor",
+      "en": "Great idea, the faster the better"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um relatório mensal atualizado a cada segundo gasta muito e não muda nenhuma decisão.",
+      "en": "A monthly report updated every second costs a lot and changes no decision."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Correnteza não funciona para dados de água",
+      "en": "Streaming doesn't work for water data"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona sim: o alerta de cheia é um ótimo caso.",
+      "en": "It does: the flood alert is a great case."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O que se ganha e o que se paga?",
+     "en": "What do you gain and what do you pay?"
+    },
+    {
+     "pt": "A rapidez só importa se mudar a decisão.",
+     "en": "Speed only matters if it changes the decision."
+    },
+    {
+     "pt": "Só onde esperar é caro.",
+     "en": "Only where waiting is costly."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "O sensor do rio manda um evento por minuto. A defesa civil quer saber em até 1 minuto se o nível passou de 3 metros. E a prefeitura quer a média do mês. Qual montagem?",
+    "en": "The river sensor sends one event per minute. Civil defence wants to know within 1 minute if the level passed 3 metres. And the council wants the monthly average. Which setup?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Correnteza para o alerta e lote para a média do mês",
+      "en": "Stream for the alert and batch for the monthly average"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Os dois convivem: o mesmo dado alimenta um alerta rápido e um relatório barato.",
+      "en": "Right. Both live together: the same data feeds a fast alert and a cheap report."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Lote diário para os dois",
+      "en": "Daily batch for both"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O alerta chegaria um dia atrasado.",
+      "en": "The alert would arrive a day late."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Correnteza para os dois",
+      "en": "Stream for both"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A média do mês não precisa de segundos: pagaria caro à toa.",
+      "en": "The monthly average doesn't need seconds: it would cost a lot for nothing."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "São duas perguntas com urgências diferentes.",
+     "en": "They're two questions with different urgency."
+    },
+    {
+     "pt": "Cada uma pode ter a sua montagem.",
+     "en": "Each can have its own setup."
+    },
+    {
+     "pt": "Correnteza no alerta, lote na média.",
+     "en": "Stream for the alert, batch for the average."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "id": "observar-o-rio",
+ "mundo": 9,
+ "quem": "reed",
+ "titulo": {
+  "pt": "Observar o rio",
+  "en": "Watching the river"
+ },
+ "resumo": {
+  "pt": "Observabilidade: frescor, volume, esquema e valores, com alertas que ajudam.",
+  "en": "Observability: freshness, volume, schema and values, with alerts that help."
+ },
+ "seo": {
+  "slug": "observabilidade-de-dados",
+  "titulo": {
+   "pt": "Observabilidade de dados e alertas: aula grátis com exercícios",
+   "en": "Data observability and alerts: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda os sinais de saúde de um pipeline de dados (frescor, volume, esquema e valores) e como criar alertas úteis, sem barulho.",
+   "en": "Learn the health signals of a data pipeline (freshness, volume, schema and values) and how to create useful alerts without noise."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Descobrir o problema porque a diretoria levou um susto é tarde demais. O ideal é o rio avisar antes. Para isso, a gente observa quatro sinais.",
+    "en": "Finding the problem because the board got a fright is too late. Ideally the river warns us first. For that, we watch four signals."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "Quatro sinais de saúde",
+    "en": "Four health signals"
+   },
+   "texto": {
+    "pt": "Frescor: os dados chegaram na hora? Volume: chegou a quantidade de sempre? Esquema: as colunas são as mesmas? Valores: os números fazem sentido (sem litros negativos, sem bairro desconhecido)? Um bom alerta olha um desses sinais e avisa quem pode agir, sem tocar à toa.",
+    "en": "Freshness: did the data arrive on time? Volume: did the usual amount arrive? Schema: are the columns the same? Values: do the numbers make sense (no negative litres, no unknown neighbourhood)? A good alert watches one of these signals and warns someone who can act, without ringing for nothing."
+   },
+   "figura": [
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "Frescor",
+      "en": "Freshness"
+     }
+    },
+    {
+     "ico": "escala",
+     "t": {
+      "pt": "Volume",
+      "en": "Volume"
+     }
+    },
+    {
+     "ico": "tabela",
+     "t": {
+      "pt": "Esquema",
+      "en": "Schema"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "classificar",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Que sinal cada alerta está observando?",
+    "en": "Which signal is each alert watching?"
+   },
+   "categorias": [
+    {
+     "id": "frescor",
+     "nome": {
+      "pt": "Frescor",
+      "en": "Freshness"
+     }
+    },
+    {
+     "id": "volume",
+     "nome": {
+      "pt": "Volume",
+      "en": "Volume"
+     }
+    },
+    {
+     "id": "esquema",
+     "nome": {
+      "pt": "Esquema",
+      "en": "Schema"
+     }
+    },
+    {
+     "id": "valores",
+     "nome": {
+      "pt": "Valores",
+      "en": "Values"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "As leituras de hoje ainda não chegaram e já são 10h",
+      "en": "Today's readings haven't arrived and it's already 10 a.m."
+     },
+     "cat": "frescor"
+    },
+    {
+     "texto": {
+      "pt": "Chegaram 300 leituras; o normal é perto de 1.000",
+      "en": "300 readings arrived; normal is around 1,000"
+     },
+     "cat": "volume"
+    },
+    {
+     "texto": {
+      "pt": "A coluna \"litros\" virou \"volume_l\"",
+      "en": "The \"litros\" column became \"volume_l\""
+     },
+     "cat": "esquema"
+    },
+    {
+     "texto": {
+      "pt": "Uma casa marcou 90 mil litros num dia",
+      "en": "A house read 90,000 litres in one day"
+     },
+     "cat": "valores"
+    },
+    {
+     "texto": {
+      "pt": "O cadastro não é atualizado há 40 dias",
+      "en": "The house list hasn't been updated in 40 days"
+     },
+     "cat": "frescor"
+    }
+   ],
+   "fb": {
+    "pt": "Cada sinal pega um tipo de problema diferente; juntos, cobrem quase tudo.",
+    "en": "Each signal catches a different kind of problem; together they cover almost everything."
+   },
+   "dicas": [
+    {
+     "pt": "Pergunte: é sobre hora, quantidade, colunas ou números?",
+     "en": "Ask: is it about time, amount, columns or numbers?"
+    },
+    {
+     "pt": "\"Ainda não chegou\" e \"há 40 dias\" são sobre tempo.",
+     "en": "\"Hasn't arrived\" and \"40 days\" are about time."
+    },
+    {
+     "pt": "Frescor: 10h e 40 dias. Volume: 300. Esquema: volume_l. Valores: 90 mil.",
+     "en": "Freshness: 10 a.m. and 40 days. Volume: 300. Schema: volume_l. Values: 90,000."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "O alerta de volume dispara todo domingo, porque no domingo sempre chegam menos leituras. Ninguém mais olha os alertas. O que fazer?",
+    "en": "The volume alert fires every Sunday, because fewer readings always arrive on Sundays. Nobody looks at alerts anymore. What should you do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Comparar o domingo com outros domingos, para o alerta só tocar quando for estranho de verdade",
+      "en": "Compare Sunday with other Sundays, so the alert only rings when something is truly odd"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Alerta que toca à toa ensina todo mundo a ignorar, inclusive o alerta que importa.",
+      "en": "Right. An alert that rings for nothing teaches everyone to ignore it, including the one that matters."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Desligar o alerta de volume",
+      "en": "Turn off the volume alert"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí a Ilha pode sumir num dia de semana sem ninguém saber.",
+      "en": "Then the Island could vanish on a weekday without anyone knowing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mandar o alerta para mais gente",
+      "en": "Send the alert to more people"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mais gente ignorando o mesmo barulho não ajuda.",
+      "en": "More people ignoring the same noise doesn't help."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O problema é o alerta ou o domingo?",
+     "en": "Is the problem the alert or Sunday?"
+    },
+    {
+     "pt": "Domingo é normal; o alerta precisa saber disso.",
+     "en": "Sunday is normal; the alert needs to know that."
+    },
+    {
+     "pt": "Comparar com outros domingos.",
+     "en": "Compare with other Sundays."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Qual destes alertas teria pegado o problema do cadastro em minúsculas antes da diretoria?",
+    "en": "Which of these alerts would have caught the lowercase house list problem before the board?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "\"A junção com o cadastro perdeu mais de 5% das leituras\"",
+      "en": "\"The join with the house list lost more than 5% of readings\""
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. É um alerta de volume na etapa certa: teria tocado logo na primeira rodada.",
+      "en": "Right. It's a volume alert at the right step: it would have rung on the very first run."
+     }
+    },
+    {
+     "texto": {
+      "pt": "\"O painel foi aberto\"",
+      "en": "\"The dashboard was opened\""
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso não diz nada sobre a saúde dos dados.",
+      "en": "That says nothing about the data's health."
+     }
+    },
+    {
+     "texto": {
+      "pt": "\"As leituras chegaram depois das 10h\"",
+      "en": "\"Readings arrived after 10 a.m.\""
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As leituras chegaram na hora; o problema foi na junção.",
+      "en": "The readings arrived on time; the problem was in the join."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Onde as linhas sumiram?",
+     "en": "Where did the rows disappear?"
+    },
+    {
+     "pt": "Um alerta naquela etapa, olhando quantidade.",
+     "en": "An alert at that step, watching the amount."
+    },
+    {
+     "pt": "O da junção que perdeu mais de 5%.",
+     "en": "The one about the join losing more than 5%."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "id": "de-onde-vem",
+ "mundo": 1,
+ "quem": "beaver",
+ "titulo": {
+  "pt": "De onde vem a água",
+  "en": "Where the water comes from"
+ },
+ "resumo": {
+  "pt": "Fontes, registros e eventos, formatos e o que é ingestão.",
+  "en": "Sources, records and events, formats and what ingestion means."
+ },
+ "seo": {
+  "slug": "fontes-de-dados",
+  "titulo": {
+   "pt": "Fontes de dados e ingestão: aula grátis com exercícios",
+   "en": "Data sources and ingestion: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda do zero o que é uma fonte de dados, a diferença entre registros e eventos, formatos como CSV e JSON e o que é ingestão.",
+   "en": "Learn from scratch what a data source is, the difference between records and events, formats like CSV and JSON, and what ingestion means."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "beaver",
+   "texto": {
+    "pt": "Oi! Eu sou o Beaver. A comunidade do rio quer saber quanta água cada bairro usa, mas os números chegam de vários lugares e ninguém confia neles. Vamos construir o caminho dessa informação, peça por peça.",
+    "en": "Hi! I'm Beaver. The river community wants to know how much water each neighbourhood uses, but the numbers come from all over and nobody trusts them. Let's build the path for that information, piece by piece."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "beaver",
+   "titulo": {
+    "pt": "Toda água tem uma nascente",
+    "en": "All water has a source"
+   },
+   "texto": {
+    "pt": "Uma fonte de dados é o lugar onde o dado nasce: o medidor de cada casa, a planilha da associação, o aplicativo de avisos. Há dois tipos principais. Registros descrevem coisas que mudam pouco, como o cadastro das casas. Eventos contam algo que aconteceu num momento, como uma leitura do medidor às 8h. Ingestão é trazer esses dados para dentro do nosso sistema, sem mudar o conteúdo.",
+    "en": "A data source is where data is born: each house's meter, the association's spreadsheet, the alerts app. There are two main kinds. Records describe things that change little, like the list of houses. Events tell you something that happened at a moment, like a meter reading at 8 a.m. Ingestion means bringing that data into our system without changing its content."
+   },
+   "figura": [
+    {
+     "ico": "casa",
+     "t": {
+      "pt": "Cadastro das casas (registro)",
+      "en": "House list (record)"
+     }
+    },
+    {
+     "ico": "sensor",
+     "t": {
+      "pt": "Leitura do medidor (evento)",
+      "en": "Meter reading (event)"
+     }
+    },
+    {
+     "ico": "reservatorio",
+     "t": {
+      "pt": "Ingestão: entra como chegou",
+      "en": "Ingestion: in as it arrived"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "classificar",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Separe o que é registro e o que é evento.",
+    "en": "Sort what is a record and what is an event."
+   },
+   "categorias": [
+    {
+     "id": "registro",
+     "nome": {
+      "pt": "Registro: descreve algo que muda pouco",
+      "en": "Record: describes something that changes little"
+     }
+    },
+    {
+     "id": "evento",
+     "nome": {
+      "pt": "Evento: algo que aconteceu num momento",
+      "en": "Event: something that happened at a moment"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "A lista de casas com o bairro de cada uma",
+      "en": "The list of houses with each one's neighbourhood"
+     },
+     "cat": "registro"
+    },
+    {
+     "texto": {
+      "pt": "O medidor da casa C1 marcou 120 litros às 8h",
+      "en": "House C1's meter read 120 litres at 8 a.m."
+     },
+     "cat": "evento"
+    },
+    {
+     "texto": {
+      "pt": "O sensor do rio mandou um aviso de cheia",
+      "en": "The river sensor sent a flood alert"
+     },
+     "cat": "evento"
+    },
+    {
+     "texto": {
+      "pt": "O nome e o telefone de quem cuida de cada poço",
+      "en": "The name and phone of whoever looks after each well"
+     },
+     "cat": "registro"
+    },
+    {
+     "texto": {
+      "pt": "Uma família pagou a taxa da água hoje",
+      "en": "A family paid the water fee today"
+     },
+     "cat": "evento"
+    }
+   ],
+   "fb": {
+    "pt": "Registros respondem \"quem ou o que é\"; eventos respondem \"o que aconteceu, e quando\".",
+    "en": "Records answer \"who or what is it\"; events answer \"what happened, and when\"."
+   },
+   "dicas": [
+    {
+     "pt": "Pergunte para cada frase: isto aconteceu num momento certo?",
+     "en": "Ask of each sentence: did this happen at a specific moment?"
+    },
+    {
+     "pt": "Leituras, avisos e pagamentos têm hora. Cadastros, não.",
+     "en": "Readings, alerts and payments have a time. Lists don't."
+    },
+    {
+     "pt": "Eventos: leitura das 8h, aviso de cheia, pagamento de hoje. Registros: lista de casas, contatos dos poços.",
+     "en": "Events: the 8 a.m. reading, the flood alert, today's payment. Records: the house list, the well contacts."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "O que a ingestão deve fazer com os dados que chegam?",
+    "en": "What should ingestion do with incoming data?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Trazer como chegaram, sem mudar o conteúdo",
+      "en": "Bring them in as they arrived, without changing the content"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Primeiro a gente guarda o original; arrumar é uma etapa separada, que dá para refazer.",
+      "en": "Right. First we keep the original; tidying up is a separate step that can be redone."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Corrigir tudo o que parecer errado no caminho",
+      "en": "Fix anything that looks wrong on the way"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Corrigir na entrada apaga a prova do que chegou. Se a correção estiver errada, não dá para voltar.",
+      "en": "Fixing on the way in erases the evidence of what arrived. If the fix is wrong, there's no going back."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apagar as linhas estranhas para não sujar o reservatório",
+      "en": "Delete odd rows so they don't dirty the reservoir"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Linhas estranhas são pistas. Apagar na entrada esconde o problema em vez de resolver.",
+      "en": "Odd rows are clues. Deleting them on the way in hides the problem instead of solving it."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Pense: se algo der errado depois, você vai querer olhar o quê?",
+     "en": "Think: if something goes wrong later, what will you want to look at?"
+    },
+    {
+     "pt": "A ingestão é o \"como chegou\". Arrumar vem depois.",
+     "en": "Ingestion is \"as it arrived\". Tidying comes later."
+    },
+    {
+     "pt": "A resposta é trazer como chegou: o original fica guardado e pode ser tratado de novo.",
+     "en": "The answer is to bring it in as it arrived: the original is kept and can be processed again."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Um sensor manda isto: {\"casa\": \"C1\", \"litros\": 120}. Que formato é esse?",
+    "en": "A sensor sends this: {\"casa\": \"C1\", \"litros\": 120}. What format is that?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "JSON: pares de nome e valor entre chaves",
+      "en": "JSON: name and value pairs in curly braces"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. JSON é muito usado por sensores e aplicativos.",
+      "en": "Right. JSON is widely used by sensors and apps."
+     }
+    },
+    {
+     "texto": {
+      "pt": "CSV: valores separados por vírgula, uma linha por registro",
+      "en": "CSV: comma-separated values, one row per record"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O CSV seria algo como C1,120 numa linha, com um cabeçalho em cima.",
+      "en": "CSV would look like C1,120 on a line, with a header on top."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma foto do medidor",
+      "en": "A photo of the meter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma foto é um arquivo de imagem; aqui chegou texto com nomes e valores.",
+      "en": "A photo is an image file; here we got text with names and values."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Repare nas chaves { } e nas aspas.",
+     "en": "Notice the braces { } and the quotes."
+    },
+    {
+     "pt": "Cada valor vem com um nome antes, como \"litros\".",
+     "en": "Each value comes with a name in front, like \"litros\"."
+    },
+    {
+     "pt": "É JSON: nome entre aspas, dois-pontos, valor.",
+     "en": "It's JSON: name in quotes, colon, value."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Chegou o arquivo da associação. Qual destas tarefas NÃO é ingestão, e sim transformação?",
+    "en": "The association's file arrived. Which of these tasks is NOT ingestion, but transformation?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Copiar o arquivo para o reservatório do jeito que veio",
+      "en": "Copy the file into the reservoir as it came"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é ingestão: trazer sem mudar.",
+      "en": "That's ingestion: bringing it in unchanged."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Anotar a hora em que o arquivo chegou",
+      "en": "Note the time the file arrived"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Anotar a chegada faz parte da ingestão: ajuda a rastrear depois.",
+      "en": "Noting the arrival is part of ingestion: it helps trace things later."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Somar os litros de cada bairro",
+      "en": "Add up the litres for each neighbourhood"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Somar muda o conteúdo: é transformação, e vem depois.",
+      "en": "Right. Adding up changes the content: that's transformation, and it comes later."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Qual das três muda o que está escrito nos dados?",
+     "en": "Which of the three changes what the data says?"
+    },
+    {
+     "pt": "Copiar e anotar a hora não mudam nenhum número.",
+     "en": "Copying and noting the time don't change any number."
+    },
+    {
+     "pt": "Somar por bairro cria números novos: é transformação.",
+     "en": "Adding up by neighbourhood creates new numbers: it's transformation."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

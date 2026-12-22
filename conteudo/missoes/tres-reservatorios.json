@@ -1,0 +1,305 @@
+{
+ "id": "tres-reservatorios",
+ "mundo": 3,
+ "quem": "beaver",
+ "titulo": {
+  "pt": "Lago, armazém e os dois juntos",
+  "en": "Lake, warehouse and both together"
+ },
+ "resumo": {
+  "pt": "Data lake, data warehouse e lakehouse: o que cada um guarda melhor.",
+  "en": "Data lake, data warehouse and lakehouse: what each stores best."
+ },
+ "seo": {
+  "slug": "data-lake-warehouse-lakehouse",
+  "titulo": {
+   "pt": "Data lake, warehouse e lakehouse: aula grátis com exercícios",
+   "en": "Data lake vs warehouse vs lakehouse: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda do zero a diferença entre data lake, data warehouse e lakehouse, com exemplos simples e exercícios.",
+   "en": "Learn from scratch the difference between a data lake, a data warehouse and a lakehouse, with simple examples and exercises."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "beaver",
+   "texto": {
+    "pt": "Água para beber, água para regar e água guardada para a seca não vão para o mesmo lugar. Com dados também existem reservatórios diferentes.",
+    "en": "Drinking water, watering water and water stored for the dry season don't go to the same place. Data has different reservoirs too."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "beaver",
+   "titulo": {
+    "pt": "Três reservatórios",
+    "en": "Three reservoirs"
+   },
+   "texto": {
+    "pt": "O lago (data lake) guarda arquivos de qualquer formato, brutos e baratos: fotos, JSON, planilhas. O armazém (data warehouse) guarda tabelas arrumadas, com colunas definidas, para consultas e relatórios rápidos. O lakehouse junta os dois: arquivos do lago com regras de tabela por cima, como colunas definidas e histórico de versões.",
+    "en": "The lake (data lake) stores files in any format, raw and cheap: photos, JSON, spreadsheets. The warehouse (data warehouse) stores tidy tables with defined columns, for fast queries and reports. The lakehouse combines both: lake files with table rules on top, such as defined columns and version history."
+   },
+   "figura": [
+    {
+     "ico": "reservatorio",
+     "t": {
+      "pt": "Lago: arquivos brutos",
+      "en": "Lake: raw files"
+     }
+    },
+    {
+     "ico": "tabela",
+     "t": {
+      "pt": "Armazém: tabelas arrumadas",
+      "en": "Warehouse: tidy tables"
+     }
+    },
+    {
+     "ico": "camadas",
+     "t": {
+      "pt": "Lakehouse: arquivos com regras",
+      "en": "Lakehouse: files with rules"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "classificar",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Onde cada coisa fica melhor guardada?",
+    "en": "Where is each thing best stored?"
+   },
+   "categorias": [
+    {
+     "id": "lake",
+     "nome": {
+      "pt": "Lago",
+      "en": "Lake"
+     }
+    },
+    {
+     "id": "warehouse",
+     "nome": {
+      "pt": "Armazém",
+      "en": "Warehouse"
+     }
+    },
+    {
+     "id": "lakehouse",
+     "nome": {
+      "pt": "Lakehouse",
+      "en": "Lakehouse"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "Fotos dos medidores, de vários tamanhos",
+      "en": "Photos of the meters, in many sizes"
+     },
+     "cat": "lake"
+    },
+    {
+     "texto": {
+      "pt": "A tabela de consumo mensal por bairro, para o painel da associação",
+      "en": "The monthly usage table by neighbourhood, for the association's dashboard"
+     },
+     "cat": "warehouse"
+    },
+    {
+     "texto": {
+      "pt": "Arquivos JSON brutos dos sensores, guardados como chegaram",
+      "en": "Raw JSON files from the sensors, stored as they arrived"
+     },
+     "cat": "lake"
+    },
+    {
+     "texto": {
+      "pt": "Tabelas montadas sobre os arquivos do lago, com histórico de versões",
+      "en": "Tables built on the lake files, with version history"
+     },
+     "cat": "lakehouse"
+    },
+    {
+     "texto": {
+      "pt": "O relatório de pagamentos, com colunas fixas e consultas todo dia",
+      "en": "The payments report, with fixed columns and daily queries"
+     },
+     "cat": "warehouse"
+    }
+   ],
+   "fb": {
+    "pt": "O lago aceita tudo; o armazém exige forma; o lakehouse dá forma ao que está no lago.",
+    "en": "The lake accepts anything; the warehouse demands shape; the lakehouse gives shape to what's in the lake."
+   },
+   "dicas": [
+    {
+     "pt": "Pergunte: é arquivo solto ou tabela com colunas definidas?",
+     "en": "Ask: is it a loose file or a table with defined columns?"
+    },
+    {
+     "pt": "\"Histórico de versões sobre arquivos\" é a marca do lakehouse.",
+     "en": "\"Version history over files\" is the lakehouse's signature."
+    },
+    {
+     "pt": "Lago: fotos e JSON brutos. Armazém: consumo mensal e pagamentos. Lakehouse: tabelas com versões sobre o lago.",
+     "en": "Lake: photos and raw JSON. Warehouse: monthly usage and payments. Lakehouse: versioned tables over the lake."
+    }
+   ]
+  },
+  {
+   "tipo": "ideia",
+   "quem": "beaver",
+   "titulo": {
+    "pt": "Uma consulta, explicada do zero",
+    "en": "A query, explained from scratch"
+   },
+   "texto": {
+    "pt": "No armazém, as perguntas costumam ser feitas em SQL, uma linguagem de consulta. Esta: SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro. Lendo em voz alta: \"mostre (SELECT) o bairro e a soma (SUM) dos litros, da tabela consumo (FROM), agrupando as linhas de cada bairro (GROUP BY)\". Não precisa decorar: o importante é que tabelas arrumadas respondem perguntas assim em segundos.",
+    "en": "In the warehouse, questions are usually asked in SQL, a query language. This one: SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro. Read aloud: \"show (SELECT) the neighbourhood and the sum (SUM) of litres, from the consumo table (FROM), grouping each neighbourhood's rows (GROUP BY)\". No need to memorise it: what matters is that tidy tables answer questions like this in seconds."
+   },
+   "figura": [
+    {
+     "ico": "tabela",
+     "t": {
+      "pt": "FROM consumo",
+      "en": "FROM consumo"
+     }
+    },
+    {
+     "ico": "juntar",
+     "t": {
+      "pt": "GROUP BY bairro",
+      "en": "GROUP BY bairro"
+     }
+    },
+    {
+     "ico": "soma",
+     "t": {
+      "pt": "SUM(litros)",
+      "en": "SUM(litros)"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "A consulta do exemplo, SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro, devolve o quê?",
+    "en": "The example query, SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro, returns what?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Uma linha por bairro, com o total de litros",
+      "en": "One row per neighbourhood, with total litres"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. GROUP BY junta as linhas de cada bairro e SUM soma os litros de cada grupo.",
+      "en": "Right. GROUP BY gathers each neighbourhood's rows and SUM adds up each group's litres."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Todas as leituras, uma por linha",
+      "en": "Every reading, one per row"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem GROUP BY seria assim. O GROUP BY resume.",
+      "en": "Without GROUP BY it would be. GROUP BY summarises."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só o maior consumo",
+      "en": "Only the highest usage"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Para o maior seria MAX, não SUM.",
+      "en": "For the highest you'd use MAX, not SUM."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O que GROUP BY bairro faz com as linhas?",
+     "en": "What does GROUP BY bairro do to the rows?"
+    },
+    {
+     "pt": "SUM soma dentro de cada grupo.",
+     "en": "SUM adds within each group."
+    },
+    {
+     "pt": "Uma linha por bairro com o total.",
+     "en": "One row per neighbourhood with the total."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Chegaram 10 mil fotos de medidores para, um dia, treinar um programa que lê os números. Onde guardar agora, barato e sem arrumar?",
+    "en": "Ten thousand meter photos arrived so that, one day, a program can be trained to read the numbers. Where to store them now, cheaply and without tidying?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "No lago",
+      "en": "In the lake"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Arquivos brutos, de qualquer formato, esperando um uso futuro: é o papel do lago.",
+      "en": "Right. Raw files of any format, waiting for a future use: that's the lake's job."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No armazém",
+      "en": "In the warehouse"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O armazém pede tabelas com colunas definidas; foto não é tabela.",
+      "en": "The warehouse wants tables with defined columns; a photo isn't a table."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Em lugar nenhum até decidir o uso",
+      "en": "Nowhere until the use is decided"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se não guardar, perde. O lago existe justamente para guardar antes de decidir.",
+      "en": "If you don't store them, they're lost. The lake exists precisely to store before deciding."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "É tabela ou arquivo?",
+     "en": "Is it a table or a file?"
+    },
+    {
+     "pt": "Arquivos brutos e baratos.",
+     "en": "Raw, cheap files."
+    },
+    {
+     "pt": "No lago.",
+     "en": "In the lake."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

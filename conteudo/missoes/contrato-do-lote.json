@@ -1,0 +1,353 @@
+{
+ "id": "contrato-do-lote",
+ "mundo": 5,
+ "quem": "reed",
+ "titulo": {
+  "pt": "O contrato do lote",
+  "en": "The batch contract"
+ },
+ "resumo": {
+  "pt": "Testes de dados como contrato: valores válidos, obrigatórios e referências.",
+  "en": "Data tests as a contract: valid values, required fields and references."
+ },
+ "seo": {
+  "slug": "testes-de-qualidade-de-dados",
+  "titulo": {
+   "pt": "Testes de qualidade de dados: aula grátis com exercícios",
+   "en": "Data quality tests: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda a escrever regras de qualidade de dados (contrato): valores positivos, campos obrigatórios e referências válidas, separando os registros rejeitados.",
+   "en": "Learn to write data quality rules (a contract): positive values, required fields and valid references, setting rejected records aside."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Antes de a água entrar no Silver, ela passa pela comporta. Na comporta ficam as regras que todo lote tem que cumprir. Quem não cumpre não some: vai para a caixa de rejeitados, para alguém olhar.",
+    "en": "Before water enters Silver, it goes through the sluice gate. The gate holds the rules every batch must meet. Whatever fails doesn't vanish: it goes to the rejects box for someone to check."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "Um contrato de dados",
+    "en": "A data contract"
+   },
+   "texto": {
+    "pt": "Um contrato diz o que é aceitável: litros tem que ser positivo, a data não pode faltar, a casa tem que existir no cadastro. Cada regra vira um teste que roda em todo lote. Separar os rejeitados (em vez de apagar) deixa o problema visível e o resto do lote segue.",
+    "en": "A contract says what is acceptable: litres must be positive, the date can't be missing, the house must exist in the house list. Each rule becomes a test that runs on every batch. Setting rejects aside (instead of deleting them) keeps the problem visible while the rest of the batch moves on."
+   },
+   "figura": [
+    {
+     "ico": "contrato",
+     "t": {
+      "pt": "Regras do contrato",
+      "en": "Contract rules"
+     }
+    },
+    {
+     "ico": "qualidade",
+     "t": {
+      "pt": "Passou: segue",
+      "en": "Passed: moves on"
+     }
+    },
+    {
+     "ico": "rejeito",
+     "t": {
+      "pt": "Não passou: rejeitados",
+      "en": "Failed: rejects"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "marcar",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Este lote chegou agora. Marque as leituras que quebram alguma regra: litros positivo, litros obrigatório, casa existente (C1 a C5).",
+    "en": "This batch just arrived. Mark the readings that break a rule: positive litres, litres required, existing house (C1 to C5)."
+   },
+   "colunas": [
+    "id_leitura",
+    "id_casa",
+    "data",
+    "litros"
+   ],
+   "linhas": [
+    [
+     "L1",
+     "C1",
+     "2026-03-02",
+     120
+    ],
+    [
+     "L2",
+     "C2",
+     "2026-03-02",
+     -40
+    ],
+    [
+     "L3",
+     "C3",
+     "2026-03-02",
+     150
+    ],
+    [
+     "L4",
+     "C9",
+     "2026-03-02",
+     70
+    ],
+    [
+     "L5",
+     "C5",
+     "2026-03-02",
+     200
+    ],
+    [
+     "L6",
+     "C4",
+     "2026-03-02",
+     ""
+    ]
+   ],
+   "certas": [
+    1,
+    3,
+    5
+   ],
+   "fb": {
+    "pt": "L2 tem litros negativos, L4 é de uma casa que não existe (C9) e L6 está sem litros.",
+    "en": "L2 has negative litres, L4 belongs to a house that doesn't exist (C9) and L6 has no litres."
+   },
+   "dicas": [
+    {
+     "pt": "Olhe uma regra por vez.",
+     "en": "Check one rule at a time."
+    },
+    {
+     "pt": "Há um negativo, uma casa estranha e um vazio.",
+     "en": "There's a negative, a strange house and a blank."
+    },
+    {
+     "pt": "L2, L4 e L6.",
+     "en": "L2, L4 and L6."
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "reed",
+   "pedido": {
+    "pt": "Passe o lote pela comporta: só entra no Silver leitura com litros positivos e de casa cadastrada.",
+    "en": "Run the batch through the gate: only readings with positive litres and a registered house enter Silver."
+   },
+   "fontes": {
+    "lote": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-02",
+      "litros": 120
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-02",
+      "litros": -40
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-02",
+      "litros": 150
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C9",
+      "data": "2026-03-02",
+      "litros": 70
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "2026-03-02",
+      "litros": 200
+     },
+     {
+      "id_leitura": "L6",
+      "id_casa": "C4",
+      "data": "2026-03-02",
+      "litros": null
+     }
+    ],
+    "cadastro": [
+     {
+      "id_casa": "C1",
+      "bairro": "Ribeira",
+      "moradores": 4
+     },
+     {
+      "id_casa": "C2",
+      "bairro": "Ribeira",
+      "moradores": 3
+     },
+     {
+      "id_casa": "C3",
+      "bairro": "Ponte",
+      "moradores": 5
+     },
+     {
+      "id_casa": "C4",
+      "bairro": "Ponte",
+      "moradores": 2
+     },
+     {
+      "id_casa": "C5",
+      "bairro": "Ilha",
+      "moradores": 6
+     }
+    ]
+   },
+   "inicio": "lote",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Regra: litros positivo",
+      "en": "Rule: positive litres"
+     },
+     "op": "validar",
+     "campo": "litros",
+     "regra": "positivo"
+    },
+    {
+     "nome": {
+      "pt": "Regra: casa existe no cadastro",
+      "en": "Rule: house exists in the house list"
+     },
+     "op": "juntar",
+     "fonte": "cadastro",
+     "chave": "id_casa",
+     "tipo": "inner"
+    },
+    {
+     "nome": {
+      "pt": "Juntar o cadastro sem exigir par",
+      "en": "Join the house list without requiring a match"
+     },
+     "op": "juntar",
+     "fonte": "cadastro",
+     "chave": "id_casa",
+     "tipo": "left"
+    },
+    {
+     "nome": {
+      "pt": "Apagar o lote inteiro se houver erro",
+      "en": "Delete the whole batch if there's an error"
+     },
+     "op": "filtrar",
+     "campo": "id_leitura",
+     "valor": "nenhuma"
+    }
+   ],
+   "gabarito": [
+    0,
+    1
+   ],
+   "fb": {
+    "pt": "Três leituras boas seguiram; três foram para os rejeitados, com o motivo. Nada foi apagado às escondidas.",
+    "en": "Three good readings moved on; three went to the rejects with their reason. Nothing was silently deleted."
+   },
+   "dicas": [
+    {
+     "pt": "Duas regras do pedido, duas peças.",
+     "en": "Two rules in the request, two pieces."
+    },
+    {
+     "pt": "\"Sem exigir par\" deixa passar a casa C9.",
+     "en": "\"Without requiring a match\" lets house C9 through."
+    },
+    {
+     "pt": "Regra: litros positivo, depois Regra: casa existe.",
+     "en": "Rule: positive litres, then Rule: house exists."
+    }
+   ],
+   "prever": {
+    "pergunta": {
+     "pt": "Antes de rodar: quantas leituras vão para os rejeitados?",
+     "en": "Before running: how many readings will go to the rejects?"
+    },
+    "campo": 3
+   },
+   "aceitar": [
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Uma regra rejeitou metade do lote de hoje. O que fazer primeiro?",
+    "en": "A rule rejected half of today's batch. What should you do first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Olhar os rejeitados para ver se o problema é na fonte ou na regra",
+      "en": "Look at the rejects to see whether the problem is the source or the rule"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Rejeito em massa é um alarme: pode ser um medidor quebrado ou uma regra errada.",
+      "en": "Right. Mass rejection is an alarm: it could be a broken meter or a wrong rule."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Desligar a regra para o lote passar",
+      "en": "Turn the rule off so the batch passes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Desligar o alarme não apaga o fogo: os dados ruins entrariam no Gold.",
+      "en": "Turning off the alarm doesn't put out the fire: bad data would reach Gold."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apagar os rejeitados",
+      "en": "Delete the rejects"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os rejeitados são a pista. Apagar some com a prova.",
+      "en": "The rejects are the clue. Deleting them destroys the evidence."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Os rejeitados existem para quê?",
+     "en": "What are the rejects there for?"
+    },
+    {
+     "pt": "Investigue antes de mudar qualquer coisa.",
+     "en": "Investigate before changing anything."
+    },
+    {
+     "pt": "Olhar os rejeitados.",
+     "en": "Look at the rejects."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

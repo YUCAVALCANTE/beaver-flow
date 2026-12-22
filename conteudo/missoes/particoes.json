@@ -1,0 +1,236 @@
+{
+ "id": "particoes",
+ "mundo": 8,
+ "quem": "reed",
+ "titulo": {
+  "pt": "Dividir o reservatório",
+  "en": "Dividing the reservoir"
+ },
+ "resumo": {
+  "pt": "Partições: dividir os dados para ler só o pedaço que importa.",
+  "en": "Partitions: splitting data to read only the part that matters."
+ },
+ "seo": {
+  "slug": "particionamento-de-dados",
+  "titulo": {
+   "pt": "Particionamento de dados explicado: aula grátis com exercícios",
+   "en": "Data partitioning explained: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Entenda do zero o que é particionar dados, como escolher a chave de partição e por que isso deixa consultas mais rápidas e baratas.",
+   "en": "Understand from scratch what data partitioning is, how to choose a partition key and why it makes queries faster and cheaper."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "O reservatório cresceu: são três anos de leituras. Para saber o consumo de ontem, hoje a gente lê os três anos inteiros. Dá para fazer melhor.",
+    "en": "The reservoir has grown: three years of readings. To get yesterday's usage, today we read all three years. We can do better."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "Gavetas no reservatório",
+    "en": "Drawers in the reservoir"
+   },
+   "texto": {
+    "pt": "Particionar é guardar os dados em gavetas separadas por um campo, a chave de partição, por exemplo uma gaveta por data. Quem pergunta sobre um dia abre só a gaveta daquele dia. A boa chave é a que as perguntas mais usam para filtrar, e que divide os dados em pedaços de tamanho parecido.",
+    "en": "Partitioning means storing data in separate drawers by a field, the partition key, for example one drawer per date. Anyone asking about one day opens only that day's drawer. A good key is the one questions filter on most, and that splits data into similar-sized pieces."
+   },
+   "figura": [
+    {
+     "ico": "camadas",
+     "t": {
+      "pt": "Gaveta por data",
+      "en": "One drawer per date"
+     }
+    },
+    {
+     "ico": "filtro",
+     "t": {
+      "pt": "Pergunta: ontem",
+      "en": "Question: yesterday"
+     }
+    },
+    {
+     "ico": "escala",
+     "t": {
+      "pt": "Abre 1 gaveta",
+      "en": "Opens 1 drawer"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "previsao",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "São 3 anos de leituras, uma gaveta por dia (1.095 gavetas). Quantas gavetas a pergunta \"consumo de ontem\" precisa abrir?",
+    "en": "It's 3 years of readings, one drawer per day (1,095 drawers). How many drawers does the question \"yesterday's usage\" need to open?"
+   },
+   "resposta": 1,
+   "fb": {
+    "pt": "Só uma: a de ontem. Antes eram 1.095.",
+    "en": "Just one: yesterday's. Before, it was 1,095."
+   },
+   "dicas": [
+    {
+     "pt": "A pergunta é sobre um dia.",
+     "en": "The question is about one day."
+    },
+    {
+     "pt": "Uma gaveta por dia.",
+     "en": "One drawer per day."
+    },
+    {
+     "pt": "1.",
+     "en": "1."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Quase todas as perguntas da associação são \"quanto se gastou no dia X\" ou \"no mês Y\". Qual a melhor chave de partição?",
+    "en": "Almost all the association's questions are \"how much was used on day X\" or \"in month Y\". What's the best partition key?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A data da leitura",
+      "en": "The reading date"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. É o filtro mais usado, e cada dia tem um volume parecido.",
+      "en": "Right. It's the most used filter, and each day has a similar volume."
+     }
+    },
+    {
+     "texto": {
+      "pt": "id_leitura",
+      "en": "id_leitura"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria uma gaveta por leitura: milhões de gavetas minúsculas, e ninguém filtra por isso.",
+      "en": "That would be one drawer per reading: millions of tiny drawers, and nobody filters on it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "litros",
+      "en": "litros"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ninguém pergunta \"leituras de exatamente 120 litros\".",
+      "en": "Nobody asks for \"readings of exactly 120 litres\"."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Por qual campo as perguntas filtram?",
+     "en": "Which field do the questions filter on?"
+    },
+    {
+     "pt": "Dia e mês saem do mesmo campo.",
+     "en": "Day and month come from the same field."
+    },
+    {
+     "pt": "A data.",
+     "en": "The date."
+    }
+   ]
+  },
+  {
+   "tipo": "particao",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Escolha a chave de partição para as leituras. As barras mostram quantas leituras cada gaveta recebe.",
+    "en": "Choose the partition key for the readings. The bars show how many readings each drawer gets."
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Por data",
+      "en": "By date"
+     },
+     "cargas": [
+      98,
+      101,
+      97,
+      103,
+      100
+     ],
+     "ok": true,
+     "fb": {
+      "pt": "Gavetas parecidas e alinhadas com as perguntas.",
+      "en": "Similar drawers, aligned with the questions."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Por id_leitura",
+      "en": "By id_leitura"
+     },
+     "cargas": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "ok": false,
+     "fb": {
+      "pt": "Gavetas iguais, mas minúsculas e inúteis para filtrar: abrir uma não responde nada.",
+      "en": "Equal drawers, but tiny and useless for filtering: opening one answers nothing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Por cor do medidor",
+      "en": "By meter colour"
+     },
+     "cargas": [
+      420,
+      70,
+      5,
+      3,
+      2
+     ],
+     "ok": false,
+     "fb": {
+      "pt": "A gaveta \"azul\" ficou enorme e ninguém pergunta pela cor.",
+      "en": "The \"blue\" drawer got huge and nobody asks by colour."
+     }
+    }
+   ],
+   "fb": {
+    "pt": "Partição boa = filtro mais usado + gavetas de tamanho parecido.",
+    "en": "Good partition = most-used filter + similar-sized drawers."
+   },
+   "dicas": [
+    {
+     "pt": "Duas coisas: tamanho parecido e uso nas perguntas.",
+     "en": "Two things: similar size and use in questions."
+    },
+    {
+     "pt": "id_leitura é parecido, mas ninguém filtra por ele.",
+     "en": "id_leitura is even, but nobody filters on it."
+    },
+    {
+     "pt": "Por data.",
+     "en": "By date."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

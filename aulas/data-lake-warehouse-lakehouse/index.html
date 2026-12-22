@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Data lake, warehouse e lakehouse: aula grátis com exercícios · Beaver.flow</title>
+<meta name="description" content="Aprenda do zero a diferença entre data lake, data warehouse e lakehouse, com exemplos simples e exercícios.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/data-lake-warehouse-lakehouse/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Data lake, warehouse e lakehouse: aula grátis com exercícios · Beaver.flow">
+<meta property="og:description" content="Aprenda do zero a diferença entre data lake, data warehouse e lakehouse, com exemplos simples e exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/data-lake-warehouse-lakehouse/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Data lake, warehouse e lakehouse: aula grátis com exercícios",
+  "description": "Aprenda do zero a diferença entre data lake, data warehouse e lakehouse, com exemplos simples e exercícios.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/data-lake-warehouse-lakehouse/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><g class="ilha-boia"><ellipse class="ondula" cx="130" cy="130" rx="122" ry="40" fill="#77B3C7" opacity=".35"/><ellipse cx="130" cy="128" rx="108" ry="33" fill="none" stroke="#D8EEF4" stroke-width="1.5" stroke-dasharray="14 10" opacity=".8"/><ellipse cx="130" cy="113" rx="94" ry="42" fill="#76552F"/><path d="M38,104 C60,128 200,128 222,104" fill="none" stroke="#946B3F" stroke-width="5" opacity=".7"/><path d="M40,96 C64,120 196,120 220,96" fill="none" stroke="#A77B4C" stroke-width="4" opacity=".7"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="#6E9A6F"/><ellipse cx="116" cy="84" rx="66" ry="26" fill="#FFFFFF" opacity=".08"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="none" stroke="#3F6343" stroke-width="1.5" opacity=".5"/><g transform="translate(150,70) scale(0.8)"><ellipse cx="3" cy="1" rx="11" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.6" y="-8" width="3.2" height="9" fill="#6E4E2C"/><path d="M0,-34 L11,-14 H-11 Z" fill="#3F6343"/><path d="M0,-27 L13,-6 H-13 Z" fill="#4F7653"/><path d="M0,-34 L11,-14 H2 Z M0,-27 L13,-6 H3 Z" fill="#29463F" opacity=".35"/></g><g transform="translate(204,108) scale(0.75)"><ellipse cx="3" cy="1" rx="12" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.8" y="-10" width="3.6" height="11" fill="#6E4E2C"/><circle cx="0" cy="-18" r="11" fill="#4F7653"/><circle cx="-5" cy="-21" r="6" fill="#638E65"/><circle cx="5" cy="-13" r="6" fill="#3F6343" opacity=".7"/></g><path d="M56,104 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><path d="M136,116 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="94" cy="96" rx="34" ry="13" fill="#5A97AC"/><ellipse class="ondula" cx="92" cy="94" rx="26" ry="9" fill="#77B3C7"/><ellipse cx="166" cy="96" rx="24" ry="8" fill="#1E3530" opacity=".2"/><polygon points="140,91 168,105 168,85 140,71" fill="#B9AE92"/><polygon points="168,105 192,93 192,73 168,85" fill="#9C9277"/><polygon points="164,59 192,73 168,85 140,71" fill="#E8E2D0"/><polygon points="137,72.5 171,86.5 183,70.8 149,56.8" fill="#8A6236"/><polygon points="171,86.5 195,73 183,70.8" fill="#6E4E2C"/><rect x="160" y="86" width="5" height="9" fill="#4A331D"/><g><rect x="104" y="78" width="2" height="16" fill="#5E4227"/><rect x="120" y="76" width="2" height="16" fill="#5E4227"/></g><polygon points="99,73 115,81 115,69 99,61" fill="#A57A48"/><polygon points="115,81 127,75 127,63 115,69" fill="#7E5A33"/><polygon points="111,55 127,63 115,69 99,61" fill="#B98A57"/><polygon points="96,62.5 118,70.5 124,59.8 102,51.8" fill="#4F7653"/><polygon points="118,70.5 130,63 124,59.8" fill="#3F6343"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Mundo 03 · Reservoir" data-en="World 03 · Reservoir">Mundo 03 · Reservoir</span></p>
+      <h1 data-pt="Data lake, warehouse e lakehouse: aula grátis com exercícios" data-en="Data lake vs warehouse vs lakehouse: free lesson">Data lake, warehouse e lakehouse: aula grátis com exercícios</h1>
+      <p class="lead" data-pt="Data lake, data warehouse e lakehouse: o que cada um guarda melhor." data-en="Data lake, data warehouse and lakehouse: what each stores best.">Data lake, data warehouse e lakehouse: o que cada um guarda melhor.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/missao/tres-reservatorios"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/mapa"><span data-pt="Ver o mapa do rio" data-en="See the river map">Ver o mapa do rio</span></a></p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Lago, armazém e os dois juntos" data-en="Lake, warehouse and both together">Lago, armazém e os dois juntos</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Três reservatórios" data-en="Three reservoirs">Três reservatórios</h2>
+        <p data-pt="O lago (data lake) guarda arquivos de qualquer formato, brutos e baratos: fotos, JSON, planilhas. O armazém (data warehouse) guarda tabelas arrumadas, com colunas definidas, para consultas e relatórios rápidos. O lakehouse junta os dois: arquivos do lago com regras de tabela por cima, como colunas definidas e histórico de versões." data-en="The lake (data lake) stores files in any format, raw and cheap: photos, JSON, spreadsheets. The warehouse (data warehouse) stores tidy tables with defined columns, for fast queries and reports. The lakehouse combines both: lake files with table rules on top, such as defined columns and version history.">O lago (data lake) guarda arquivos de qualquer formato, brutos e baratos: fotos, JSON, planilhas. O armazém (data warehouse) guarda tabelas arrumadas, com colunas definidas, para consultas e relatórios rápidos. O lakehouse junta os dois: arquivos do lago com regras de tabela por cima, como colunas definidas e histórico de versões.</p>
+        <ol class="figura-canal"><li class="fig-estacao"><span class="fig-txt"><span data-pt="Lago: arquivos brutos" data-en="Lake: raw files">Lago: arquivos brutos</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Armazém: tabelas arrumadas" data-en="Warehouse: tidy tables">Armazém: tabelas arrumadas</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Lakehouse: arquivos com regras" data-en="Lakehouse: files with rules">Lakehouse: arquivos com regras</span></span></li></ol>
+      </section>
+      <section class="aula-ideia">
+        <h2 data-pt="Uma consulta, explicada do zero" data-en="A query, explained from scratch">Uma consulta, explicada do zero</h2>
+        <p data-pt="No armazém, as perguntas costumam ser feitas em SQL, uma linguagem de consulta. Esta: SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro. Lendo em voz alta: &quot;mostre (SELECT) o bairro e a soma (SUM) dos litros, da tabela consumo (FROM), agrupando as linhas de cada bairro (GROUP BY)&quot;. Não precisa decorar: o importante é que tabelas arrumadas respondem perguntas assim em segundos." data-en="In the warehouse, questions are usually asked in SQL, a query language. This one: SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro. Read aloud: &quot;show (SELECT) the neighbourhood and the sum (SUM) of litres, from the consumo table (FROM), grouping each neighbourhood&#39;s rows (GROUP BY)&quot;. No need to memorise it: what matters is that tidy tables answer questions like this in seconds.">No armazém, as perguntas costumam ser feitas em SQL, uma linguagem de consulta. Esta: SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro. Lendo em voz alta: &quot;mostre (SELECT) o bairro e a soma (SUM) dos litros, da tabela consumo (FROM), agrupando as linhas de cada bairro (GROUP BY)&quot;. Não precisa decorar: o importante é que tabelas arrumadas respondem perguntas assim em segundos.</p>
+        <ol class="figura-canal"><li class="fig-estacao"><span class="fig-txt"><span data-pt="FROM consumo" data-en="FROM consumo">FROM consumo</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="GROUP BY bairro" data-en="GROUP BY bairro">GROUP BY bairro</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="SUM(litros)" data-en="SUM(litros)">SUM(litros)</span></span></li></ol>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Onde cada coisa fica melhor guardada?" data-en="Where is each thing best stored?">Onde cada coisa fica melhor guardada?</span></li>
+        <li><span data-pt="A consulta do exemplo, SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro, devolve o quê?" data-en="The example query, SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro, returns what?">A consulta do exemplo, SELECT bairro, SUM(litros) FROM consumo GROUP BY bairro, devolve o quê?</span></li>
+        <li><b><span data-pt="Caso novo:" data-en="New case:">Caso novo:</span></b> <span data-pt="Chegaram 10 mil fotos de medidores para, um dia, treinar um programa que lê os números. Onde guardar agora, barato e sem arrumar?" data-en="Ten thousand meter photos arrived so that, one day, a program can be trained to read the numbers. Where to store them now, cheaply and without tidying?">Chegaram 10 mil fotos de medidores para, um dia, treinar um programa que lê os números. Onde guardar agora, barato e sem arrumar?</span></li>
+      </ol>
+      <p class="small" data-pt="Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada." data-en="Every step has explained feedback and hints in three steps. No programming or installation needed.">Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../transformacao-de-dados/">← <span data-pt="A ordem das peças" data-en="The order of the pieces">A ordem das peças</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../escolher-armazenamento-de-dados/"><span data-pt="Cada pedido, um reservatório" data-en="Each request, a reservoir">Cada pedido, um reservatório</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

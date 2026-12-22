@@ -67,7 +67,7 @@
         h += '<div class="mundo-det" id="det-' + m.n + '"' + (aberto ? "" : " hidden") + "><dl>";
         h += "<dt>" + esc(t("missao")) + "</dt><dd>" + esc(tx(m.missao)) + "</dd>";
         h += "<dt>" + esc(t("evidencia")) + "</dt><dd>" + esc(tx(m.evidencia)) + "</dd>";
-        h += '</dl><p class="tag-breve">' + esc(t("emBreve")) + "</p></div>";
+        h += '</dl><p><a class="tag-breve" href="../#/mapa">' + esc(t("emBreve")) + "</a></p></div>";
         h += "</article></li>";
       });
       h += "</ol></section>";

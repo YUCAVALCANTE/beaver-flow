@@ -1,0 +1,320 @@
+{
+ "id": "rastrear-indicador",
+ "mundo": 4,
+ "quem": "brook",
+ "titulo": {
+  "pt": "De volta à nascente",
+  "en": "Back to the source"
+ },
+ "resumo": {
+  "pt": "Rastrear um indicador até a origem e nunca sobrescrever o Bronze.",
+  "en": "Trace an indicator back to its origin and never overwrite Bronze."
+ },
+ "seo": {
+  "slug": "rastreabilidade-de-dados",
+  "titulo": {
+   "pt": "Rastreabilidade de dados: aula grátis com exercícios",
+   "en": "Data traceability: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda a rastrear um indicador até os dados de origem e por que a camada bruta (Bronze) nunca deve ser sobrescrita.",
+   "en": "Learn to trace an indicator back to its source data and why the raw layer (Bronze) should never be overwritten."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "brook",
+   "texto": {
+    "pt": "A diretoria olhou o Gold e perguntou: \"de onde saíram esses 210 litros da Ribeira?\". Uma boa engenharia de dados sempre consegue responder.",
+    "en": "The board looked at Gold and asked: \"where did Ribeira's 210 litres come from?\". Good data engineering can always answer that."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "brook",
+   "titulo": {
+    "pt": "Rastreabilidade",
+    "en": "Traceability"
+   },
+   "texto": {
+    "pt": "Rastrear é fazer o caminho de volta: do número no Gold, para as linhas do Silver, para os registros do Bronze. Só dá se cada camada guardar as chaves (como id_leitura e id_casa) e se o Bronze nunca for sobrescrito. Se alguém \"consertar\" o Bronze por cima, a prova do que chegou some.",
+    "en": "Tracing means walking back: from the number in Gold, to the Silver rows, to the Bronze records. It only works if each layer keeps the keys (like id_leitura and id_casa) and Bronze is never overwritten. If someone \"fixes\" Bronze in place, the evidence of what arrived is gone."
+   },
+   "figura": [
+    {
+     "ico": "soma",
+     "t": {
+      "pt": "Gold: Ribeira 210",
+      "en": "Gold: Ribeira 210"
+     }
+    },
+    {
+     "ico": "qualidade",
+     "t": {
+      "pt": "Silver: C1 e C2",
+      "en": "Silver: C1 and C2"
+     }
+    },
+    {
+     "ico": "camadas",
+     "t": {
+      "pt": "Bronze: L1 e L2",
+      "en": "Bronze: L1 and L2"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "marcar",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "O Gold diz Ribeira = 210 litros. A Ribeira tem as casas C1 e C2. Marque no Bronze as leituras que formam esse total.",
+    "en": "Gold says Ribeira = 210 litres. Ribeira has houses C1 and C2. Mark the Bronze readings that make up that total."
+   },
+   "colunas": [
+    "id_leitura",
+    "id_casa",
+    "data",
+    "litros"
+   ],
+   "linhas": [
+    [
+     "L1",
+     "C1",
+     "01/03/2026",
+     120
+    ],
+    [
+     "L2",
+     "C2",
+     "2026-03-01",
+     90
+    ],
+    [
+     "L3",
+     "C3",
+     "01/03/2026",
+     150
+    ],
+    [
+     "L4",
+     "C4",
+     "2026-03-01",
+     60
+    ],
+    [
+     "L6",
+     "C5",
+     "2026-03-01",
+     200
+    ]
+   ],
+   "certas": [
+    0,
+    1
+   ],
+   "fb": {
+    "pt": "L1 (120) + L2 (90) = 210. O número foi rastreado até a origem.",
+    "en": "L1 (120) + L2 (90) = 210. The number has been traced back to its origin."
+   },
+   "dicas": [
+    {
+     "pt": "Quais leituras são das casas C1 e C2?",
+     "en": "Which readings belong to houses C1 and C2?"
+    },
+    {
+     "pt": "Confira a soma: precisa dar 210.",
+     "en": "Check the sum: it must come to 210."
+    },
+    {
+     "pt": "L1 e L2.",
+     "en": "L1 and L2."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Alguém sugere apagar o Bronze depois de montar o Silver, \"para economizar espaço\". O que se perde?",
+    "en": "Someone suggests deleting Bronze after building Silver, \"to save space\". What is lost?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A prova do que chegou e a chance de refazer o Silver se a regra estiver errada",
+      "en": "The evidence of what arrived and the chance to rebuild Silver if a rule is wrong"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Sem o Bronze, um erro no Silver vira um erro para sempre.",
+      "en": "Right. Without Bronze, an error in Silver becomes permanent."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada, o Silver já tem tudo",
+      "en": "Nothing, Silver already has everything"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O Silver não tem a leitura sem litros nem as datas originais: ele já foi tratado.",
+      "en": "Silver doesn't have the reading without litres or the original dates: it's already been treated."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só um pouco de espaço",
+      "en": "Just a bit of space"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Espaço é barato; perder a origem custa caro.",
+      "en": "Space is cheap; losing the origin is expensive."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O que o Bronze tem que o Silver não tem?",
+     "en": "What does Bronze have that Silver doesn't?"
+    },
+    {
+     "pt": "Se a regra de padronizar estiver errada, de onde você refaz?",
+     "en": "If the standardising rule is wrong, where do you rebuild from?"
+    },
+    {
+     "pt": "Perde a prova e a chance de reprocessar.",
+     "en": "You lose the evidence and the chance to reprocess."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Você descobriu um erro na peça que padroniza datas. Qual é o jeito certo de corrigir?",
+    "en": "You found a bug in the piece that standardises dates. What's the right way to fix it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Consertar a peça e reprocessar Silver e Gold a partir do Bronze",
+      "en": "Fix the piece and reprocess Silver and Gold from Bronze"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. O Bronze intacto é o que permite consertar sem medo.",
+      "en": "Right. An intact Bronze is what lets you fix things without fear."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Editar as datas erradas direto no Gold",
+      "en": "Edit the wrong dates directly in Gold"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Remendar o Gold esconde o erro, e a próxima rodada traz o erro de volta.",
+      "en": "Patching Gold hides the bug, and the next run brings it back."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Editar o Bronze para as datas ficarem certas",
+      "en": "Edit Bronze so the dates are right"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Editar o Bronze apaga a prova do que chegou. O conserto é na peça.",
+      "en": "Editing Bronze erases the evidence of what arrived. The fix belongs in the piece."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Onde está o erro: nos dados que chegaram ou na peça?",
+     "en": "Where is the bug: in the data that arrived, or in the piece?"
+    },
+    {
+     "pt": "Consertando a peça, o que precisa rodar de novo?",
+     "en": "Once the piece is fixed, what needs to run again?"
+    },
+    {
+     "pt": "Consertar a peça e reprocessar a partir do Bronze.",
+     "en": "Fix the piece and reprocess from Bronze."
+    }
+   ]
+  },
+  {
+   "tipo": "marcar",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Agora a Ponte: o Gold diz 210 litros, e a Ponte tem as casas C3 e C4. Marque as leituras de origem.",
+    "en": "Now Ponte: Gold says 210 litres, and Ponte has houses C3 and C4. Mark the source readings."
+   },
+   "colunas": [
+    "id_leitura",
+    "id_casa",
+    "data",
+    "litros"
+   ],
+   "linhas": [
+    [
+     "L1",
+     "C1",
+     "01/03/2026",
+     120
+    ],
+    [
+     "L2",
+     "C2",
+     "2026-03-01",
+     90
+    ],
+    [
+     "L3",
+     "C3",
+     "01/03/2026",
+     150
+    ],
+    [
+     "L4",
+     "C4",
+     "2026-03-01",
+     60
+    ],
+    [
+     "L6",
+     "C5",
+     "2026-03-01",
+     200
+    ]
+   ],
+   "certas": [
+    2,
+    3
+   ],
+   "fb": {
+    "pt": "L3 (150) + L4 (60) = 210.",
+    "en": "L3 (150) + L4 (60) = 210."
+   },
+   "dicas": [
+    {
+     "pt": "Quais leituras são de C3 e C4?",
+     "en": "Which readings are from C3 and C4?"
+    },
+    {
+     "pt": "150 + 60.",
+     "en": "150 + 60."
+    },
+    {
+     "pt": "L3 e L4.",
+     "en": "L3 and L4."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

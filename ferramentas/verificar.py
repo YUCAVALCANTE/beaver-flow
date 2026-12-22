@@ -4,7 +4,7 @@
 - js/ementa.js tem os 10 mundos do GDD, na ordem, e cada ato aponta para mundos que existem;
 - todo campo bilíngue tem texto em pt e en;
 - js/textos.js tem as mesmas chaves em pt e en;
-- toda chave data-t / data-t-aria do index.html existe em js/textos.js.
+- toda chave data-t / data-t-aria da ementa/index.html existe em js/textos.js.
 Uso: python3 ferramentas/verificar.py
 """
 import json
@@ -70,12 +70,12 @@ for lingua in ("pt", "en"):
         if not str(valor).strip():
             erros.append(f"textos.{lingua}.{chave} está vazio")
 
-html = (RAIZ / "index.html").read_text(encoding="utf-8")
+html = (RAIZ / "ementa" / "index.html").read_text(encoding="utf-8")
 for chave in sorted(set(re.findall(r'data-t(?:-aria)?="([^"]+)"', html))):
     if chave not in pt:
-        erros.append(f"index.html usa data-t=\"{chave}\", que não está em js/textos.js")
+        erros.append(f"ementa/index.html usa data-t=\"{chave}\", que não está em js/textos.js")
 if re.search(r"<script>(?!\s*</script>)|\sstyle=\"|\son[a-z]+=\"", html):
-    erros.append("index.html tem script, estilo ou evento inline (a CSP bloqueia)")
+    erros.append("ementa/index.html tem script, estilo ou evento inline (a CSP bloqueia)")
 
 if erros:
     print("Problemas encontrados:")
