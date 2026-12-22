@@ -1,0 +1,331 @@
+{
+ "id": "indicador-mudou",
+ "mundo": 9,
+ "quem": "brook",
+ "titulo": {
+  "pt": "O indicador mudou",
+  "en": "The indicator changed"
+ },
+ "resumo": {
+  "pt": "Linhagem: seguir o caminho de um número até achar onde ele quebrou.",
+  "en": "Lineage: following a number's path until you find where it broke."
+ },
+ "seo": {
+  "slug": "linhagem-de-dados",
+  "titulo": {
+   "pt": "Linhagem de dados (data lineage) explicada: aula grátis",
+   "en": "Data lineage explained: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a usar a linhagem de dados para descobrir onde um indicador quebrou, comparando cada etapa com o dia anterior, e o que reprocessar.",
+   "en": "Learn to use data lineage to find where an indicator broke, comparing each step with the day before, and what to reprocess."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "brook",
+   "texto": {
+    "pt": "A diretoria levou um susto: o consumo da Ribeira caiu pela metade de ontem para hoje. Ninguém fechou torneira nenhuma. Alguma coisa quebrou no caminho.",
+    "en": "The board got a fright: Ribeira's usage halved from yesterday to today. Nobody turned off any taps. Something broke along the way."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "brook",
+   "titulo": {
+    "pt": "Linhagem é o mapa do caminho",
+    "en": "Lineage is the map of the path"
+   },
+   "texto": {
+    "pt": "Linhagem mostra de onde cada tabela vem: quais tabelas entraram e que etapa a produziu. Quando um número muda, você caminha para trás pela linhagem, comparando cada etapa com o dia anterior. A primeira etapa que mudou sem motivo é onde está o problema; tudo o que vem depois dela só herdou o erro.",
+    "en": "Lineage shows where each table comes from: which tables went in and which step produced it. When a number changes, you walk backwards through the lineage, comparing each step with the day before. The first step that changed for no reason is where the problem is; everything after it just inherited the error."
+   },
+   "figura": [
+    {
+     "ico": "rastro",
+     "t": {
+      "pt": "Painel mudou",
+      "en": "Dashboard changed"
+     }
+    },
+    {
+     "ico": "fluxo",
+     "t": {
+      "pt": "Volta etapa por etapa",
+      "en": "Step back one by one"
+     }
+    },
+    {
+     "ico": "lupa",
+     "t": {
+      "pt": "Primeira que mudou",
+      "en": "First one that changed"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "linhagem",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Compare ontem e hoje em cada etapa (número de linhas). Toque na PRIMEIRA etapa que mudou sem motivo.",
+    "en": "Compare yesterday and today at each step (number of rows). Tap the FIRST step that changed for no reason."
+   },
+   "nos": [
+    {
+     "id": "med",
+     "nome": {
+      "pt": "Leituras dos medidores",
+      "en": "Meter readings"
+     },
+     "deps": [],
+     "ontem": 1000,
+     "hoje": 1012
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Cadastro das casas",
+      "en": "House list"
+     },
+     "deps": [],
+     "ontem": 250,
+     "hoje": 250
+    },
+    {
+     "id": "pad",
+     "nome": {
+      "pt": "Leituras padronizadas",
+      "en": "Standardised readings"
+     },
+     "deps": [
+      "med"
+     ],
+     "ontem": 1000,
+     "hoje": 1012
+    },
+    {
+     "id": "jun",
+     "nome": {
+      "pt": "Leituras com bairro",
+      "en": "Readings with neighbourhood"
+     },
+     "deps": [
+      "pad",
+      "cad"
+     ],
+     "ontem": 1000,
+     "hoje": 640
+    },
+    {
+     "id": "sum",
+     "nome": {
+      "pt": "Consumo por bairro",
+      "en": "Usage by neighbourhood"
+     },
+     "deps": [
+      "jun"
+     ],
+     "ontem": 3,
+     "hoje": 3
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Painel da associação",
+      "en": "Association dashboard"
+     },
+     "deps": [
+      "sum"
+     ],
+     "ontem": 3,
+     "hoje": 3
+    }
+   ],
+   "culpado": "jun",
+   "pergunta2": {
+    "pt": "Agora marque o que precisa ser reprocessado depois de consertar essa etapa.",
+    "en": "Now mark what needs reprocessing after fixing that step."
+   },
+   "fb": {
+    "pt": "As leituras cresceram normalmente (1.000 para 1.012), mas \"Leituras com bairro\" caiu para 640: a junção perdeu linhas. Hoje o cadastro passou a escrever as casas em minúsculas (c1 em vez de C1), e a junção não achou o par.",
+    "en": "Readings grew normally (1,000 to 1,012), but \"Readings with neighbourhood\" fell to 640: the join lost rows. Today the house list started writing houses in lowercase (c1 instead of C1), and the join found no match."
+   },
+   "dicas": [
+    {
+     "pt": "Ande da nascente para o painel e veja onde o número cai de repente.",
+     "en": "Walk from the source to the dashboard and see where the number suddenly drops."
+    },
+    {
+     "pt": "1.000 para 1.012 é crescimento normal. 1.000 para 640, não.",
+     "en": "1,000 to 1,012 is normal growth. 1,000 to 640 isn't."
+    },
+    {
+     "pt": "\"Leituras com bairro\"; depois reprocesse ela, o consumo e o painel.",
+     "en": "\"Readings with neighbourhood\"; then reprocess it, usage and the dashboard."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "A junção perdeu linhas porque o cadastro mudou o jeito de escrever a casa. Qual conserto dura mais?",
+    "en": "The join lost rows because the house list changed how it writes the house. Which fix lasts longest?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Padronizar a chave (tudo maiúsculo) antes de juntar e criar um teste que avisa quando a junção perde linhas",
+      "en": "Standardise the key (all uppercase) before joining and add a test that warns when the join loses rows"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Conserta a causa e deixa um alarme para a próxima vez.",
+      "en": "Right. It fixes the cause and leaves an alarm for next time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Editar o painel para mostrar o número de ontem",
+      "en": "Edit the dashboard to show yesterday's number"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso esconde o problema e mente para a diretoria.",
+      "en": "That hides the problem and misleads the board."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar a junção para não exigir par",
+      "en": "Change the join so it doesn't require a match"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As leituras voltariam, mas sem bairro: a soma por bairro continuaria errada.",
+      "en": "The readings would come back, but without a neighbourhood: the per-neighbourhood sum would still be wrong."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Qual opção ataca a causa?",
+     "en": "Which option tackles the cause?"
+    },
+    {
+     "pt": "E qual ainda avisa se acontecer de novo?",
+     "en": "And which also warns if it happens again?"
+    },
+    {
+     "pt": "Padronizar a chave e criar o teste.",
+     "en": "Standardise the key and add the test."
+    }
+   ]
+  },
+  {
+   "tipo": "linhagem",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Outro dia, outro susto: o painel mostra consumo zero na Ilha. Toque na primeira etapa que mudou sem motivo.",
+    "en": "Another day, another scare: the dashboard shows zero usage on the Island. Tap the first step that changed for no reason."
+   },
+   "nos": [
+    {
+     "id": "med",
+     "nome": {
+      "pt": "Leituras dos medidores",
+      "en": "Meter readings"
+     },
+     "deps": [],
+     "ontem": 1012,
+     "hoje": 830
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Cadastro das casas",
+      "en": "House list"
+     },
+     "deps": [],
+     "ontem": 250,
+     "hoje": 250
+    },
+    {
+     "id": "pad",
+     "nome": {
+      "pt": "Leituras padronizadas",
+      "en": "Standardised readings"
+     },
+     "deps": [
+      "med"
+     ],
+     "ontem": 1012,
+     "hoje": 830
+    },
+    {
+     "id": "jun",
+     "nome": {
+      "pt": "Leituras com bairro",
+      "en": "Readings with neighbourhood"
+     },
+     "deps": [
+      "pad",
+      "cad"
+     ],
+     "ontem": 1012,
+     "hoje": 830
+    },
+    {
+     "id": "sum",
+     "nome": {
+      "pt": "Consumo por bairro",
+      "en": "Usage by neighbourhood"
+     },
+     "deps": [
+      "jun"
+     ],
+     "ontem": 3,
+     "hoje": 3
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Painel da associação",
+      "en": "Association dashboard"
+     },
+     "deps": [
+      "sum"
+     ],
+     "ontem": 3,
+     "hoje": 3
+    }
+   ],
+   "culpado": "med",
+   "pergunta2": {
+    "pt": "Marque o que precisa rodar de novo quando as leituras da Ilha chegarem.",
+    "en": "Mark what needs to run again when the Island readings arrive."
+   },
+   "fb": {
+    "pt": "O problema começou na nascente: chegaram 182 leituras a menos, justamente as da Ilha. O resto do caminho só repassou o que recebeu. Quando o medidor voltar, tudo a jusante roda de novo.",
+    "en": "The problem started at the source: 182 fewer readings arrived, exactly the Island's. The rest of the path just passed on what it got. When the meter is back, everything downstream runs again."
+   },
+   "dicas": [
+    {
+     "pt": "Ande da nascente para o painel.",
+     "en": "Walk from the source to the dashboard."
+    },
+    {
+     "pt": "A queda aparece logo na primeira etapa.",
+     "en": "The drop shows up at the very first step."
+    },
+    {
+     "pt": "Leituras dos medidores, e reprocessar tudo o que vem depois delas.",
+     "en": "Meter readings, and reprocess everything after them."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

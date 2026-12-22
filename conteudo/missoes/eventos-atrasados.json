@@ -1,0 +1,249 @@
+{
+ "id": "eventos-atrasados",
+ "mundo": 7,
+ "quem": "reed",
+ "titulo": {
+  "pt": "Eventos que chegam atrasados",
+  "en": "Events that arrive late"
+ },
+ "resumo": {
+  "pt": "Hora do evento e hora de chegada, janelas de tempo e atrasos.",
+  "en": "Event time versus arrival time, time windows and lateness."
+ },
+ "seo": {
+  "slug": "janelas-de-tempo-streaming",
+  "titulo": {
+   "pt": "Janelas de tempo e eventos atrasados em streaming: aula grátis",
+   "en": "Time windows and late events in streaming: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a diferença entre a hora do evento e a hora de chegada, como funcionam janelas de tempo e o que fazer com eventos atrasados.",
+   "en": "Learn the difference between event time and arrival time, how time windows work and what to do with late events."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Na correnteza, nem tudo chega na ordem. Um sensor perde o sinal debaixo da ponte e manda tudo atrasado quando volta.",
+    "en": "In a stream, not everything arrives in order. A sensor loses signal under the bridge and sends everything late when it comes back."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "Duas horas para cada evento",
+    "en": "Two times for every event"
+   },
+   "texto": {
+    "pt": "Todo evento tem a hora em que aconteceu (hora do evento) e a hora em que chegou até nós (hora de chegada). Para contar \"quanto choveu entre 8h00 e 8h10\", a gente agrupa pela hora do evento numa janela de 10 minutos. Um evento atrasado ainda pertence à janela em que aconteceu, e o sistema decide quanto tempo espera por ele.",
+    "en": "Every event has the time it happened (event time) and the time it reached us (arrival time). To count \"how much it rained between 8:00 and 8:10\", we group by event time in a 10-minute window. A late event still belongs to the window it happened in, and the system decides how long to wait for it."
+   },
+   "figura": [
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "Aconteceu: 8h04",
+      "en": "Happened: 8:04"
+     }
+    },
+    {
+     "ico": "corredeira",
+     "t": {
+      "pt": "Chegou: 8h16",
+      "en": "Arrived: 8:16"
+     }
+    },
+    {
+     "ico": "agenda",
+     "t": {
+      "pt": "Janela 8h00 a 8h10",
+      "en": "Window 8:00 to 8:10"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "previsao",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Contando pela HORA DO EVENTO, quantos eventos pertencem à janela das 8h00 às 8h10?",
+    "en": "Counting by EVENT TIME, how many events belong to the 8:00 to 8:10 window?"
+   },
+   "resposta": 4,
+   "fb": {
+    "pt": "E1 (8h02), E2 (8h07), E3 (8h09) e E5 (8h04). E4 aconteceu às 8h12, já na próxima janela.",
+    "en": "E1 (8:02), E2 (8:07), E3 (8:09) and E5 (8:04). E4 happened at 8:12, in the next window."
+   },
+   "dicas": [
+    {
+     "pt": "Olhe só a coluna \"aconteceu\".",
+     "en": "Look only at the \"aconteceu\" (happened) column."
+    },
+    {
+     "pt": "Antes das 8h10: quais?",
+     "en": "Before 8:10: which ones?"
+    },
+    {
+     "pt": "4.",
+     "en": "4."
+    }
+   ],
+   "tabela": {
+    "colunas": [
+     "evento",
+     "aconteceu",
+     "chegou"
+    ],
+    "linhas": [
+     [
+      "E1",
+      "08:02",
+      "08:02"
+     ],
+     [
+      "E2",
+      "08:07",
+      "08:08"
+     ],
+     [
+      "E3",
+      "08:09",
+      "08:21"
+     ],
+     [
+      "E4",
+      "08:12",
+      "08:12"
+     ],
+     [
+      "E5",
+      "08:04",
+      "08:16"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "previsao",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "E se contasse pela HORA DE CHEGADA? Quantos eventos cairiam na janela das 8h00 às 8h10?",
+    "en": "What if you counted by ARRIVAL TIME? How many events would fall in the 8:00 to 8:10 window?"
+   },
+   "resposta": 2,
+   "fb": {
+    "pt": "Só E1 e E2. Contar pela chegada jogaria E3 e E5 na janela errada, e o gráfico da chuva ficaria torto.",
+    "en": "Only E1 and E2. Counting by arrival would put E3 and E5 in the wrong window, skewing the rain chart."
+   },
+   "dicas": [
+    {
+     "pt": "Agora olhe a coluna \"chegou\".",
+     "en": "Now look at the \"chegou\" (arrived) column."
+    },
+    {
+     "pt": "E3 e E5 chegaram depois das 8h10.",
+     "en": "E3 and E5 arrived after 8:10."
+    },
+    {
+     "pt": "2.",
+     "en": "2."
+    }
+   ],
+   "tabela": {
+    "colunas": [
+     "evento",
+     "aconteceu",
+     "chegou"
+    ],
+    "linhas": [
+     [
+      "E1",
+      "08:02",
+      "08:02"
+     ],
+     [
+      "E2",
+      "08:07",
+      "08:08"
+     ],
+     [
+      "E3",
+      "08:09",
+      "08:21"
+     ],
+     [
+      "E4",
+      "08:12",
+      "08:12"
+     ],
+     [
+      "E5",
+      "08:04",
+      "08:16"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "A janela das 8h00 às 8h10 fecha às 8h15 (espera 5 minutos por atrasados). E5 chegou às 8h16. O que é mais honesto fazer com ele?",
+    "en": "The 8:00 to 8:10 window closes at 8:15 (it waits 5 minutes for late events). E5 arrived at 8:16. What's the most honest thing to do with it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Guardar à parte como atrasado e atualizar a janela depois, avisando",
+      "en": "Keep it aside as late and update the window later, flagging it"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. O dado não some e a correção fica visível.",
+      "en": "Right. The data isn't lost and the correction is visible."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Jogar E5 fora",
+      "en": "Throw E5 away"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Jogar fora deixa a janela errada para sempre, sem ninguém saber.",
+      "en": "Throwing it away leaves the window wrong forever, without anyone knowing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Colocar E5 na janela das 8h10 às 8h20, pela chegada",
+      "en": "Put E5 in the 8:10 to 8:20 window, by arrival"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "E5 aconteceu às 8h04: colocar em outra janela é mentir sobre quando choveu.",
+      "en": "E5 happened at 8:04: putting it in another window misstates when it rained."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "E5 é um dado verdadeiro, só atrasado.",
+     "en": "E5 is real data, just late."
+    },
+    {
+     "pt": "Nem jogar fora, nem mudar de janela.",
+     "en": "Neither throw away nor move windows."
+    },
+    {
+     "pt": "Guardar à parte e corrigir a janela depois.",
+     "en": "Keep aside and correct the window later."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

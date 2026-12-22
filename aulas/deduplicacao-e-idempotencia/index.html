@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Deduplicação e idempotência em dados: aula grátis · Beaver.flow</title>
+<meta name="description" content="Aprenda do zero a encontrar registros duplicados por chave, separar reenvio de correção e reprocessar um lote sem duplicar dados.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/deduplicacao-e-idempotencia/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Deduplicação e idempotência em dados: aula grátis · Beaver.flow">
+<meta property="og:description" content="Aprenda do zero a encontrar registros duplicados por chave, separar reenvio de correção e reprocessar um lote sem duplicar dados.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/deduplicacao-e-idempotencia/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Deduplicação e idempotência em dados: aula grátis",
+  "description": "Aprenda do zero a encontrar registros duplicados por chave, separar reenvio de correção e reprocessar um lote sem duplicar dados.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/deduplicacao-e-idempotencia/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><g class="ilha-boia"><ellipse class="ondula" cx="130" cy="130" rx="122" ry="40" fill="#77B3C7" opacity=".35"/><ellipse cx="130" cy="128" rx="108" ry="33" fill="none" stroke="#D8EEF4" stroke-width="1.5" stroke-dasharray="14 10" opacity=".8"/><ellipse cx="130" cy="113" rx="94" ry="42" fill="#76552F"/><path d="M38,104 C60,128 200,128 222,104" fill="none" stroke="#946B3F" stroke-width="5" opacity=".7"/><path d="M40,96 C64,120 196,120 220,96" fill="none" stroke="#A77B4C" stroke-width="4" opacity=".7"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="#6E9A6F"/><ellipse cx="116" cy="84" rx="66" ry="26" fill="#FFFFFF" opacity=".08"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="none" stroke="#3F6343" stroke-width="1.5" opacity=".5"/><g transform="translate(204,84) scale(0.85)"><ellipse cx="3" cy="1" rx="11" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.6" y="-8" width="3.2" height="9" fill="#6E4E2C"/><path d="M0,-34 L11,-14 H-11 Z" fill="#3F6343"/><path d="M0,-27 L13,-6 H-13 Z" fill="#4F7653"/><path d="M0,-34 L11,-14 H2 Z M0,-27 L13,-6 H3 Z" fill="#29463F" opacity=".35"/></g><g transform="translate(78,112) scale(0.7)"><ellipse cx="3" cy="1" rx="12" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.8" y="-10" width="3.6" height="11" fill="#6E4E2C"/><circle cx="0" cy="-18" r="11" fill="#4F7653"/><circle cx="-5" cy="-21" r="6" fill="#638E65"/><circle cx="5" cy="-13" r="6" fill="#3F6343" opacity=".7"/></g><path d="M156,118 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><path d="M96,70 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="124" cy="102" rx="56" ry="12" fill="#1E3530" opacity=".2"/><polygon points="69,77.5 165,125.5 165,119.5 69,71.5" fill="#946B3F"/><polygon points="165,125.5 179,118.5 179,112.5 165,119.5" fill="#7E5A33"/><polygon points="83,64.5 179,112.5 165,119.5 69,71.5" fill="#77B3C7"/><rect x="108" y="58" width="4" height="40" fill="#5E4227"/><rect x="140" y="72" width="4" height="40" fill="#5E4227"/><path d="M108,60 L144,76" stroke="#5E4227" stroke-width="5" stroke-linecap="round"/><g class="balanca"><path d="M112,66 L140,79 L140,98 L112,85 Z" fill="#E8E2D0" stroke="#6E4E2C" stroke-width="1.5"/><path d="M116,70 V87 M122,72 V90 M128,75 V93 M134,78 V96 M112,74 L140,87 M112,80 L140,93" stroke="#8A6236" stroke-width=".8"/></g><path d="M173,94 V108 A11,5.5 0 0 0 195,108 V94 Z" fill="#8E3E2A"/><path d="M173,108 A11,5.5 0 0 0 195,108" fill="none" stroke="#5E2A1C" stroke-width="1.2" opacity=".5"/><ellipse cx="184" cy="94" rx="11" ry="5.5" fill="#B5543C" stroke="#5E2A1C" stroke-width="1.4"/><path d="M178,92 l5,4 8,-9" stroke="#F1EEE1" stroke-width="0" fill="none"/><rect x="60" y="78" width="3" height="16" fill="#6E4E2C"/><rect x="52" y="68" width="20" height="13" rx="2" fill="#F1EEE1" stroke="#29463F" stroke-width="1.5"/><path d="M56,75 l3,3 6,-6" stroke="#3E7F95" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Mundo 05 · Quality" data-en="World 05 · Quality">Mundo 05 · Quality</span></p>
+      <h1 data-pt="Deduplicação e idempotência em dados: aula grátis" data-en="Deduplication and idempotency in data: free lesson">Deduplicação e idempotência em dados: aula grátis</h1>
+      <p class="lead" data-pt="Registros repetidos, chaves e reprocessar sem duplicar (idempotência)." data-en="Repeated records, keys and reprocessing without duplicates (idempotency).">Registros repetidos, chaves e reprocessar sem duplicar (idempotência).</p>
+      <p class="acoes"><a class="btn grande" href="../../#/missao/cheia-de-registros"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/mapa"><span data-pt="Ver o mapa do rio" data-en="See the river map">Ver o mapa do rio</span></a></p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="A cheia de registros" data-en="The flood of records">A cheia de registros</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="A chave diz quem é quem" data-en="The key says who is who">A chave diz quem é quem</h2>
+        <p data-pt="Cada registro precisa de uma chave: o campo que o identifica sem dúvida, como id_leitura. Se a mesma chave aparece duas vezes com o mesmo conteúdo, é um reenvio, e fica só uma. Um fluxo bem feito é idempotente: rodar duas vezes com o mesmo lote dá o mesmo resultado que rodar uma, sem somar de novo." data-en="Every record needs a key: the field that identifies it beyond doubt, like id_leitura. If the same key appears twice with the same content, it&#39;s a resend, and only one stays. A well-built flow is idempotent: running it twice on the same batch gives the same result as running it once, with no double counting.">Cada registro precisa de uma chave: o campo que o identifica sem dúvida, como id_leitura. Se a mesma chave aparece duas vezes com o mesmo conteúdo, é um reenvio, e fica só uma. Um fluxo bem feito é idempotente: rodar duas vezes com o mesmo lote dá o mesmo resultado que rodar uma, sem somar de novo.</p>
+        <ol class="figura-canal"><li class="fig-estacao"><span class="fig-txt"><span data-pt="Chave: id_leitura" data-en="Key: id_leitura">Chave: id_leitura</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Mesma chave = cópia" data-en="Same key = copy">Mesma chave = cópia</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Fica uma" data-en="One stays">Fica uma</span></span></li></ol>
+      </section>
+      <section class="aula-ideia">
+        <h2 data-pt="Reenvio ou correção?" data-en="Resend or correction?">Reenvio ou correção?</h2>
+        <p data-pt="Às vezes a mesma chave volta com um valor diferente: não é cópia, é correção. O medidor da C2 marcou 900 litros por engano e, às 10h, mandou a leitura certa, 90. Aqui não basta ficar com a primeira: fica a versão mais recente de cada chave." data-en="Sometimes the same key comes back with a different value: it isn&#39;t a copy, it&#39;s a correction. C2&#39;s meter read 900 litres by mistake and, at 10 a.m., sent the right reading, 90. Keeping the first one isn&#39;t enough here: keep the most recent version of each key.">Às vezes a mesma chave volta com um valor diferente: não é cópia, é correção. O medidor da C2 marcou 900 litros por engano e, às 10h, mandou a leitura certa, 90. Aqui não basta ficar com a primeira: fica a versão mais recente de cada chave.</p>
+        <ol class="figura-canal"><li class="fig-estacao"><span class="fig-txt"><span data-pt="L2: 900 às 8h" data-en="L2: 900 at 8 a.m.">L2: 900 às 8h</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="L2: 90 às 10h" data-en="L2: 90 at 10 a.m.">L2: 90 às 10h</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Fica a mais recente" data-en="The latest stays">Fica a mais recente</span></span></li></ol>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Somando os litros de todas as linhas abaixo, como chegaram, quanto dá?" data-en="Adding up the litres of every row below, as they arrived, what do you get?">Somando os litros de todas as linhas abaixo, como chegaram, quanto dá?</span></li>
+        <li><span data-pt="Qual campo serve de chave para achar as leituras repetidas?" data-en="Which field works as the key to find repeated readings?">Qual campo serve de chave para achar as leituras repetidas?</span></li>
+        <li><span data-pt="Monte o Silver do dia: uma linha por leitura, sem cópias, e o total da casa certo." data-en="Build the day&#39;s Silver: one row per reading, no copies, with the right house totals.">Monte o Silver do dia: uma linha por leitura, sem cópias, e o total da casa certo.</span></li>
+        <li><b><span data-pt="Caso novo:" data-en="New case:">Caso novo:</span></b> <span data-pt="Chegou uma correção. Monte o total por casa usando a versão mais recente de cada leitura." data-en="A correction arrived. Build the total per house using the most recent version of each reading.">Chegou uma correção. Monte o total por casa usando a versão mais recente de cada leitura.</span></li>
+      </ol>
+      <p class="small" data-pt="Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada." data-en="Every step has explained feedback and hints in three steps. No programming or installation needed.">Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../rastreabilidade-de-dados/">← <span data-pt="De volta à nascente" data-en="Back to the source">De volta à nascente</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../testes-de-qualidade-de-dados/"><span data-pt="O contrato do lote" data-en="The batch contract">O contrato do lote</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

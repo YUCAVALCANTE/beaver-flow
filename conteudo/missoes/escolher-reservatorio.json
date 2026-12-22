@@ -1,0 +1,436 @@
+{
+ "id": "escolher-reservatorio",
+ "mundo": 3,
+ "quem": "reed",
+ "titulo": {
+  "pt": "Cada pedido, um reservatório",
+  "en": "Each request, a reservoir"
+ },
+ "resumo": {
+  "pt": "Escolher e justificar o reservatório por formato, uso e governança.",
+  "en": "Choosing and justifying the reservoir by format, use and governance."
+ },
+ "seo": {
+  "slug": "escolher-armazenamento-de-dados",
+  "titulo": {
+   "pt": "Como escolher onde guardar dados: aula grátis",
+   "en": "How to choose where to store data: free lesson"
+  },
+  "descricao": {
+   "pt": "Pratique escolher entre data lake, data warehouse e lakehouse olhando formato, uso e governança, com casos da vida real.",
+   "en": "Practise choosing between a data lake, a data warehouse and a lakehouse by looking at format, use and governance, with real-life cases."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Chegaram três pedidos e cada um quer um reservatório. Não vale escolher pelo nome mais bonito: tem que justificar.",
+    "en": "Three requests came in and each wants a reservoir. Picking the nicest name doesn't count: you have to justify it."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "Três perguntas antes de escolher",
+    "en": "Three questions before choosing"
+   },
+   "texto": {
+    "pt": "Formato: o dado já é tabela ou são arquivos soltos? Uso: vai ter consulta rápida todo dia, estudo eventual ou só guarda? Governança: quem pode ver, e é preciso histórico de mudanças? A resposta certa é a que atende às três.",
+    "en": "Format: is the data already a table or loose files? Use: will there be fast daily queries, occasional study or just storage? Governance: who may see it, and is change history needed? The right answer meets all three."
+   },
+   "figura": [
+    {
+     "ico": "tabela",
+     "t": {
+      "pt": "Formato",
+      "en": "Format"
+     }
+    },
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "Uso",
+      "en": "Use"
+     }
+    },
+    {
+     "ico": "cadeado",
+     "t": {
+      "pt": "Governança",
+      "en": "Governance"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "cenario",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Painel mensal de consumo por bairro, consultado todo dia, com acesso só para a diretoria da associação.",
+    "en": "Monthly usage dashboard by neighbourhood, queried every day, with access only for the association's board."
+   },
+   "colunas": [
+    {
+     "id": "formato",
+     "nome": {
+      "pt": "Formato que aceita",
+      "en": "Format it accepts"
+     }
+    },
+    {
+     "id": "consulta",
+     "nome": {
+      "pt": "Consultas",
+      "en": "Queries"
+     }
+    },
+    {
+     "id": "governanca",
+     "nome": {
+      "pt": "Controle e histórico",
+      "en": "Control and history"
+     }
+    }
+   ],
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lago",
+      "en": "Lake"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Qualquer arquivo",
+       "en": "Any file"
+      },
+      "consulta": {
+       "pt": "Lentas, precisa preparar",
+       "en": "Slow, needs preparing"
+      },
+      "governanca": {
+       "pt": "Pouco",
+       "en": "Little"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Consultas diárias num lago exigem preparar tudo toda vez, e o controle de acesso é fraco.",
+      "en": "Daily queries on a lake mean preparing everything every time, and access control is weak."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Armazém",
+      "en": "Warehouse"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Só tabelas definidas",
+       "en": "Defined tables only"
+      },
+      "consulta": {
+       "pt": "Rápidas",
+       "en": "Fast"
+      },
+      "governanca": {
+       "pt": "Forte",
+       "en": "Strong"
+      }
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: já é tabela, a consulta é diária e o acesso precisa ser controlado.",
+      "en": "Right: it's already a table, queries are daily and access must be controlled."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Lakehouse",
+      "en": "Lakehouse"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Arquivos com esquema",
+       "en": "Files with a schema"
+      },
+      "consulta": {
+       "pt": "Boas",
+       "en": "Good"
+      },
+      "governanca": {
+       "pt": "Forte, com versões",
+       "en": "Strong, with versions"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funcionaria, mas não há arquivos brutos aqui: é uma tabela pronta. O armazém resolve mais simples.",
+      "en": "It would work, but there are no raw files here: it's a finished table. The warehouse is simpler."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Já é tabela? Consulta todo dia? Acesso controlado?",
+     "en": "Already a table? Queried daily? Controlled access?"
+    },
+    {
+     "pt": "Três \"sim\" apontam para quem tem consulta rápida e governança forte.",
+     "en": "Three \"yeses\" point to fast queries and strong governance."
+    },
+    {
+     "pt": "O armazém.",
+     "en": "The warehouse."
+    }
+   ]
+  },
+  {
+   "tipo": "cenario",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Áudios das reuniões da comunidade, guardados por anos, que quase ninguém vai ouvir.",
+    "en": "Recordings of community meetings, kept for years, that hardly anyone will listen to."
+   },
+   "colunas": [
+    {
+     "id": "formato",
+     "nome": {
+      "pt": "Formato que aceita",
+      "en": "Format it accepts"
+     }
+    },
+    {
+     "id": "consulta",
+     "nome": {
+      "pt": "Consultas",
+      "en": "Queries"
+     }
+    },
+    {
+     "id": "governanca",
+     "nome": {
+      "pt": "Controle e histórico",
+      "en": "Control and history"
+     }
+    }
+   ],
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lago",
+      "en": "Lake"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Qualquer arquivo",
+       "en": "Any file"
+      },
+      "consulta": {
+       "pt": "Lentas, precisa preparar",
+       "en": "Slow, needs preparing"
+      },
+      "governanca": {
+       "pt": "Pouco",
+       "en": "Little"
+      }
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: arquivos de áudio, uso raro, guardar barato.",
+      "en": "Right: audio files, rare use, cheap storage."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Armazém",
+      "en": "Warehouse"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Só tabelas definidas",
+       "en": "Defined tables only"
+      },
+      "consulta": {
+       "pt": "Rápidas",
+       "en": "Fast"
+      },
+      "governanca": {
+       "pt": "Forte",
+       "en": "Strong"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Áudio não é tabela, e pagar por consulta rápida aqui é desperdício.",
+      "en": "Audio isn't a table, and paying for fast queries here is wasteful."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Lakehouse",
+      "en": "Lakehouse"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Arquivos com esquema",
+       "en": "Files with a schema"
+      },
+      "consulta": {
+       "pt": "Boas",
+       "en": "Good"
+      },
+      "governanca": {
+       "pt": "Forte, com versões",
+       "en": "Strong, with versions"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há tabela nem consulta: as regras de tabela não ajudam.",
+      "en": "There's no table and no query: table rules don't help."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Que formato é áudio?",
+     "en": "What format is audio?"
+    },
+    {
+     "pt": "Uso raro pede guarda barata.",
+     "en": "Rare use calls for cheap storage."
+    },
+    {
+     "pt": "O lago.",
+     "en": "The lake."
+    }
+   ]
+  },
+  {
+   "tipo": "cenario",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Leituras brutas dos sensores, em arquivos, que precisam de consultas em SQL e de histórico: quem mudou o quê e quando.",
+    "en": "Raw sensor readings, in files, that need SQL queries and history: who changed what and when."
+   },
+   "colunas": [
+    {
+     "id": "formato",
+     "nome": {
+      "pt": "Formato que aceita",
+      "en": "Format it accepts"
+     }
+    },
+    {
+     "id": "consulta",
+     "nome": {
+      "pt": "Consultas",
+      "en": "Queries"
+     }
+    },
+    {
+     "id": "governanca",
+     "nome": {
+      "pt": "Controle e histórico",
+      "en": "Control and history"
+     }
+    }
+   ],
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lago",
+      "en": "Lake"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Qualquer arquivo",
+       "en": "Any file"
+      },
+      "consulta": {
+       "pt": "Lentas, precisa preparar",
+       "en": "Slow, needs preparing"
+      },
+      "governanca": {
+       "pt": "Pouco",
+       "en": "Little"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O lago guarda os arquivos, mas não dá histórico nem consulta boa.",
+      "en": "The lake stores the files, but gives no history or good queries."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Armazém",
+      "en": "Warehouse"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Só tabelas definidas",
+       "en": "Defined tables only"
+      },
+      "consulta": {
+       "pt": "Rápidas",
+       "en": "Fast"
+      },
+      "governanca": {
+       "pt": "Forte",
+       "en": "Strong"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O armazém pediria transformar tudo em tabela antes, perdendo o bruto.",
+      "en": "The warehouse would require turning everything into tables first, losing the raw data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Lakehouse",
+      "en": "Lakehouse"
+     },
+     "valores": {
+      "formato": {
+       "pt": "Arquivos com esquema",
+       "en": "Files with a schema"
+      },
+      "consulta": {
+       "pt": "Boas",
+       "en": "Good"
+      },
+      "governanca": {
+       "pt": "Forte, com versões",
+       "en": "Strong, with versions"
+      }
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: os arquivos ficam no lago e ganham esquema, consultas e versões por cima.",
+      "en": "Right: the files stay in the lake and gain a schema, queries and versions on top."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "São arquivos, mas precisam de consulta e histórico.",
+     "en": "They're files, but they need queries and history."
+    },
+    {
+     "pt": "Quem dá regras de tabela a arquivos?",
+     "en": "What gives table rules to files?"
+    },
+    {
+     "pt": "O lakehouse.",
+     "en": "The lakehouse."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

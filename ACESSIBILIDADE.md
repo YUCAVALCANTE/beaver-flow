@@ -25,11 +25,23 @@ Antes das correções: 8 apontamentos somando as telas e os três tamanhos.
 - Teclado: há link "Pular para o conteúdo" e o foco aparece em todos os links e botões.
 - Movimento: o botão "Pausar animações" para a cena, que também respeita "reduzir movimento" do sistema.
 
+## Auditoria do jogo, 22/12/2026
+
+**Telas auditadas:** início, mapa do rio, revisão, "Já sei um pouco", certificado, um passo de cada tipo de missão (fala, ideia, classificar, ordenar, fluxo, cenário, marcar, previsão, escolha, dag, jusante, partição, linhagem), a ementa, a lista de aulas, uma aula e a 404, em português e inglês, temas claro e escuro, nos três tamanhos.
+
+| Problema | Critério | Correção |
+|---|---|---|
+| O passo de fala não tinha título de nível 1 | boas práticas | A fala do personagem virou o h1 do passo. |
+| O nome de quem fala (Beaver, verde-musgo) tinha contraste baixo no balão | 1.4.3 | Verde mais escuro (#3D6A45). |
+| Botão de idioma do jogo e das aulas com nome diferente do texto visível | 2.5.3 | "EN: switch to English" / "PT: mudar para português". |
+| No celular, o "<" de voltar à Code Fauna tinha menos de 24 px | 2.5.8 | Área mínima de 28 × 32 px. |
+
+**Resultado:** 0 problemas em todas as telas. Os laboratórios funcionam só com cliques ou teclado (nada de arrastar), cada resultado é anunciado numa região viva e os sons podem ser desligados.
+
 ## O que ainda falta
 
-1. Quando o jogo existir: auditar todas as telas dele (modelo de experiência do Coral.py e do Silk.web) e acrescentar ao teste.
-2. Leitor de tela de verdade (NVDA, VoiceOver, TalkBack).
-3. Celular real: o teste usa emulação.
+1. Leitor de tela de verdade (NVDA, VoiceOver, TalkBack).
+2. Celular real: o teste usa emulação.
 
 ## Como rodar
 

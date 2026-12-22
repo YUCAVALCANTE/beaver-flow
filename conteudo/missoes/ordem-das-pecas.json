@@ -1,0 +1,499 @@
+{
+ "id": "ordem-das-pecas",
+ "mundo": 2,
+ "quem": "brook",
+ "titulo": {
+  "pt": "A ordem das peças",
+  "en": "The order of the pieces"
+ },
+ "resumo": {
+  "pt": "Cada peça só enxerga o que chegou até ela: padronizar antes de filtrar.",
+  "en": "Each piece only sees what reached it: standardise before filtering."
+ },
+ "seo": {
+  "slug": "transformacao-de-dados",
+  "titulo": {
+   "pt": "Transformação de dados em ordem: aula grátis com exercícios",
+   "en": "Data transformation in order: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Monte um fluxo de transformação de dados do zero: padronizar datas, filtrar e juntar tabelas, e veja por que a ordem das etapas muda o resultado.",
+   "en": "Build a data transformation flow from scratch: standardise dates, filter and join tables, and see why the order of steps changes the result."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "brook",
+   "texto": {
+    "pt": "Eu sou a Brook e cuido da qualidade. Um medidor escreve a data como 01/03/2026 e o outro como 2026-03-01. Para o computador, isso são dois dias diferentes.",
+    "en": "I'm Brook and I look after quality. One meter writes the date as 01/03/2026 and the other as 2026-03-01. To a computer, those are two different days."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "brook",
+   "titulo": {
+    "pt": "Uma peça só vê o que chegou até ela",
+    "en": "A piece only sees what reached it"
+   },
+   "texto": {
+    "pt": "Um fluxo é uma fila de peças. Cada peça recebe a tabela da anterior, faz uma coisa só e passa adiante. Por isso a ordem muda o resultado: se o filtro \"só o dia 2026-03-01\" vier antes de padronizar, as linhas escritas como 01/03/2026 não passam, mesmo sendo do mesmo dia.",
+    "en": "A flow is a line of pieces. Each piece receives the table from the one before, does one single thing and passes it on. That's why order changes the result: if the \"only 2026-03-01\" filter comes before standardising, rows written as 01/03/2026 don't get through, even though they're the same day."
+   },
+   "figura": [
+    {
+     "ico": "fonte",
+     "t": {
+      "pt": "01/03/2026 e 2026-03-01",
+      "en": "01/03/2026 and 2026-03-01"
+     }
+    },
+    {
+     "ico": "fluxo",
+     "t": {
+      "pt": "Padronizar",
+      "en": "Standardise"
+     }
+    },
+    {
+     "ico": "filtro",
+     "t": {
+      "pt": "Filtrar o dia",
+      "en": "Filter the day"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "previsao",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Nas leituras abaixo, se o filtro \"data = 2026-03-01\" rodar ANTES de padronizar, quantas leituras do dia 1º de março passam?",
+    "en": "In the readings below, if the \"data = 2026-03-01\" filter runs BEFORE standardising, how many 1 March readings get through?"
+   },
+   "resposta": 2,
+   "fb": {
+    "pt": "Só passam as duas que já estavam escritas como 2026-03-01 (L2 e L4). As outras três do mesmo dia ficam para trás.",
+    "en": "Only the two already written as 2026-03-01 get through (L2 and L4). The other three from that day are left behind."
+   },
+   "dicas": [
+    {
+     "pt": "Procure na coluna data o texto exatamente igual a 2026-03-01.",
+     "en": "Look in the data column for text exactly equal to 2026-03-01."
+    },
+    {
+     "pt": "01/03/2026 não é o mesmo texto que 2026-03-01.",
+     "en": "01/03/2026 isn't the same text as 2026-03-01."
+    },
+    {
+     "pt": "São 2: L2 e L4.",
+     "en": "It's 2: L2 and L4."
+    }
+   ],
+   "tabela": {
+    "colunas": [
+     "id_leitura",
+     "id_casa",
+     "data",
+     "litros"
+    ],
+    "linhas": [
+     [
+      "L1",
+      "C1",
+      "01/03/2026",
+      120
+     ],
+     [
+      "L2",
+      "C2",
+      "2026-03-01",
+      90
+     ],
+     [
+      "L3",
+      "C3",
+      "01/03/2026",
+      150
+     ],
+     [
+      "L4",
+      "C4",
+      "2026-03-01",
+      60
+     ],
+     [
+      "L5",
+      "C5",
+      "01/03/2026",
+      200
+     ],
+     [
+      "L6",
+      "C1",
+      "02/03/2026",
+      110
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "brook",
+   "pedido": {
+    "pt": "Quero as leituras do dia 2026-03-01 com o bairro de cada casa.",
+    "en": "I want the readings for 2026-03-01 with each house's neighbourhood."
+   },
+   "fontes": {
+    "leituras": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "01/03/2026",
+      "litros": 120
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "01/03/2026",
+      "litros": 150
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "01/03/2026",
+      "litros": 200
+     },
+     {
+      "id_leitura": "L6",
+      "id_casa": "C1",
+      "data": "02/03/2026",
+      "litros": 110
+     }
+    ],
+    "cadastro": [
+     {
+      "id_casa": "C1",
+      "bairro": "Ribeira",
+      "moradores": 4
+     },
+     {
+      "id_casa": "C2",
+      "bairro": "Ribeira",
+      "moradores": 3
+     },
+     {
+      "id_casa": "C3",
+      "bairro": "Ponte",
+      "moradores": 5
+     },
+     {
+      "id_casa": "C4",
+      "bairro": "Ponte",
+      "moradores": 2
+     },
+     {
+      "id_casa": "C5",
+      "bairro": "Ilha",
+      "moradores": 6
+     }
+    ]
+   },
+   "inicio": "leituras",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Filtrar o dia 2026-03-01",
+      "en": "Filter the day 2026-03-01"
+     },
+     "op": "filtrar",
+     "campo": "data",
+     "valor": "2026-03-01"
+    },
+    {
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "op": "padronizar_data",
+     "campo": "data"
+    },
+    {
+     "nome": {
+      "pt": "Juntar o bairro pelo cadastro",
+      "en": "Join the neighbourhood from the house list"
+     },
+     "op": "juntar",
+     "fonte": "cadastro",
+     "chave": "id_casa",
+     "tipo": "inner"
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "bairro",
+     "campo": "litros",
+     "func": "soma"
+    }
+   ],
+   "gabarito": [
+    1,
+    0,
+    2
+   ],
+   "fb": {
+    "pt": "As cinco leituras do dia, todas com bairro. Padronizar primeiro fez o filtro enxergar o dia inteiro.",
+    "en": "All five readings for the day, each with its neighbourhood. Standardising first let the filter see the whole day."
+   },
+   "dicas": [
+    {
+     "pt": "Qual peça precisa trabalhar antes do filtro para ele não perder linhas?",
+     "en": "Which piece must work before the filter so it doesn't lose rows?"
+    },
+    {
+     "pt": "O pedido não fala em soma: ele quer as leituras, uma por linha.",
+     "en": "The request doesn't mention totals: it wants the readings, one per row."
+    },
+    {
+     "pt": "Padronizar as datas, Filtrar o dia, Juntar o bairro.",
+     "en": "Standardise the dates, Filter the day, Join the neighbourhood."
+    }
+   ],
+   "prever": {
+    "pergunta": {
+     "pt": "Antes de rodar: quantas leituras devem sair?",
+     "en": "Before running: how many readings should come out?"
+    },
+    "campo": 5
+   },
+   "aceitar": [
+    [
+     1,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Juntar o bairro antes ou depois de filtrar dá o mesmo resultado aqui. Por quê?",
+    "en": "Joining the neighbourhood before or after filtering gives the same result here. Why?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque juntar o bairro não mexe na data, então não muda o que o filtro enxerga",
+      "en": "Because joining the neighbourhood doesn't touch the date, so it doesn't change what the filter sees"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Duas peças só podem trocar de lugar quando uma não mexe no que a outra usa.",
+      "en": "Right. Two pieces can only swap places when one doesn't touch what the other uses."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a ordem nunca importa",
+      "en": "Because order never matters"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Você acabou de ver que importa: padronizar e filtrar não podem trocar.",
+      "en": "You just saw it does: standardise and filter can't swap."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o cadastro tem a coluna data",
+      "en": "Because the house list has a date column"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O cadastro não tem data: tem casa, bairro e moradores.",
+      "en": "The house list has no date: it has house, neighbourhood and residents."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Que coluna o filtro olha? E que coluna juntar acrescenta?",
+     "en": "Which column does the filter look at? And which column does joining add?"
+    },
+    {
+     "pt": "Juntar acrescenta bairro e moradores; o filtro olha a data.",
+     "en": "Joining adds neighbourhood and residents; the filter looks at the date."
+    },
+    {
+     "pt": "Uma peça não mexe no que a outra usa.",
+     "en": "One piece doesn't touch what the other uses."
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "brook",
+   "pedido": {
+    "pt": "Agora o indicador: o total de litros por bairro no dia 2026-03-01.",
+    "en": "Now the indicator: total litres per neighbourhood on 2026-03-01."
+   },
+   "fontes": {
+    "leituras": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "01/03/2026",
+      "litros": 120
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "01/03/2026",
+      "litros": 150
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "01/03/2026",
+      "litros": 200
+     },
+     {
+      "id_leitura": "L6",
+      "id_casa": "C1",
+      "data": "02/03/2026",
+      "litros": 110
+     }
+    ],
+    "cadastro": [
+     {
+      "id_casa": "C1",
+      "bairro": "Ribeira",
+      "moradores": 4
+     },
+     {
+      "id_casa": "C2",
+      "bairro": "Ribeira",
+      "moradores": 3
+     },
+     {
+      "id_casa": "C3",
+      "bairro": "Ponte",
+      "moradores": 5
+     },
+     {
+      "id_casa": "C4",
+      "bairro": "Ponte",
+      "moradores": 2
+     },
+     {
+      "id_casa": "C5",
+      "bairro": "Ilha",
+      "moradores": 6
+     }
+    ]
+   },
+   "inicio": "leituras",
+   "pecas": [
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "bairro",
+     "campo": "litros",
+     "func": "soma"
+    },
+    {
+     "nome": {
+      "pt": "Juntar o bairro pelo cadastro",
+      "en": "Join the neighbourhood from the house list"
+     },
+     "op": "juntar",
+     "fonte": "cadastro",
+     "chave": "id_casa",
+     "tipo": "inner"
+    },
+    {
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "op": "padronizar_data",
+     "campo": "data"
+    },
+    {
+     "nome": {
+      "pt": "Filtrar o dia 2026-03-01",
+      "en": "Filter the day 2026-03-01"
+     },
+     "op": "filtrar",
+     "campo": "data",
+     "valor": "2026-03-01"
+    }
+   ],
+   "gabarito": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "fb": {
+    "pt": "Ribeira 210, Ponte 210, Ilha 200. A soma vem no fim, quando cada leitura já tem bairro e é do dia certo.",
+    "en": "Ribeira 210, Ponte 210, Island 200. The sum comes last, once each reading has a neighbourhood and is from the right day."
+   },
+   "dicas": [
+    {
+     "pt": "A soma por bairro precisa de quê, antes dela?",
+     "en": "What does the per-neighbourhood sum need before it?"
+    },
+    {
+     "pt": "Sem bairro, não dá para somar por bairro; sem data certa, entram dias errados.",
+     "en": "Without the neighbourhood you can't sum by it; without the right date, wrong days get in."
+    },
+    {
+     "pt": "Padronizar, Filtrar, Juntar, Somar.",
+     "en": "Standardise, Filter, Join, Sum."
+    }
+   ],
+   "aceitar": [
+    [
+     2,
+     1,
+     3,
+     0
+    ],
+    [
+     1,
+     2,
+     3,
+     0
+    ]
+   ],
+   "transf": true
+  }
+ ]
+}

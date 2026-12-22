@@ -1,0 +1,371 @@
+{
+ "id": "frequencia-e-custo",
+ "mundo": 10,
+ "quem": "reed",
+ "titulo": {
+  "pt": "Quanto custa cada gota",
+  "en": "What each drop costs"
+ },
+ "resumo": {
+  "pt": "Frequência, custo e o que a decisão realmente precisa.",
+  "en": "Frequency, cost and what the decision really needs."
+ },
+ "seo": {
+  "slug": "custo-de-pipelines-na-nuvem",
+  "titulo": {
+   "pt": "Custo de pipelines de dados na nuvem: aula grátis",
+   "en": "Cost of data pipelines in the cloud: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a escolher a frequência de um pipeline de dados equilibrando custo, atualidade e trabalho de manutenção, com cenários simulados.",
+   "en": "Learn to choose a data pipeline's frequency by balancing cost, freshness and maintenance work, with simulated scenarios."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Na nuvem, cada rodada do fluxo custa um pouquinho. Rodar de minuto em minuto pode parecer ótimo, até chegar a conta. A associação tem pouco dinheiro: vamos escolher com cuidado.",
+    "en": "In the cloud, every run of the flow costs a little. Running every minute can seem great, until the bill arrives. The association has little money: let's choose carefully."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "Frescor tem preço",
+    "en": "Freshness has a price"
+   },
+   "texto": {
+    "pt": "Quanto mais vezes o fluxo roda, mais atualizado fica o painel e mais ele custa. A pergunta certa não é \"quão rápido dá?\", e sim \"de quão atualizado a decisão precisa?\". Os números deste mundo são simulados, para comparar ordens de grandeza: no mundo real, cada provedor cobra de um jeito.",
+    "en": "The more often the flow runs, the fresher the dashboard and the more it costs. The right question isn't \"how fast can it be?\", but \"how fresh does the decision need it?\". The numbers in this world are simulated, to compare orders of magnitude: in the real world, each provider charges differently."
+   },
+   "figura": [
+    {
+     "ico": "agenda",
+     "t": {
+      "pt": "Frequência",
+      "en": "Frequency"
+     }
+    },
+    {
+     "ico": "nuvem",
+     "t": {
+      "pt": "Custo",
+      "en": "Cost"
+     }
+    },
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "Atualidade",
+      "en": "Freshness"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "cenario",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "O painel é olhado na reunião semanal da associação, toda segunda de manhã. Que frequência escolher?",
+    "en": "The dashboard is looked at in the association's weekly meeting, every Monday morning. Which frequency should you choose?"
+   },
+   "colunas": [
+    {
+     "id": "custo",
+     "nome": {
+      "pt": "Custo por mês",
+      "en": "Cost per month"
+     }
+    },
+    {
+     "id": "atraso",
+     "nome": {
+      "pt": "Dado mais velho no painel",
+      "en": "Oldest data on the dashboard"
+     }
+    },
+    {
+     "id": "trabalho",
+     "nome": {
+      "pt": "Trabalho para manter",
+      "en": "Maintenance work"
+     }
+    }
+   ],
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A cada minuto",
+      "en": "Every minute"
+     },
+     "valores": {
+      "custo": {
+       "pt": "R$ 900 (simulado)",
+       "en": "$180 (simulated)"
+      },
+      "atraso": {
+       "pt": "1 minuto",
+       "en": "1 minute"
+      },
+      "trabalho": {
+       "pt": "Alto",
+       "en": "High"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Paga caro por um frescor que ninguém vê: o painel só é aberto na segunda.",
+      "en": "You pay a lot for freshness nobody sees: the dashboard is only opened on Mondays."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma vez por dia, de madrugada",
+      "en": "Once a day, overnight"
+     },
+     "valores": {
+      "custo": {
+       "pt": "R$ 12 (simulado)",
+       "en": "$2.40 (simulated)"
+      },
+      "atraso": {
+       "pt": "Até 1 dia",
+       "en": "Up to 1 day"
+      },
+      "trabalho": {
+       "pt": "Baixo",
+       "en": "Low"
+      }
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: na segunda de manhã o painel já tem o domingo inteiro, por uma fração do custo.",
+      "en": "Right: on Monday morning the dashboard already has all of Sunday, for a fraction of the cost."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma vez por mês",
+      "en": "Once a month"
+     },
+     "valores": {
+      "custo": {
+       "pt": "R$ 1 (simulado)",
+       "en": "$0.20 (simulated)"
+      },
+      "atraso": {
+       "pt": "Até 30 dias",
+       "en": "Up to 30 days"
+      },
+      "trabalho": {
+       "pt": "Baixo",
+       "en": "Low"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Barato, mas a reunião veria dados de semanas atrás.",
+      "en": "Cheap, but the meeting would see data from weeks ago."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Quando o painel é olhado?",
+     "en": "When is the dashboard looked at?"
+    },
+    {
+     "pt": "Precisa estar pronto toda segunda.",
+     "en": "It needs to be ready every Monday."
+    },
+    {
+     "pt": "Uma vez por dia, de madrugada.",
+     "en": "Once a day, overnight."
+    }
+   ]
+  },
+  {
+   "tipo": "cenario",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "O alerta de cano estourado precisa avisar em poucos minutos, senão a água do reservatório acaba. Que montagem escolher?",
+    "en": "The burst pipe alert must warn within minutes, otherwise the reservoir runs dry. Which setup should you choose?"
+   },
+   "colunas": [
+    {
+     "id": "custo",
+     "nome": {
+      "pt": "Custo por mês",
+      "en": "Cost per month"
+     }
+    },
+    {
+     "id": "atraso",
+     "nome": {
+      "pt": "Dado mais velho no painel",
+      "en": "Oldest data on the dashboard"
+     }
+    },
+    {
+     "id": "trabalho",
+     "nome": {
+      "pt": "Trabalho para manter",
+      "en": "Maintenance work"
+     }
+    }
+   ],
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lote diário",
+      "en": "Daily batch"
+     },
+     "valores": {
+      "custo": {
+       "pt": "R$ 12 (simulado)",
+       "en": "$2.40 (simulated)"
+      },
+      "atraso": {
+       "pt": "Até 1 dia",
+       "en": "Up to 1 day"
+      },
+      "trabalho": {
+       "pt": "Baixo",
+       "en": "Low"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um dia depois, o reservatório já secou.",
+      "en": "A day later, the reservoir is already dry."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Correnteza só para o sensor do cano",
+      "en": "Stream only for the pipe sensor"
+     },
+     "valores": {
+      "custo": {
+       "pt": "R$ 60 (simulado)",
+       "en": "$12 (simulated)"
+      },
+      "atraso": {
+       "pt": "Segundos",
+       "en": "Seconds"
+      },
+      "trabalho": {
+       "pt": "Médio",
+       "en": "Medium"
+      }
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: paga a correnteza só onde ela muda a decisão.",
+      "en": "Right: you pay for streaming only where it changes the decision."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Correnteza para todos os dados",
+      "en": "Stream for all data"
+     },
+     "valores": {
+      "custo": {
+       "pt": "R$ 900 (simulado)",
+       "en": "$180 (simulated)"
+      },
+      "atraso": {
+       "pt": "Segundos",
+       "en": "Seconds"
+      },
+      "trabalho": {
+       "pt": "Alto",
+       "en": "High"
+      }
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Resolve o cano, mas paga correnteza também para relatórios que não precisam.",
+      "en": "It solves the pipe, but you also pay streaming for reports that don't need it."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O alerta precisa de minutos.",
+     "en": "The alert needs minutes."
+    },
+    {
+     "pt": "Mas só o alerta precisa disso.",
+     "en": "But only the alert needs that."
+    },
+    {
+     "pt": "Correnteza só para o sensor do cano.",
+     "en": "Stream only for the pipe sensor."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "A conta da nuvem dobrou de um mês para o outro. Qual é o primeiro passo?",
+    "en": "The cloud bill doubled from one month to the next. What's the first step?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ver quais tarefas mais gastaram e se alguma passou a rodar mais vezes ou ler mais dados",
+      "en": "See which tasks spent the most and whether any started running more often or reading more data"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Custo também se observa, como frescor e volume.",
+      "en": "Right. Cost is observed too, like freshness and volume."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Desligar tudo até o mês que vem",
+      "en": "Turn everything off until next month"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O painel e o alerta de cano param junto.",
+      "en": "The dashboard and the pipe alert stop too."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mudar de provedor de nuvem",
+      "en": "Switch cloud providers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem saber a causa, o problema vai junto.",
+      "en": "Without knowing the cause, the problem moves with you."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Antes de cortar, entenda.",
+     "en": "Before cutting, understand."
+    },
+    {
+     "pt": "Quem gastou mais?",
+     "en": "Who spent the most?"
+    },
+    {
+     "pt": "Ver as tarefas que mais gastaram.",
+     "en": "See the tasks that spent the most."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

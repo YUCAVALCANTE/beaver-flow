@@ -1,0 +1,439 @@
+{
+ "id": "duas-fontes",
+ "mundo": 1,
+ "quem": "reed",
+ "titulo": {
+  "pt": "Duas fontes, um reservatório",
+  "en": "Two sources, one reservoir"
+ },
+ "resumo": {
+  "pt": "Campos obrigatórios e a primeira ingestão de verdade, sem perder identificação nem data.",
+  "en": "Required fields and the first real ingestion, without losing identifiers or dates."
+ },
+ "seo": {
+  "slug": "ingestao-de-dados",
+  "titulo": {
+   "pt": "Ingestão de dados e campos obrigatórios: aula grátis",
+   "en": "Data ingestion and required fields: free lesson"
+  },
+  "descricao": {
+   "pt": "Pratique a ingestão de dados do zero: escolha os campos obrigatórios e traga duas fontes para o mesmo reservatório sem perder a identificação e a data.",
+   "en": "Practise data ingestion from scratch: pick the required fields and bring two sources into the same reservoir without losing identifiers and dates."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Eu sou o Reed e cuido das estações. Os medidores mandam leituras todo dia, mas algumas chegam sem dizer de que casa são. Leitura sem casa não serve para nada.",
+    "en": "I'm Reed and I run the stations. The meters send readings every day, but some arrive without saying which house they're from. A reading with no house is useless."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "O que não pode faltar",
+    "en": "What can't be missing"
+   },
+   "texto": {
+    "pt": "Todo evento precisa de duas coisas para continuar útil: identificação (quem ou o quê, como id_leitura e id_casa) e tempo (quando, como a data). Sem identificação, não dá para juntar nem achar repetidos. Sem data, não dá para saber de que dia é o consumo. Esses são os campos obrigatórios.",
+    "en": "Every event needs two things to stay useful: identification (who or what, like id_leitura and id_casa) and time (when, like the date). Without identification you can't join or find duplicates. Without a date you can't tell which day the usage belongs to. These are the required fields."
+   },
+   "figura": [
+    {
+     "ico": "tabela",
+     "t": {
+      "pt": "id_leitura e id_casa: quem",
+      "en": "id_leitura and id_casa: who"
+     }
+    },
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "data: quando",
+      "en": "data: when"
+     }
+    },
+    {
+     "ico": "soma",
+     "t": {
+      "pt": "litros: quanto",
+      "en": "litros: how much"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "classificar",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Quais colunas das leituras são obrigatórias para o consumo por casa e por dia?",
+    "en": "Which reading columns are required for usage per house and per day?"
+   },
+   "categorias": [
+    {
+     "id": "obrig",
+     "nome": {
+      "pt": "Obrigatória",
+      "en": "Required"
+     }
+    },
+    {
+     "id": "opc",
+     "nome": {
+      "pt": "Pode faltar",
+      "en": "Can be missing"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "id_leitura (número da leitura)",
+      "en": "id_leitura (reading number)"
+     },
+     "cat": "obrig"
+    },
+    {
+     "texto": {
+      "pt": "id_casa",
+      "en": "id_casa"
+     },
+     "cat": "obrig"
+    },
+    {
+     "texto": {
+      "pt": "data",
+      "en": "data (date)"
+     },
+     "cat": "obrig"
+    },
+    {
+     "texto": {
+      "pt": "litros",
+      "en": "litros (litres)"
+     },
+     "cat": "obrig"
+    },
+    {
+     "texto": {
+      "pt": "cor_medidor (cor da caixa do medidor)",
+      "en": "cor_medidor (colour of the meter box)"
+     },
+     "cat": "opc"
+    }
+   ],
+   "fb": {
+    "pt": "Identificação, data e a medida são o coração do evento. A cor da caixa não muda o consumo.",
+    "en": "Identification, date and the measurement are the heart of the event. The box colour doesn't change usage."
+   },
+   "dicas": [
+    {
+     "pt": "Para cada coluna: sem ela, ainda dá para saber quanto cada casa usou em cada dia?",
+     "en": "For each column: without it, can you still tell how much each house used each day?"
+    },
+    {
+     "pt": "Só uma coluna não ajuda a responder isso.",
+     "en": "Only one column doesn't help answer that."
+    },
+    {
+     "pt": "Obrigatórias: id_leitura, id_casa, data e litros. Pode faltar: cor_medidor.",
+     "en": "Required: id_leitura, id_casa, data and litros. Can be missing: cor_medidor."
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "beaver",
+   "pedido": {
+    "pt": "Traga as leituras para o reservatório com a leitura, a casa, a data e os litros.",
+    "en": "Bring the readings into the reservoir with the reading, the house, the date and the litres."
+   },
+   "fontes": {
+    "leituras": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120,
+      "cor_medidor": "azul"
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90,
+      "cor_medidor": "azul"
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-01",
+      "litros": 150,
+      "cor_medidor": "verde"
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60,
+      "cor_medidor": "azul"
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "2026-03-01",
+      "litros": 200,
+      "cor_medidor": "verde"
+     }
+    ]
+   },
+   "inicio": "leituras",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Copiar só casa e litros",
+      "en": "Copy only house and litres"
+     },
+     "op": "selecionar",
+     "colunas": [
+      "id_casa",
+      "litros"
+     ]
+    },
+    {
+     "nome": {
+      "pt": "Copiar leitura, casa, data e litros",
+      "en": "Copy reading, house, date and litres"
+     },
+     "op": "selecionar",
+     "colunas": [
+      "id_leitura",
+      "id_casa",
+      "data",
+      "litros"
+     ]
+    },
+    {
+     "nome": {
+      "pt": "Copiar só leitura e litros",
+      "en": "Copy only reading and litres"
+     },
+     "op": "selecionar",
+     "colunas": [
+      "id_leitura",
+      "litros"
+     ]
+    }
+   ],
+   "gabarito": [
+    1
+   ],
+   "fb": {
+    "pt": "As cinco leituras chegaram com identificação e data. Agora dá para juntar, contar e conferir.",
+    "en": "All five readings arrived with identification and date. Now we can join, count and check."
+   },
+   "dicas": [
+    {
+     "pt": "Que colunas o pedido citou?",
+     "en": "Which columns did the request mention?"
+    },
+    {
+     "pt": "Você precisa de quatro colunas e só uma peça leva as quatro.",
+     "en": "You need four columns and only one piece keeps all four."
+    },
+    {
+     "pt": "Use só a peça \"Copiar leitura, casa, data e litros\".",
+     "en": "Use only the piece \"Copy reading, house, date and litres\"."
+    }
+   ],
+   "prever": {
+    "pergunta": {
+     "pt": "Antes de rodar: quantas leituras devem chegar ao reservatório?",
+     "en": "Before running: how many readings should reach the reservoir?"
+    },
+    "campo": 5
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Por que não basta copiar só a casa e os litros?",
+    "en": "Why isn't copying just the house and litres enough?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sem a data, não dá para saber de que dia é cada consumo, e sem id_leitura não dá para achar repetidos",
+      "en": "Without the date you can't tell which day each usage is from, and without id_leitura you can't find duplicates"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Exato. Perder um campo obrigatório na entrada é perder para sempre.",
+      "en": "Exactly. Losing a required field on the way in means losing it for good."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o reservatório só aceita quatro colunas",
+      "en": "Because the reservoir only accepts four columns"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O reservatório aceita o que mandarmos. O problema é o que deixa de ser possível depois.",
+      "en": "The reservoir takes whatever we send. The problem is what becomes impossible afterwards."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não tem problema, os litros são o que importa",
+      "en": "It's fine, the litres are what matters"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Litros sem data e sem identificação não respondem \"quanto, quando e de quem\".",
+      "en": "Litres with no date and no identification can't answer \"how much, when and whose\"."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O que você não conseguiria responder sem a data?",
+     "en": "What couldn't you answer without the date?"
+    },
+    {
+     "pt": "E sem id_leitura, como saber se a mesma leitura veio duas vezes?",
+     "en": "And without id_leitura, how would you know the same reading came twice?"
+    },
+    {
+     "pt": "A resposta certa fala da data e do id_leitura.",
+     "en": "The right answer mentions the date and id_leitura."
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "reed",
+   "pedido": {
+    "pt": "Uma segunda nascente: a Ilha usa outro medidor, que também manda a bateria. Junte as duas fontes num só reservatório, só com leitura, casa, data e litros.",
+    "en": "A second spring: the Island uses another meter, which also sends its battery level. Bring both sources into one reservoir, with only reading, house, date and litres."
+   },
+   "fontes": {
+    "leituras": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120,
+      "cor_medidor": "azul"
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90,
+      "cor_medidor": "azul"
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-01",
+      "litros": 150,
+      "cor_medidor": "verde"
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60,
+      "cor_medidor": "azul"
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "2026-03-01",
+      "litros": 200,
+      "cor_medidor": "verde"
+     }
+    ],
+    "leituras_ilha": [
+     {
+      "id_leitura": "L6",
+      "id_casa": "C5",
+      "data": "2026-03-02",
+      "litros": 190,
+      "bateria": "80%"
+     },
+     {
+      "id_leitura": "L7",
+      "id_casa": "C5",
+      "data": "2026-03-03",
+      "litros": 210,
+      "bateria": "75%"
+     }
+    ]
+   },
+   "inicio": "leituras",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Trazer as leituras da Ilha",
+      "en": "Bring in the Island readings"
+     },
+     "op": "unir",
+     "fonte": "leituras_ilha"
+    },
+    {
+     "nome": {
+      "pt": "Copiar leitura, casa, data e litros",
+      "en": "Copy reading, house, date and litres"
+     },
+     "op": "selecionar",
+     "colunas": [
+      "id_leitura",
+      "id_casa",
+      "data",
+      "litros"
+     ]
+    },
+    {
+     "nome": {
+      "pt": "Copiar só casa e litros",
+      "en": "Copy only house and litres"
+     },
+     "op": "selecionar",
+     "colunas": [
+      "id_casa",
+      "litros"
+     ]
+    }
+   ],
+   "gabarito": [
+    0,
+    1
+   ],
+   "fb": {
+    "pt": "Sete leituras, das duas fontes, no mesmo formato. A ordem importou: escolher as colunas depois de juntar deixa tudo igual.",
+    "en": "Seven readings, from both sources, in the same shape. The order mattered: picking the columns after joining makes everything match."
+   },
+   "dicas": [
+    {
+     "pt": "Quantas fontes precisam entrar, e quais colunas precisam sair?",
+     "en": "How many sources need to come in, and which columns need to come out?"
+    },
+    {
+     "pt": "Se você escolher as colunas antes de trazer a Ilha, a bateria da Ilha passa direto.",
+     "en": "If you pick the columns before bringing in the Island, the Island's battery slips through."
+    },
+    {
+     "pt": "Primeiro \"Trazer as leituras da Ilha\", depois \"Copiar leitura, casa, data e litros\".",
+     "en": "First \"Bring in the Island readings\", then \"Copy reading, house, date and litres\"."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

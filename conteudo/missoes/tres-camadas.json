@@ -1,0 +1,421 @@
+{
+ "id": "tres-camadas",
+ "mundo": 4,
+ "quem": "beaver",
+ "titulo": {
+  "pt": "Bronze, Silver e Gold",
+  "en": "Bronze, Silver and Gold"
+ },
+ "resumo": {
+  "pt": "As camadas do reservatório: bruto preservado, dado tratado e indicador.",
+  "en": "The reservoir's layers: preserved raw data, treated data and indicators."
+ },
+ "seo": {
+  "slug": "arquitetura-medalhao-bronze-silver-gold",
+  "titulo": {
+   "pt": "Arquitetura medalhão (Bronze, Silver, Gold): aula grátis",
+   "en": "Medallion architecture (Bronze, Silver, Gold): free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda do zero a arquitetura medalhão: Bronze com o dado bruto, Silver com o dado limpo e Gold com os indicadores, montando cada camada.",
+   "en": "Learn the medallion architecture from scratch: Bronze with raw data, Silver with clean data and Gold with indicators, building each layer."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "beaver",
+   "texto": {
+    "pt": "Um bom reservatório tem andares. Embaixo, a água como chegou. No meio, a água filtrada. Em cima, a água pronta para beber. Com dados, os andares têm nome de medalha.",
+    "en": "A good reservoir has floors. At the bottom, water as it arrived. In the middle, filtered water. On top, water ready to drink. With data, the floors are named after medals."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "beaver",
+   "titulo": {
+    "pt": "Três camadas",
+    "en": "Three layers"
+   },
+   "texto": {
+    "pt": "Bronze guarda o dado exatamente como chegou, e nunca é sobrescrito. Silver tem o dado tratado: datas padronizadas, sem linhas quebradas, com as informações juntadas. Gold tem os indicadores prontos para decidir, como o total por bairro. Cada camada nasce da anterior, e por isso sempre dá para refazer as de cima a partir do Bronze.",
+    "en": "Bronze keeps data exactly as it arrived, and is never overwritten. Silver holds treated data: standardised dates, no broken rows, information joined in. Gold holds indicators ready for decisions, like the total per neighbourhood. Each layer is built from the one below, so the upper ones can always be rebuilt from Bronze."
+   },
+   "figura": [
+    {
+     "ico": "camadas",
+     "t": {
+      "pt": "Bronze: como chegou",
+      "en": "Bronze: as it arrived"
+     }
+    },
+    {
+     "ico": "qualidade",
+     "t": {
+      "pt": "Silver: tratado",
+      "en": "Silver: treated"
+     }
+    },
+    {
+     "ico": "soma",
+     "t": {
+      "pt": "Gold: indicador",
+      "en": "Gold: indicator"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "classificar",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Em que camada fica cada tabela?",
+    "en": "Which layer does each table belong to?"
+   },
+   "categorias": [
+    {
+     "id": "bronze",
+     "nome": {
+      "pt": "Bronze",
+      "en": "Bronze"
+     }
+    },
+    {
+     "id": "silver",
+     "nome": {
+      "pt": "Silver",
+      "en": "Silver"
+     }
+    },
+    {
+     "id": "gold",
+     "nome": {
+      "pt": "Gold",
+      "en": "Gold"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "As leituras do jeito que os medidores mandaram, com datas misturadas",
+      "en": "The readings exactly as the meters sent them, with mixed dates"
+     },
+     "cat": "bronze"
+    },
+    {
+     "texto": {
+      "pt": "As leituras com datas padronizadas e o bairro de cada casa",
+      "en": "The readings with standardised dates and each house's neighbourhood"
+     },
+     "cat": "silver"
+    },
+    {
+     "texto": {
+      "pt": "O total de litros por bairro no mês",
+      "en": "Total litres per neighbourhood for the month"
+     },
+     "cat": "gold"
+    },
+    {
+     "texto": {
+      "pt": "O arquivo do cadastro como a associação enviou",
+      "en": "The house list file as the association sent it"
+     },
+     "cat": "bronze"
+    },
+    {
+     "texto": {
+      "pt": "A média de litros por morador em cada bairro",
+      "en": "Average litres per resident in each neighbourhood"
+     },
+     "cat": "gold"
+    }
+   ],
+   "fb": {
+    "pt": "Bronze é como chegou, Silver é tratado, Gold é resumo para decidir.",
+    "en": "Bronze is as it arrived, Silver is treated, Gold is a summary for decisions."
+   },
+   "dicas": [
+    {
+     "pt": "Está como chegou, está tratado ou é um resumo?",
+     "en": "Is it as it arrived, treated, or a summary?"
+    },
+    {
+     "pt": "Totais e médias são Gold.",
+     "en": "Totals and averages are Gold."
+    },
+    {
+     "pt": "Bronze: leituras e cadastro como chegaram. Silver: leituras padronizadas com bairro. Gold: total e média.",
+     "en": "Bronze: readings and house list as they arrived. Silver: standardised readings with neighbourhood. Gold: total and average."
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "beaver",
+   "pedido": {
+    "pt": "Monte o Silver: datas padronizadas, sem leitura sem litros e com o bairro de cada casa. Nada de resumir ainda.",
+    "en": "Build Silver: standardised dates, no reading without litres, and each house's neighbourhood. No summarising yet."
+   },
+   "fontes": {
+    "bronze_leituras": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "01/03/2026",
+      "litros": 120
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "01/03/2026",
+      "litros": 150
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "01/03/2026",
+      "litros": null
+     },
+     {
+      "id_leitura": "L6",
+      "id_casa": "C5",
+      "data": "2026-03-01",
+      "litros": 200
+     }
+    ],
+    "cadastro": [
+     {
+      "id_casa": "C1",
+      "bairro": "Ribeira",
+      "moradores": 4
+     },
+     {
+      "id_casa": "C2",
+      "bairro": "Ribeira",
+      "moradores": 3
+     },
+     {
+      "id_casa": "C3",
+      "bairro": "Ponte",
+      "moradores": 5
+     },
+     {
+      "id_casa": "C4",
+      "bairro": "Ponte",
+      "moradores": 2
+     },
+     {
+      "id_casa": "C5",
+      "bairro": "Ilha",
+      "moradores": 6
+     }
+    ]
+   },
+   "inicio": "bronze_leituras",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "op": "padronizar_data",
+     "campo": "data"
+    },
+    {
+     "nome": {
+      "pt": "Tirar leituras sem litros",
+      "en": "Remove readings without litres"
+     },
+     "op": "filtrar_vazios",
+     "campo": "litros"
+    },
+    {
+     "nome": {
+      "pt": "Juntar o bairro pelo cadastro",
+      "en": "Join the neighbourhood from the house list"
+     },
+     "op": "juntar",
+     "fonte": "cadastro",
+     "chave": "id_casa",
+     "tipo": "inner"
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "bairro",
+     "campo": "litros",
+     "func": "soma"
+    }
+   ],
+   "gabarito": [
+    0,
+    1,
+    2
+   ],
+   "fb": {
+    "pt": "O Silver tem 5 leituras limpas com bairro. A leitura sem litros foi para os rejeitados, e o Bronze continua inteiro.",
+    "en": "Silver has 5 clean readings with neighbourhoods. The reading without litres went to the rejects, and Bronze is still whole."
+   },
+   "dicas": [
+    {
+     "pt": "O Silver ainda tem uma linha por leitura?",
+     "en": "Does Silver still have one row per reading?"
+    },
+    {
+     "pt": "Somar é coisa do Gold; aqui são três peças.",
+     "en": "Summing is Gold's job; here it's three pieces."
+    },
+    {
+     "pt": "Padronizar, Tirar sem litros, Juntar o bairro.",
+     "en": "Standardise, Remove without litres, Join the neighbourhood."
+    }
+   ],
+   "prever": {
+    "pergunta": {
+     "pt": "Antes de rodar: quantas leituras chegam ao Silver?",
+     "en": "Before running: how many readings reach Silver?"
+    },
+    "campo": 5
+   },
+   "aceitar": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "beaver",
+   "pedido": {
+    "pt": "Agora o Gold, a partir do Silver: o total de litros de cada bairro.",
+    "en": "Now Gold, from Silver: the total litres for each neighbourhood."
+   },
+   "fontes": {
+    "silver_leituras": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120,
+      "bairro": "Ribeira",
+      "moradores": 4
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90,
+      "bairro": "Ribeira",
+      "moradores": 3
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-01",
+      "litros": 150,
+      "bairro": "Ponte",
+      "moradores": 5
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60,
+      "bairro": "Ponte",
+      "moradores": 2
+     },
+     {
+      "id_leitura": "L6",
+      "id_casa": "C5",
+      "data": "2026-03-01",
+      "litros": 200,
+      "bairro": "Ilha",
+      "moradores": 6
+     }
+    ]
+   },
+   "inicio": "silver_leituras",
+   "pecas": [
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "data",
+     "campo": "litros",
+     "func": "soma"
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "bairro",
+     "campo": "litros",
+     "func": "soma"
+    },
+    {
+     "nome": "leituras",
+     "op": "agregar",
+     "por": "bairro",
+     "campo": "litros",
+     "func": "contagem"
+    }
+   ],
+   "gabarito": [
+    1
+   ],
+   "fb": {
+    "pt": "Ribeira 210, Ponte 210, Ilha 200: o indicador que a associação vai usar.",
+    "en": "Ribeira 210, Ponte 210, Island 200: the indicator the association will use."
+   },
+   "dicas": [
+    {
+     "pt": "O pedido fala em total de litros, e por quê?",
+     "en": "The request is about total litres, and grouped by what?"
+    },
+    {
+     "pt": "Por bairro, somando.",
+     "en": "By neighbourhood, summing."
+    },
+    {
+     "pt": "Só a peça \"Somar litros por bairro\".",
+     "en": "Only the piece \"Add up litres by neighbourhood\"."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

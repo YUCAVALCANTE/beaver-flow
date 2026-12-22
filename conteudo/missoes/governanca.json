@@ -1,0 +1,307 @@
+{
+ "id": "governanca",
+ "mundo": 10,
+ "quem": "brook",
+ "titulo": {
+  "pt": "Cuidar de quem está nos dados",
+  "en": "Caring for the people in the data"
+ },
+ "resumo": {
+  "pt": "Dados pessoais, minimização, acesso e retenção.",
+  "en": "Personal data, minimisation, access and retention."
+ },
+ "seo": {
+  "slug": "governanca-e-privacidade-de-dados",
+  "titulo": {
+   "pt": "Governança e privacidade de dados (LGPD): aula grátis",
+   "en": "Data governance and privacy: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda do zero o que são dados pessoais, por que guardar só o necessário, quem deve acessar cada camada e por quanto tempo guardar.",
+   "en": "Learn from scratch what personal data is, why to keep only what is needed, who should access each layer and how long to keep it."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "brook",
+   "texto": {
+    "pt": "Atrás de cada leitura tem uma família. O cadastro tem nome, telefone e endereço. Uma engenharia de dados séria cuida disso tanto quanto cuida dos números.",
+    "en": "Behind every reading is a family. The house list has names, phone numbers and addresses. Serious data engineering cares for that as much as for the numbers."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "brook",
+   "titulo": {
+    "pt": "Só o necessário, só para quem precisa",
+    "en": "Only what's needed, only for who needs it"
+   },
+   "texto": {
+    "pt": "Dado pessoal é qualquer informação que identifica uma pessoa, direta ou indiretamente: nome, telefone, endereço. Três cuidados: minimização (guardar e passar adiante só o que a pergunta precisa), acesso (cada um vê só o que precisa para o trabalho) e retenção (definir por quanto tempo guardar, e apagar depois).",
+    "en": "Personal data is any information that identifies a person, directly or indirectly: name, phone number, address. Three precautions: minimisation (store and pass on only what the question needs), access (everyone sees only what they need for their work) and retention (decide how long to keep it, then delete)."
+   },
+   "figura": [
+    {
+     "ico": "cadeado",
+     "t": {
+      "pt": "Minimização",
+      "en": "Minimisation"
+     }
+    },
+    {
+     "ico": "chave",
+     "t": {
+      "pt": "Acesso",
+      "en": "Access"
+     }
+    },
+    {
+     "ico": "agenda",
+     "t": {
+      "pt": "Retenção",
+      "en": "Retention"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "classificar",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Quais colunas do cadastro são dados pessoais?",
+    "en": "Which house list columns are personal data?"
+   },
+   "categorias": [
+    {
+     "id": "pessoal",
+     "nome": {
+      "pt": "Dado pessoal",
+      "en": "Personal data"
+     }
+    },
+    {
+     "id": "nao",
+     "nome": {
+      "pt": "Não identifica ninguém sozinho",
+      "en": "Doesn't identify anyone alone"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "Nome do responsável",
+      "en": "Name of the person responsible"
+     },
+     "cat": "pessoal"
+    },
+    {
+     "texto": {
+      "pt": "Telefone",
+      "en": "Phone number"
+     },
+     "cat": "pessoal"
+    },
+    {
+     "texto": {
+      "pt": "Endereço completo",
+      "en": "Full address"
+     },
+     "cat": "pessoal"
+    },
+    {
+     "texto": {
+      "pt": "Bairro",
+      "en": "Neighbourhood"
+     },
+     "cat": "nao"
+    },
+    {
+     "texto": {
+      "pt": "Total de litros do bairro no mês",
+      "en": "Neighbourhood's total litres for the month"
+     },
+     "cat": "nao"
+    }
+   ],
+   "fb": {
+    "pt": "Nome, telefone e endereço apontam para uma família. Bairro e totais do bairro, não.",
+    "en": "Name, phone and address point to a family. Neighbourhood and its totals don't."
+   },
+   "dicas": [
+    {
+     "pt": "Com essa informação, dá para achar uma pessoa?",
+     "en": "With this information, can you find a person?"
+    },
+    {
+     "pt": "O endereço completo leva até a porta.",
+     "en": "The full address leads to the door."
+    },
+    {
+     "pt": "Pessoais: nome, telefone, endereço.",
+     "en": "Personal: name, phone, address."
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "beaver",
+   "pedido": {
+    "pt": "Monte a tabela que vai para o painel público do bairro: só bairro e total de litros, sem nenhum dado pessoal.",
+    "en": "Build the table for the neighbourhood's public dashboard: only neighbourhood and total litres, with no personal data."
+   },
+   "fontes": {
+    "silver": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120,
+      "bairro": "Ribeira",
+      "nome": "Ana",
+      "telefone": "9999-0001"
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90,
+      "bairro": "Ribeira",
+      "nome": "Bento",
+      "telefone": "9999-0002"
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-01",
+      "litros": 150,
+      "bairro": "Ponte",
+      "nome": "Caio",
+      "telefone": "9999-0003"
+     },
+     {
+      "id_leitura": "L5",
+      "id_casa": "C5",
+      "data": "2026-03-01",
+      "litros": 200,
+      "bairro": "Ilha",
+      "nome": "Dalva",
+      "telefone": "9999-0005"
+     }
+    ]
+   },
+   "inicio": "silver",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Copiar tudo, inclusive nome e telefone",
+      "en": "Copy everything, including name and phone"
+     },
+     "op": "selecionar",
+     "colunas": [
+      "id_leitura",
+      "id_casa",
+      "bairro",
+      "litros",
+      "nome",
+      "telefone"
+     ]
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "bairro",
+     "campo": "litros",
+     "func": "soma"
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "nome",
+     "campo": "litros",
+     "func": "soma"
+    }
+   ],
+   "gabarito": [
+    1
+   ],
+   "fb": {
+    "pt": "Ribeira 210, Ponte 150, Ilha 200, e nenhum nome no painel. Somar por bairro já tira os dados pessoais.",
+    "en": "Ribeira 210, Ponte 150, Island 200, and no names on the dashboard. Summing by neighbourhood already removes personal data."
+   },
+   "dicas": [
+    {
+     "pt": "O pedido diz quais colunas saem.",
+     "en": "The request says which columns come out."
+    },
+    {
+     "pt": "Somar por pessoa expõe o consumo de cada família.",
+     "en": "Summing by person exposes each family's usage."
+    },
+    {
+     "pt": "Só \"Somar litros por bairro\".",
+     "en": "Only \"Add up litres by neighbourhood\"."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Quem deve poder ver o Bronze, com nome e telefone das famílias?",
+    "en": "Who should be able to see Bronze, with families' names and phone numbers?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Só quem cuida do fluxo e precisa disso para consertar problemas",
+      "en": "Only those who run the flow and need it to fix problems"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. O acesso segue a necessidade do trabalho, não a curiosidade.",
+      "en": "Right. Access follows the needs of the work, not curiosity."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Todo mundo da associação, para ser transparente",
+      "en": "Everyone in the association, for transparency"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Transparência é mostrar os totais, não o telefone de cada família.",
+      "en": "Transparency means showing the totals, not each family's phone number."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ninguém, nem quem cuida do fluxo",
+      "en": "Nobody, not even those running the flow"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem acesso, ninguém consegue investigar um problema no Bronze.",
+      "en": "Without access, nobody can investigate a problem in Bronze."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Quem precisa do telefone para trabalhar?",
+     "en": "Who needs the phone number to work?"
+    },
+    {
+     "pt": "O painel público não precisa.",
+     "en": "The public dashboard doesn't."
+    },
+    {
+     "pt": "Só quem cuida do fluxo.",
+     "en": "Only those who run the flow."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

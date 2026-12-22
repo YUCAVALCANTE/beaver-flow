@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Falhas e reprocessamento em pipelines de dados: aula grátis · Beaver.flow</title>
+<meta name="description" content="Aprenda o que fazer quando uma tarefa de um pipeline falha: tentar de novo, achar o que depende dela e reprocessar só o necessário.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/falhas-e-reprocessamento-de-pipelines/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Falhas e reprocessamento em pipelines de dados: aula grátis · Beaver.flow">
+<meta property="og:description" content="Aprenda o que fazer quando uma tarefa de um pipeline falha: tentar de novo, achar o que depende dela e reprocessar só o necessário.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/falhas-e-reprocessamento-de-pipelines/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Falhas e reprocessamento em pipelines de dados: aula grátis",
+  "description": "Aprenda o que fazer quando uma tarefa de um pipeline falha: tentar de novo, achar o que depende dela e reprocessar só o necessário.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/falhas-e-reprocessamento-de-pipelines/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><g class="ilha-boia"><ellipse class="ondula" cx="130" cy="130" rx="122" ry="40" fill="#77B3C7" opacity=".35"/><ellipse cx="130" cy="128" rx="108" ry="33" fill="none" stroke="#D8EEF4" stroke-width="1.5" stroke-dasharray="14 10" opacity=".8"/><ellipse cx="130" cy="113" rx="94" ry="42" fill="#76552F"/><path d="M38,104 C60,128 200,128 222,104" fill="none" stroke="#946B3F" stroke-width="5" opacity=".7"/><path d="M40,96 C64,120 196,120 220,96" fill="none" stroke="#A77B4C" stroke-width="4" opacity=".7"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="#638E65"/><ellipse cx="116" cy="84" rx="66" ry="26" fill="#FFFFFF" opacity=".08"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="none" stroke="#3F6343" stroke-width="1.5" opacity=".5"/><g transform="translate(92,82) scale(0.9)"><ellipse cx="3" cy="1" rx="11" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.6" y="-8" width="3.2" height="9" fill="#6E4E2C"/><path d="M0,-34 L11,-14 H-11 Z" fill="#3F6343"/><path d="M0,-27 L13,-6 H-13 Z" fill="#4F7653"/><path d="M0,-34 L11,-14 H2 Z M0,-27 L13,-6 H3 Z" fill="#29463F" opacity=".35"/></g><g transform="translate(168,76) scale(0.75)"><ellipse cx="3" cy="1" rx="12" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.8" y="-10" width="3.6" height="11" fill="#6E4E2C"/><circle cx="0" cy="-18" r="11" fill="#4F7653"/><circle cx="-5" cy="-21" r="6" fill="#638E65"/><circle cx="5" cy="-13" r="6" fill="#3F6343" opacity=".7"/></g><path d="M106,118 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><path d="M156,116 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="132" cy="104" rx="28" ry="9" fill="#1E3530" opacity=".2"/><polygon points="106,100 132,113 132,67 106,54" fill="#A57A48"/><polygon points="132,113 158,100 158,54 132,67" fill="#7E5A33"/><polygon points="132,41 158,54 132,67 106,54" fill="#B98A57"/><polygon points="103,55.5 135,68.5 148,43.3 116,30.3" fill="#29463F"/><polygon points="135,68.5 161,54 148,43.3" fill="#1E3530"/><circle cx="146" cy="74" r="8.5" fill="#F1EEE1" stroke="#4A331D" stroke-width="2"/><g class="gira-lento"><path d="M146,74 V68" stroke="#29463F" stroke-width="1.8" stroke-linecap="round"/></g><path d="M146,74 L150,76" stroke="#B5543C" stroke-width="1.6" stroke-linecap="round"/><rect x="120" y="88" width="6" height="10" fill="#4A331D"/><path d="M72,108 C86,96 100,104 114,96" fill="none" stroke="#E0B243" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round"/><polygon points="58,110 70,116 70,107 58,101" fill="#B9AE92"/><polygon points="70,116 82,110 82,101 70,107" fill="#9C9277"/><polygon points="70,95 82,101 70,107 58,101" fill="#E8E2D0"/><polygon points="166,98 178,104 178,95 166,89" fill="#B9AE92"/><polygon points="178,104 190,98 190,89 178,95" fill="#9C9277"/><polygon points="178,83 190,89 178,95 166,89" fill="#E8E2D0"/><polygon points="180,110 192,116 192,107 180,101" fill="#B9AE92"/><polygon points="192,116 204,110 204,101 192,107" fill="#9C9277"/><polygon points="192,95 204,101 192,107 180,101" fill="#E8E2D0"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Mundo 06 · Schedule" data-en="World 06 · Schedule">Mundo 06 · Schedule</span></p>
+      <h1 data-pt="Falhas e reprocessamento em pipelines de dados: aula grátis" data-en="Failures and reprocessing in data pipelines: free lesson">Falhas e reprocessamento em pipelines de dados: aula grátis</h1>
+      <p class="lead" data-pt="Falhas, novas tentativas e reprocessar só o que fica a jusante." data-en="Failures, retries and reprocessing only what lies downstream.">Falhas, novas tentativas e reprocessar só o que fica a jusante.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/missao/estacao-em-atraso"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/mapa"><span data-pt="Ver o mapa do rio" data-en="See the river map">Ver o mapa do rio</span></a></p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="A estação em atraso" data-en="The late station">A estação em atraso</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="A jusante da falha" data-en="Downstream of the failure">A jusante da falha</h2>
+        <p data-pt="Quando uma tarefa falha, tudo o que depende dela, direta ou indiretamente, fica parado ou desatualizado: isso é o que está a jusante. O que está a montante (antes) já rodou certo e não precisa rodar de novo. Muitas falhas são passageiras, então o orquestrador tenta de novo algumas vezes, com uma espera entre as tentativas." data-en="When a task fails, everything that depends on it, directly or indirectly, is stuck or out of date: that&#39;s what lies downstream. What&#39;s upstream (before) already ran correctly and doesn&#39;t need to run again. Many failures are temporary, so the orchestrator retries a few times, waiting between attempts.">Quando uma tarefa falha, tudo o que depende dela, direta ou indiretamente, fica parado ou desatualizado: isso é o que está a jusante. O que está a montante (antes) já rodou certo e não precisa rodar de novo. Muitas falhas são passageiras, então o orquestrador tenta de novo algumas vezes, com uma espera entre as tentativas.</p>
+        <ol class="figura-canal"><li class="fig-estacao"><span class="fig-txt"><span data-pt="Falhou: Juntar" data-en="Failed: Join">Falhou: Juntar</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="A jusante: Somar, Painel" data-en="Downstream: Sum, Dashboard">A jusante: Somar, Painel</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Tentar de novo" data-en="Retry">Tentar de novo</span></span></li></ol>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="O cadastro chegou atrasado e &quot;Juntar&quot; falhou. Qual a primeira reação de um bom orquestrador?" data-en="The house list arrived late and &quot;Join&quot; failed. What&#39;s a good orchestrator&#39;s first reaction?">O cadastro chegou atrasado e &quot;Juntar&quot; falhou. Qual a primeira reação de um bom orquestrador?</span></li>
+        <li><span data-pt="&quot;Juntar o bairro&quot; falhou. Marque tudo o que precisa rodar de novo depois de consertar." data-en="&quot;Join the neighbourhood&quot; failed. Mark everything that needs to run again after the fix.">&quot;Juntar o bairro&quot; falhou. Marque tudo o que precisa rodar de novo depois de consertar.</span></li>
+        <li><span data-pt="Juntar rodou de novo. O que garante que a soma não conte as leituras de hoje duas vezes?" data-en="Join ran again. What guarantees the sum won&#39;t count today&#39;s readings twice?">Juntar rodou de novo. O que garante que a soma não conte as leituras de hoje duas vezes?</span></li>
+        <li><b><span data-pt="Caso novo:" data-en="New case:">Caso novo:</span></b> <span data-pt="Agora quem falhou foi &quot;Padronizar as datas&quot;. Marque o que precisa rodar de novo." data-en="Now &quot;Standardise the dates&quot; failed. Mark what needs to run again.">Agora quem falhou foi &quot;Padronizar as datas&quot;. Marque o que precisa rodar de novo.</span></li>
+      </ol>
+      <p class="small" data-pt="Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada." data-en="Every step has explained feedback and hints in three steps. No programming or installation needed.">Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../orquestracao-de-dados-dag/">← <span data-pt="Quem depende de quem" data-en="Who depends on whom">Quem depende de quem</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../batch-vs-streaming/"><span data-pt="Balde ou correnteza" data-en="Bucket or current">Balde ou correnteza</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

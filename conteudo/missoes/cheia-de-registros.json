@@ -1,0 +1,448 @@
+{
+ "id": "cheia-de-registros",
+ "mundo": 5,
+ "quem": "brook",
+ "titulo": {
+  "pt": "A cheia de registros",
+  "en": "The flood of records"
+ },
+ "resumo": {
+  "pt": "Registros repetidos, chaves e reprocessar sem duplicar (idempotência).",
+  "en": "Repeated records, keys and reprocessing without duplicates (idempotency)."
+ },
+ "seo": {
+  "slug": "deduplicacao-e-idempotencia",
+  "titulo": {
+   "pt": "Deduplicação e idempotência em dados: aula grátis",
+   "en": "Deduplication and idempotency in data: free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda do zero a encontrar registros duplicados por chave, separar reenvio de correção e reprocessar um lote sem duplicar dados.",
+   "en": "Learn from scratch how to find duplicate records by key, tell a resend from a correction, and reprocess a batch without duplicating data."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "brook",
+   "texto": {
+    "pt": "Choveu forte e o medidor perdeu a conexão. Quando voltou, mandou de novo tudo o que tinha mandado de manhã. Agora a Ribeira parece ter gastado o dobro.",
+    "en": "It rained hard and the meter lost its connection. When it came back, it resent everything it had sent that morning. Now Ribeira looks like it used twice as much."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "brook",
+   "titulo": {
+    "pt": "A chave diz quem é quem",
+    "en": "The key says who is who"
+   },
+   "texto": {
+    "pt": "Cada registro precisa de uma chave: o campo que o identifica sem dúvida, como id_leitura. Se a mesma chave aparece duas vezes com o mesmo conteúdo, é um reenvio, e fica só uma. Um fluxo bem feito é idempotente: rodar duas vezes com o mesmo lote dá o mesmo resultado que rodar uma, sem somar de novo.",
+    "en": "Every record needs a key: the field that identifies it beyond doubt, like id_leitura. If the same key appears twice with the same content, it's a resend, and only one stays. A well-built flow is idempotent: running it twice on the same batch gives the same result as running it once, with no double counting."
+   },
+   "figura": [
+    {
+     "ico": "chave",
+     "t": {
+      "pt": "Chave: id_leitura",
+      "en": "Key: id_leitura"
+     }
+    },
+    {
+     "ico": "copia",
+     "t": {
+      "pt": "Mesma chave = cópia",
+      "en": "Same key = copy"
+     }
+    },
+    {
+     "ico": "qualidade",
+     "t": {
+      "pt": "Fica uma",
+      "en": "One stays"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "previsao",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Somando os litros de todas as linhas abaixo, como chegaram, quanto dá?",
+    "en": "Adding up the litres of every row below, as they arrived, what do you get?"
+   },
+   "resposta": 630,
+   "fb": {
+    "pt": "120 + 90 + 150 + 120 + 90 + 60 = 630. Mas L1 e L2 vieram duas vezes: o certo seria 420.",
+    "en": "120 + 90 + 150 + 120 + 90 + 60 = 630. But L1 and L2 came twice: the right total is 420."
+   },
+   "dicas": [
+    {
+     "pt": "Some a coluna litros inteira.",
+     "en": "Add up the whole litros column."
+    },
+    {
+     "pt": "São seis linhas.",
+     "en": "There are six rows."
+    },
+    {
+     "pt": "630.",
+     "en": "630."
+    }
+   ],
+   "tabela": {
+    "colunas": [
+     "id_leitura",
+     "id_casa",
+     "litros",
+     "recebido"
+    ],
+    "linhas": [
+     [
+      "L1",
+      "C1",
+      120,
+      "08:00"
+     ],
+     [
+      "L2",
+      "C2",
+      90,
+      "08:00"
+     ],
+     [
+      "L3",
+      "C3",
+      150,
+      "08:00"
+     ],
+     [
+      "L1",
+      "C1",
+      120,
+      "09:00"
+     ],
+     [
+      "L2",
+      "C2",
+      90,
+      "09:00"
+     ],
+     [
+      "L4",
+      "C4",
+      60,
+      "08:00"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "brook",
+   "pergunta": {
+    "pt": "Qual campo serve de chave para achar as leituras repetidas?",
+    "en": "Which field works as the key to find repeated readings?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "id_leitura",
+      "en": "id_leitura"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Cada leitura tem um número único; se ele se repete, é a mesma leitura.",
+      "en": "Right. Each reading has a unique number; if it repeats, it's the same reading."
+     }
+    },
+    {
+     "texto": {
+      "pt": "id_casa",
+      "en": "id_casa"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma casa tem muitas leituras, em dias diferentes. Usar a casa apagaria leituras verdadeiras.",
+      "en": "A house has many readings, on different days. Using the house would delete real readings."
+     }
+    },
+    {
+     "texto": {
+      "pt": "recebido",
+      "en": "recebido"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A hora de chegada muda a cada reenvio: com ela, nada parece repetido.",
+      "en": "The arrival time changes with every resend: with it, nothing looks repeated."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Qual campo é diferente para cada leitura de verdade?",
+     "en": "Which field is different for every real reading?"
+    },
+    {
+     "pt": "A casa se repete em leituras diferentes.",
+     "en": "The house repeats across different readings."
+    },
+    {
+     "pt": "id_leitura.",
+     "en": "id_leitura."
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "brook",
+   "pedido": {
+    "pt": "Monte o Silver do dia: uma linha por leitura, sem cópias, e o total da casa certo.",
+    "en": "Build the day's Silver: one row per reading, no copies, with the right house totals."
+   },
+   "fontes": {
+    "chegou": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120,
+      "recebido": "08:00"
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90,
+      "recebido": "08:00"
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-01",
+      "litros": 150,
+      "recebido": "08:00"
+     },
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120,
+      "recebido": "09:00"
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90,
+      "recebido": "09:00"
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60,
+      "recebido": "08:00"
+     }
+    ]
+   },
+   "inicio": "chegou",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Tirar cópias pela casa",
+      "en": "Remove copies by house"
+     },
+     "op": "deduplicar",
+     "chave": [
+      "id_casa"
+     ]
+    },
+    {
+     "nome": {
+      "pt": "Tirar cópias pela leitura",
+      "en": "Remove copies by reading"
+     },
+     "op": "deduplicar",
+     "chave": [
+      "id_leitura"
+     ]
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "id_casa",
+     "campo": "litros",
+     "func": "soma"
+    }
+   ],
+   "gabarito": [
+    1,
+    2
+   ],
+   "fb": {
+    "pt": "C1 120, C2 90, C3 150, C4 60: as cópias foram para a caixa de cópias, e o total voltou a 420.",
+    "en": "C1 120, C2 90, C3 150, C4 60: the copies went to the copies box, and the total is back to 420."
+   },
+   "dicas": [
+    {
+     "pt": "A chave certa você acabou de escolher.",
+     "en": "You just picked the right key."
+    },
+    {
+     "pt": "Primeiro tira as cópias, depois soma.",
+     "en": "First remove the copies, then sum."
+    },
+    {
+     "pt": "Tirar cópias pela leitura, depois Somar litros por casa.",
+     "en": "Remove copies by reading, then Add up litres by house."
+    }
+   ],
+   "prever": {
+    "pergunta": {
+     "pt": "Antes de rodar: quantas cópias vão sair?",
+     "en": "Before running: how many copies will come out?"
+    },
+    "campo": 2
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "brook",
+   "titulo": {
+    "pt": "Reenvio ou correção?",
+    "en": "Resend or correction?"
+   },
+   "texto": {
+    "pt": "Às vezes a mesma chave volta com um valor diferente: não é cópia, é correção. O medidor da C2 marcou 900 litros por engano e, às 10h, mandou a leitura certa, 90. Aqui não basta ficar com a primeira: fica a versão mais recente de cada chave.",
+    "en": "Sometimes the same key comes back with a different value: it isn't a copy, it's a correction. C2's meter read 900 litres by mistake and, at 10 a.m., sent the right reading, 90. Keeping the first one isn't enough here: keep the most recent version of each key."
+   },
+   "figura": [
+    {
+     "ico": "copia",
+     "t": {
+      "pt": "L2: 900 às 8h",
+      "en": "L2: 900 at 8 a.m."
+     }
+    },
+    {
+     "ico": "relogio",
+     "t": {
+      "pt": "L2: 90 às 10h",
+      "en": "L2: 90 at 10 a.m."
+     }
+    },
+    {
+     "ico": "qualidade",
+     "t": {
+      "pt": "Fica a mais recente",
+      "en": "The latest stays"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "quem": "brook",
+   "pedido": {
+    "pt": "Chegou uma correção. Monte o total por casa usando a versão mais recente de cada leitura.",
+    "en": "A correction arrived. Build the total per house using the most recent version of each reading."
+   },
+   "fontes": {
+    "chegou": [
+     {
+      "id_leitura": "L1",
+      "id_casa": "C1",
+      "data": "2026-03-01",
+      "litros": 120,
+      "recebido": "08:00"
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 900,
+      "recebido": "08:00"
+     },
+     {
+      "id_leitura": "L3",
+      "id_casa": "C3",
+      "data": "2026-03-01",
+      "litros": 150,
+      "recebido": "08:00"
+     },
+     {
+      "id_leitura": "L2",
+      "id_casa": "C2",
+      "data": "2026-03-01",
+      "litros": 90,
+      "recebido": "10:00"
+     },
+     {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60,
+      "recebido": "08:00"
+     }
+    ]
+   },
+   "inicio": "chegou",
+   "pecas": [
+    {
+     "nome": {
+      "pt": "Ficar com a primeira de cada leitura",
+      "en": "Keep the first of each reading"
+     },
+     "op": "deduplicar",
+     "chave": [
+      "id_leitura"
+     ]
+    },
+    {
+     "nome": {
+      "pt": "Ficar com a mais recente de cada leitura",
+      "en": "Keep the most recent of each reading"
+     },
+     "op": "manter_recente",
+     "chave": [
+      "id_leitura"
+     ],
+     "por": "recebido"
+    },
+    {
+     "nome": "litros_total",
+     "op": "agregar",
+     "por": "id_casa",
+     "campo": "litros",
+     "func": "soma"
+    }
+   ],
+   "gabarito": [
+    1,
+    2
+   ],
+   "fb": {
+    "pt": "A C2 ficou com 90, o valor corrigido. Ficar com a primeira teria guardado o erro de 900.",
+    "en": "C2 ended up with 90, the corrected value. Keeping the first would have kept the 900 error."
+   },
+   "dicas": [
+    {
+     "pt": "A leitura certa chegou antes ou depois?",
+     "en": "Did the right reading arrive before or after?"
+    },
+    {
+     "pt": "A correção é a mais nova.",
+     "en": "The correction is the newest."
+    },
+    {
+     "pt": "Ficar com a mais recente, depois Somar por casa.",
+     "en": "Keep the most recent, then Add up by house."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

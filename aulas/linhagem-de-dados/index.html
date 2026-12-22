@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Linhagem de dados (data lineage) explicada: aula grátis · Beaver.flow</title>
+<meta name="description" content="Aprenda a usar a linhagem de dados para descobrir onde um indicador quebrou, comparando cada etapa com o dia anterior, e o que reprocessar.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/linhagem-de-dados/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Linhagem de dados (data lineage) explicada: aula grátis · Beaver.flow">
+<meta property="og:description" content="Aprenda a usar a linhagem de dados para descobrir onde um indicador quebrou, comparando cada etapa com o dia anterior, e o que reprocessar.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/linhagem-de-dados/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Linhagem de dados (data lineage) explicada: aula grátis",
+  "description": "Aprenda a usar a linhagem de dados para descobrir onde um indicador quebrou, comparando cada etapa com o dia anterior, e o que reprocessar.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/linhagem-de-dados/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><g class="ilha-boia"><ellipse class="ondula" cx="130" cy="130" rx="122" ry="40" fill="#77B3C7" opacity=".35"/><ellipse cx="130" cy="128" rx="108" ry="33" fill="none" stroke="#D8EEF4" stroke-width="1.5" stroke-dasharray="14 10" opacity=".8"/><ellipse cx="130" cy="113" rx="94" ry="42" fill="#76552F"/><path d="M38,104 C60,128 200,128 222,104" fill="none" stroke="#946B3F" stroke-width="5" opacity=".7"/><path d="M40,96 C64,120 196,120 220,96" fill="none" stroke="#A77B4C" stroke-width="4" opacity=".7"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="#6E9A6F"/><ellipse cx="116" cy="84" rx="66" ry="26" fill="#FFFFFF" opacity=".08"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="none" stroke="#3F6343" stroke-width="1.5" opacity=".5"/><g transform="translate(196,100) scale(0.9)"><ellipse cx="3" cy="1" rx="11" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.6" y="-8" width="3.2" height="9" fill="#6E4E2C"/><path d="M0,-34 L11,-14 H-11 Z" fill="#3F6343"/><path d="M0,-27 L13,-6 H-13 Z" fill="#4F7653"/><path d="M0,-34 L11,-14 H2 Z M0,-27 L13,-6 H3 Z" fill="#29463F" opacity=".35"/></g><g transform="translate(96,80) scale(0.8)"><ellipse cx="3" cy="1" rx="12" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.8" y="-10" width="3.6" height="11" fill="#6E4E2C"/><circle cx="0" cy="-18" r="11" fill="#4F7653"/><circle cx="-5" cy="-21" r="6" fill="#638E65"/><circle cx="5" cy="-13" r="6" fill="#3F6343" opacity=".7"/></g><path d="M116,118 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><path d="M172,116 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="150" cy="102" rx="26" ry="8" fill="#1E3530" opacity=".2"/><g><rect x="138" y="58" width="4" height="46" fill="#5E4227"/><rect x="160" y="58" width="4" height="46" fill="#5E4227"/><path d="M140,96 L162,70 M162,96 L140,70" stroke="#6E4E2C" stroke-width="2"/></g><polygon points="129,62 155,75 155,67 129,54" fill="#A57A48"/><polygon points="155,75 173,66 173,58 155,67" fill="#7E5A33"/><polygon points="147,45 173,58 155,67 129,54" fill="#B98A57"/><polygon points="126,55.5 158,68.5 167,53.3 135,40.3" fill="#B5543C"/><polygon points="158,68.5 176,58 167,53.3" fill="#8E3E2A"/><g class="balanca"><rect x="160" y="38" width="20" height="5" rx="2" fill="#29463F" transform="rotate(-18 160 40)"/></g><ellipse cx="70" cy="104" rx="3" ry="1.8" fill="#4A331D" opacity=".6"/><ellipse cx="82" cy="98" rx="3" ry="1.8" fill="#4A331D" opacity=".6"/><ellipse cx="94" cy="104" rx="3" ry="1.8" fill="#4A331D" opacity=".6"/><ellipse cx="106" cy="97" rx="3" ry="1.8" fill="#4A331D" opacity=".6"/><ellipse cx="118" cy="102" rx="3" ry="1.8" fill="#4A331D" opacity=".6"/><circle class="pisca" cx="70" cy="104" r="5" fill="none" stroke="#E0B243" stroke-width="2"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Mundo 09 · Trace" data-en="World 09 · Trace">Mundo 09 · Trace</span></p>
+      <h1 data-pt="Linhagem de dados (data lineage) explicada: aula grátis" data-en="Data lineage explained: free lesson">Linhagem de dados (data lineage) explicada: aula grátis</h1>
+      <p class="lead" data-pt="Linhagem: seguir o caminho de um número até achar onde ele quebrou." data-en="Lineage: following a number&#39;s path until you find where it broke.">Linhagem: seguir o caminho de um número até achar onde ele quebrou.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/missao/indicador-mudou"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/mapa"><span data-pt="Ver o mapa do rio" data-en="See the river map">Ver o mapa do rio</span></a></p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="O indicador mudou" data-en="The indicator changed">O indicador mudou</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Linhagem é o mapa do caminho" data-en="Lineage is the map of the path">Linhagem é o mapa do caminho</h2>
+        <p data-pt="Linhagem mostra de onde cada tabela vem: quais tabelas entraram e que etapa a produziu. Quando um número muda, você caminha para trás pela linhagem, comparando cada etapa com o dia anterior. A primeira etapa que mudou sem motivo é onde está o problema; tudo o que vem depois dela só herdou o erro." data-en="Lineage shows where each table comes from: which tables went in and which step produced it. When a number changes, you walk backwards through the lineage, comparing each step with the day before. The first step that changed for no reason is where the problem is; everything after it just inherited the error.">Linhagem mostra de onde cada tabela vem: quais tabelas entraram e que etapa a produziu. Quando um número muda, você caminha para trás pela linhagem, comparando cada etapa com o dia anterior. A primeira etapa que mudou sem motivo é onde está o problema; tudo o que vem depois dela só herdou o erro.</p>
+        <ol class="figura-canal"><li class="fig-estacao"><span class="fig-txt"><span data-pt="Painel mudou" data-en="Dashboard changed">Painel mudou</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Volta etapa por etapa" data-en="Step back one by one">Volta etapa por etapa</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Primeira que mudou" data-en="First one that changed">Primeira que mudou</span></span></li></ol>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Compare ontem e hoje em cada etapa (número de linhas). Toque na PRIMEIRA etapa que mudou sem motivo." data-en="Compare yesterday and today at each step (number of rows). Tap the FIRST step that changed for no reason.">Compare ontem e hoje em cada etapa (número de linhas). Toque na PRIMEIRA etapa que mudou sem motivo.</span></li>
+        <li><span data-pt="A junção perdeu linhas porque o cadastro mudou o jeito de escrever a casa. Qual conserto dura mais?" data-en="The join lost rows because the house list changed how it writes the house. Which fix lasts longest?">A junção perdeu linhas porque o cadastro mudou o jeito de escrever a casa. Qual conserto dura mais?</span></li>
+        <li><b><span data-pt="Caso novo:" data-en="New case:">Caso novo:</span></b> <span data-pt="Outro dia, outro susto: o painel mostra consumo zero na Ilha. Toque na primeira etapa que mudou sem motivo." data-en="Another day, another scare: the dashboard shows zero usage on the Island. Tap the first step that changed for no reason.">Outro dia, outro susto: o painel mostra consumo zero na Ilha. Toque na primeira etapa que mudou sem motivo.</span></li>
+      </ol>
+      <p class="small" data-pt="Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada." data-en="Every step has explained feedback and hints in three steps. No programming or installation needed.">Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../desbalanceamento-de-dados-skew/">← <span data-pt="A estação sobrecarregada" data-en="The overloaded station">A estação sobrecarregada</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../observabilidade-de-dados/"><span data-pt="Observar o rio" data-en="Watching the river">Observar o rio</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

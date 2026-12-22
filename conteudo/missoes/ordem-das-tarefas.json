@@ -1,0 +1,365 @@
+{
+ "id": "ordem-das-tarefas",
+ "mundo": 6,
+ "quem": "reed",
+ "titulo": {
+  "pt": "Quem depende de quem",
+  "en": "Who depends on whom"
+ },
+ "resumo": {
+  "pt": "Tarefas, dependências e o DAG: a ordem em que o fluxo roda.",
+  "en": "Tasks, dependencies and the DAG: the order the flow runs in."
+ },
+ "seo": {
+  "slug": "orquestracao-de-dados-dag",
+  "titulo": {
+   "pt": "Orquestração de dados e DAG explicados: aula grátis",
+   "en": "Data orchestration and DAGs explained: free lesson"
+  },
+  "descricao": {
+   "pt": "Entenda do zero o que é orquestração, dependência entre tarefas e um DAG, e monte a ordem de execução de um fluxo de dados.",
+   "en": "Understand from scratch what orchestration, task dependencies and a DAG are, and build the run order of a data flow."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "reed",
+   "texto": {
+    "pt": "Toda manhã as estações precisam rodar numa ordem: não dá para somar por bairro antes de saber o bairro. Quem cuida dessa ordem é o orquestrador.",
+    "en": "Every morning the stations have to run in order: you can't sum by neighbourhood before you know the neighbourhood. The orchestrator takes care of that order."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "reed",
+   "titulo": {
+    "pt": "Um mapa de dependências",
+    "en": "A map of dependencies"
+   },
+   "texto": {
+    "pt": "Cada estação é uma tarefa. Uma seta de A para B quer dizer \"B depende de A\": B só começa depois que A terminar. O desenho todo se chama DAG (grafo acíclico dirigido): as setas têm direção e nunca formam um círculo. Tarefas sem dependência entre si podem rodar ao mesmo tempo.",
+    "en": "Each station is a task. An arrow from A to B means \"B depends on A\": B only starts after A finishes. The whole drawing is called a DAG (directed acyclic graph): arrows have a direction and never form a circle. Tasks that don't depend on each other can run at the same time."
+   },
+   "figura": [
+    {
+     "ico": "agenda",
+     "t": {
+      "pt": "Tarefa",
+      "en": "Task"
+     }
+    },
+    {
+     "ico": "fluxo",
+     "t": {
+      "pt": "Dependência",
+      "en": "Dependency"
+     }
+    },
+    {
+     "ico": "camadas",
+     "t": {
+      "pt": "DAG",
+      "en": "DAG"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "No DAG da manhã, \"Juntar o bairro\" depende de quais tarefas?",
+    "en": "In the morning DAG, which tasks does \"Join the neighbourhood\" depend on?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Padronizar as datas e Ler o cadastro",
+      "en": "Standardise the dates and Read the house list"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Precisa das leituras arrumadas e do cadastro com os bairros.",
+      "en": "Right. It needs the tidied readings and the house list with neighbourhoods."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só Ler os medidores",
+      "en": "Only Read the meters"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem o cadastro não há bairro para juntar.",
+      "en": "Without the house list there's no neighbourhood to join."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Somar por bairro",
+      "en": "Sum by neighbourhood"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o contrário: somar depende de juntar.",
+      "en": "It's the other way round: summing depends on joining."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O que entra numa junção?",
+     "en": "What goes into a join?"
+    },
+    {
+     "pt": "Duas coisas: leituras e cadastro.",
+     "en": "Two things: readings and the house list."
+    },
+    {
+     "pt": "Padronizar as datas e Ler o cadastro.",
+     "en": "Standardise the dates and Read the house list."
+    }
+   ]
+  },
+  {
+   "tipo": "dag",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Ponha as tarefas da manhã numa ordem em que nenhuma comece antes das que ela precisa.",
+    "en": "Put the morning tasks in an order where none starts before the ones it needs."
+   },
+   "tarefas": [
+    {
+     "id": "ler",
+     "nome": {
+      "pt": "Ler os medidores",
+      "en": "Read the meters"
+     },
+     "deps": []
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Ler o cadastro",
+      "en": "Read the house list"
+     },
+     "deps": []
+    },
+    {
+     "id": "pad",
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "deps": [
+      "ler"
+     ]
+    },
+    {
+     "id": "jun",
+     "nome": {
+      "pt": "Juntar o bairro",
+      "en": "Join the neighbourhood"
+     },
+     "deps": [
+      "pad",
+      "cad"
+     ]
+    },
+    {
+     "id": "sum",
+     "nome": {
+      "pt": "Somar por bairro",
+      "en": "Sum by neighbourhood"
+     },
+     "deps": [
+      "jun"
+     ]
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Atualizar o painel",
+      "en": "Update the dashboard"
+     },
+     "deps": [
+      "sum"
+     ]
+    }
+   ],
+   "fb": {
+    "pt": "Ordem válida! Repare que Ler o cadastro podia vir em vários lugares: ele só precisa estar antes de Juntar.",
+    "en": "Valid order! Notice Read the house list could go in several places: it only has to come before Join."
+   },
+   "dicas": [
+    {
+     "pt": "Comece pelas tarefas que não dependem de ninguém.",
+     "en": "Start with the tasks that depend on nobody."
+    },
+    {
+     "pt": "Ler os medidores e Ler o cadastro vêm primeiro; o painel é o último.",
+     "en": "Read the meters and Read the house list come first; the dashboard is last."
+    },
+    {
+     "pt": "Ler os medidores, Ler o cadastro, Padronizar, Juntar, Somar, Painel.",
+     "en": "Read the meters, Read the house list, Standardise, Join, Sum, Dashboard."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "Quais tarefas podem rodar ao mesmo tempo, logo no começo?",
+    "en": "Which tasks can run at the same time, right at the start?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ler os medidores e Ler o cadastro",
+      "en": "Read the meters and Read the house list"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Nenhuma depende da outra, então o orquestrador pode rodar as duas juntas.",
+      "en": "Right. Neither depends on the other, so the orchestrator can run both together."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Padronizar e Somar",
+      "en": "Standardise and Sum"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Somar depende (de longe) de padronizar.",
+      "en": "Sum depends (indirectly) on standardise."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: tudo roda em fila",
+      "en": "None: everything runs in a line"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um DAG mostra justamente o que pode andar em paralelo.",
+      "en": "A DAG shows exactly what can run in parallel."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Procure tarefas sem seta entre elas.",
+     "en": "Look for tasks with no arrow between them."
+    },
+    {
+     "pt": "As duas leituras do começo não têm dependência.",
+     "en": "The two reads at the start have no dependency."
+    },
+    {
+     "pt": "Ler os medidores e Ler o cadastro.",
+     "en": "Read the meters and Read the house list."
+    }
+   ]
+  },
+  {
+   "tipo": "dag",
+   "quem": "reed",
+   "pergunta": {
+    "pt": "A associação quer também um aviso de vazamento: ele depende de Padronizar as datas, e o painel agora espera Somar e o aviso. Monte a nova ordem.",
+    "en": "The association also wants a leak alert: it depends on Standardise the dates, and the dashboard now waits for both Sum and the alert. Build the new order."
+   },
+   "tarefas": [
+    {
+     "id": "ler",
+     "nome": {
+      "pt": "Ler os medidores",
+      "en": "Read the meters"
+     },
+     "deps": []
+    },
+    {
+     "id": "cad",
+     "nome": {
+      "pt": "Ler o cadastro",
+      "en": "Read the house list"
+     },
+     "deps": []
+    },
+    {
+     "id": "pad",
+     "nome": {
+      "pt": "Padronizar as datas",
+      "en": "Standardise the dates"
+     },
+     "deps": [
+      "ler"
+     ]
+    },
+    {
+     "id": "jun",
+     "nome": {
+      "pt": "Juntar o bairro",
+      "en": "Join the neighbourhood"
+     },
+     "deps": [
+      "pad",
+      "cad"
+     ]
+    },
+    {
+     "id": "sum",
+     "nome": {
+      "pt": "Somar por bairro",
+      "en": "Sum by neighbourhood"
+     },
+     "deps": [
+      "jun"
+     ]
+    },
+    {
+     "id": "vaz",
+     "nome": {
+      "pt": "Calcular aviso de vazamento",
+      "en": "Compute leak alert"
+     },
+     "deps": [
+      "pad"
+     ]
+    },
+    {
+     "id": "pai",
+     "nome": {
+      "pt": "Atualizar o painel",
+      "en": "Update the dashboard"
+     },
+     "deps": [
+      "sum",
+      "vaz"
+     ]
+    }
+   ],
+   "fb": {
+    "pt": "Ordem válida! O aviso de vazamento pode correr em paralelo com Juntar e Somar.",
+    "en": "Valid order! The leak alert can run in parallel with Join and Sum."
+   },
+   "dicas": [
+    {
+     "pt": "O painel continua sendo o último.",
+     "en": "The dashboard is still last."
+    },
+    {
+     "pt": "O aviso só precisa vir depois de Padronizar.",
+     "en": "The alert only needs to come after Standardise."
+    },
+    {
+     "pt": "Ler, Cadastro, Padronizar, Aviso, Juntar, Somar, Painel.",
+     "en": "Read, House list, Standardise, Alert, Join, Sum, Dashboard."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}

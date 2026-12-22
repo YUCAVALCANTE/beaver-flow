@@ -3,7 +3,9 @@
 **Build the flow.** Aprenda engenharia de dados construindo canais, reservatórios e estações com o castor Beaver.
 Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/), em português e inglês.
 
-Página: **https://yucavalcante.com/beaver-flow/** (por enquanto, a ementa do curso; o jogo está em construção)
+Jogo: **https://yucavalcante.com/beaver-flow/** · Ementa: [/ementa/](https://yucavalcante.com/beaver-flow/ementa/) · Aulas: [/aulas/](https://yucavalcante.com/beaver-flow/aulas/)
+
+Versão 1.0: os 10 mundos do GDD (20 missões) e o projeto final, com laboratórios onde a pessoa monta o canal peça por peça, prevê o resultado e solta a água. Não precisa saber programar nem saber SQL: cada termo é explicado do zero.
 
 ## A ideia
 
@@ -30,29 +32,35 @@ Cada missão segue o ciclo: receber uma necessidade de informação, inspecionar
 ## Estrutura
 
 ```
-index.html            página da ementa (CSP sem scripts nem estilos inline)
-css/beaver.css        identidade visual (floresta, musgo, água, madeira, creme) e animações
-js/ementa.js          a ementa: atos, mundos, ciclo da missão, equipe e missões de referência (PT e EN)
-js/textos.js          textos da interface em PT e EN
-js/cena.js            o diorama do rio, o castor Beaver e os ícones, em SVG gerado por código
-js/pagina.js          idioma, montagem da ementa, rio que enche ao rolar e controle de animações
-fontes/               Fredoka e Atkinson Hyperlegible (SIL OFL), servidas pelo próprio site
-img/                  ícone, ícone para celular e imagem de compartilhamento
-ferramentas/          verificar.py confere a ementa e os textos; gerar_imagens.js refaz as imagens
-testes/e2e.js         abre a página no Chromium e confere ementa, idiomas, teclado e animações
+index.html                  o jogo (rotas #/, #/mapa, #/missao/<id>, #/revisao, #/diagnostico, #/certificado)
+ementa/                     a ementa do curso
+aulas/                      uma página por missão, geradas (não edite à mão)
+conteudo/mundos.json        ilhas (mundos), atos e ordem das missões; mundo 11 = projeto final
+conteudo/missoes/*.json     as 21 missões: falas, ideias e passos (escolha, ordenar, classificar, marcar,
+                            previsão, cenário, fluxo, dag, jusante, partição, linhagem), com 3 dicas por passo
+conteudo/diagnostico.json   perguntas do "Já sei um pouco"
+js/jogo/                    o jogo: dados.js (simulador das peças), lab.js (laboratórios), missao.js, quiz.js,
+                            jornada.js (XP, níveis, travas), ilhas.js e mascote.js (arte SVG), conta.js (Supabase)
+css/jogo.css                cenário do jogo (madeira, pedras, rio)
+supabase/esquema.sql        tabela progresso_flow e linha do certificado (rodar no Supabase)
+ferramentas/gerar_paginas.mjs  gera aulas/, o bloco de SEO da raiz, sitemap.xml e robots.txt
+testes/                     conteudo.test.mjs (gabaritos rodam no simulador), jogo.cjs (joga tudo),
+                            acessibilidade.mjs (axe em todas as telas), e2e.js (ementa)
 ```
 
 ## Rodar localmente
 
 ```
-python3 -m http.server 8000                 # abra http://localhost:8000/
-python3 ferramentas/verificar.py            # ementa com 10 mundos e textos completos em PT e EN
-node testes/e2e.js http://localhost:8000/   # precisa do Playwright
+python3 -m http.server 8000                       # abra http://localhost:8000/
+node testes/conteudo.test.mjs                     # conteúdo das missões
+node ferramentas/gerar_paginas.mjs                # depois de mudar uma missão (o CI usa --verificar)
+node testes/jogo.cjs http://localhost:8000/       # joga as 21 missões (precisa do Playwright)
+node testes/acessibilidade.mjs http://localhost:8000/
 ```
 
 ## Acessibilidade
 
-Navegação por teclado, foco visível, textos alternativos, contraste pensado para modo claro e escuro, e um botão para pausar todas as animações (também respeita "reduzir movimento" do sistema). Essas são metas a testar com pessoas, não uma declaração de conformidade.
+Navegação por teclado em todos os laboratórios (sem arrastar), foco visível, textos alternativos, contraste para modo claro e escuro, sons desligáveis e animações que respeitam "reduzir movimento". Detalhes em [ACESSIBILIDADE.md](ACESSIBILIDADE.md). Essas são metas a testar com pessoas, não uma declaração de conformidade.
 
 ## Licenças
 

@@ -1,4 +1,4 @@
-// Teste de ponta a ponta da página do Beaver.flow no Chromium (Playwright).
+// Teste de ponta a ponta da ementa do Beaver.flow (/ementa/) no Chromium (Playwright). O jogo tem o próprio teste, testes/jogo.cjs.
 // Uso: node testes/e2e.js [url] [pasta-de-capturas]
 const { chromium } = require('playwright');
 const path = require('path');
@@ -19,7 +19,7 @@ function confere(cond, msg) { console.log((cond ? 'ok   ' : 'FALHA') + ' ' + msg
     pagina.on('pageerror', e => erros.push(e.message));
     pagina.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
     const externas = [];
-    pagina.on('request', r => { if (!r.url().startsWith(URL_BASE) && !r.url().startsWith('data:')) externas.push(r.url()); });
+    pagina.on('request', r => { if (!r.url().startsWith(new URL(URL_BASE).origin) && !r.url().startsWith('data:')) externas.push(r.url()); });
 
     await pagina.goto(URL_BASE, { waitUntil: 'networkidle' });
     confere(await pagina.locator('html').getAttribute('lang') === 'pt-BR', 'abre em português para navegador em pt-BR');

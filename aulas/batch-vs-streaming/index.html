@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Batch ou streaming? Processamento de dados explicado: aula grátis · Beaver.flow</title>
+<meta name="description" content="Entenda do zero a diferença entre processar dados em lote (batch) e em fluxo contínuo (streaming), com casos para decidir qual usar.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/batch-vs-streaming/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Batch ou streaming? Processamento de dados explicado: aula grátis · Beaver.flow">
+<meta property="og:description" content="Entenda do zero a diferença entre processar dados em lote (batch) e em fluxo contínuo (streaming), com casos para decidir qual usar.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/batch-vs-streaming/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Batch ou streaming? Processamento de dados explicado: aula grátis",
+  "description": "Entenda do zero a diferença entre processar dados em lote (batch) e em fluxo contínuo (streaming), com casos para decidir qual usar.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/batch-vs-streaming/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><g class="ilha-boia"><ellipse class="ondula" cx="130" cy="130" rx="122" ry="40" fill="#77B3C7" opacity=".35"/><ellipse cx="130" cy="128" rx="108" ry="33" fill="none" stroke="#D8EEF4" stroke-width="1.5" stroke-dasharray="14 10" opacity=".8"/><ellipse cx="130" cy="113" rx="94" ry="42" fill="#76552F"/><path d="M38,104 C60,128 200,128 222,104" fill="none" stroke="#946B3F" stroke-width="5" opacity=".7"/><path d="M40,96 C64,120 196,120 220,96" fill="none" stroke="#A77B4C" stroke-width="4" opacity=".7"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="#6E9A6F"/><ellipse cx="116" cy="84" rx="66" ry="26" fill="#FFFFFF" opacity=".08"/><ellipse cx="130" cy="92" rx="96" ry="44" fill="none" stroke="#3F6343" stroke-width="1.5" opacity=".5"/><g transform="translate(76,82) scale(0.85)"><ellipse cx="3" cy="1" rx="11" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.6" y="-8" width="3.2" height="9" fill="#6E4E2C"/><path d="M0,-34 L11,-14 H-11 Z" fill="#3F6343"/><path d="M0,-27 L13,-6 H-13 Z" fill="#4F7653"/><path d="M0,-34 L11,-14 H2 Z M0,-27 L13,-6 H3 Z" fill="#29463F" opacity=".35"/></g><g transform="translate(210,104) scale(0.7)"><ellipse cx="3" cy="1" rx="12" ry="4" fill="#1E3530" opacity=".2"/><rect x="-1.8" y="-10" width="3.6" height="11" fill="#6E4E2C"/><circle cx="0" cy="-18" r="11" fill="#4F7653"/><circle cx="-5" cy="-21" r="6" fill="#638E65"/><circle cx="5" cy="-13" r="6" fill="#3F6343" opacity=".7"/></g><path d="M146,70 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><path d="M156,118 q2,-6 3,-1 q1,-7 2,0 q2,-5 3,1" fill="none" stroke="#3F6343" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="120" cy="104" rx="60" ry="12" fill="#1E3530" opacity=".2"/><path d="M64,104 C96,86 140,110 196,86" fill="none" stroke="#5A97AC" stroke-width="14" stroke-linecap="round"/><path class="ondula" d="M70,102 C98,88 140,110 190,88" fill="none" stroke="#E4F3F7" stroke-width="1.6" stroke-dasharray="7 8"/><rect x="108" y="66" width="5" height="34" fill="#5E4227"/><g class="gira" transform="translate(128,80)"><g><circle r="22" fill="none" stroke="#6E4E2C" stroke-width="4"/><path d="M0,0 L22,0 M0,0 L-22,0" stroke="#8A6236" stroke-width="2.5"/><path d="M0,0 L15.6,15.6 M0,0 L-15.6,-15.6" stroke="#8A6236" stroke-width="2.5"/><path d="M0,0 L0,22 M0,0 L0,-22" stroke="#8A6236" stroke-width="2.5"/><path d="M0,0 L-15.6,15.6 M0,0 L15.6,-15.6" stroke="#8A6236" stroke-width="2.5"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(0)"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(45)"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(90)"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(135)"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(180)"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(225)"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(270)"/><rect x="-3" y="-27" width="6" height="8" fill="#B98A57" transform="rotate(315)"/><circle r="4" fill="#E0B243" stroke="#5E4227" stroke-width="1.5"/></g></g><path d="M174,92 V106 A10,5 0 0 0 194,106 V92 Z" fill="#8A6236"/><path d="M174,106 A10,5 0 0 0 194,106" fill="none" stroke="#5E4227" stroke-width="1.2" opacity=".5"/><ellipse cx="184" cy="92" rx="10" ry="5" fill="#77B3C7" stroke="#5E4227" stroke-width="1.4"/><path d="M174,92 Q184,82 194,92" fill="none" stroke="#5E4227" stroke-width="1.6"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Mundo 07 · Rapids" data-en="World 07 · Rapids">Mundo 07 · Rapids</span></p>
+      <h1 data-pt="Batch ou streaming? Processamento de dados explicado: aula grátis" data-en="Batch vs streaming data processing explained: free lesson">Batch ou streaming? Processamento de dados explicado: aula grátis</h1>
+      <p class="lead" data-pt="Processamento em lote e em fluxo contínuo (streaming): quando cada um vale a pena." data-en="Batch and stream processing: when each is worth it.">Processamento em lote e em fluxo contínuo (streaming): quando cada um vale a pena.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/missao/lote-ou-correnteza"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/mapa"><span data-pt="Ver o mapa do rio" data-en="See the river map">Ver o mapa do rio</span></a></p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Balde ou correnteza" data-en="Bucket or current">Balde ou correnteza</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Lote e correnteza" data-en="Batch and current">Lote e correnteza</h2>
+        <p data-pt="No lote (batch), os dados se acumulam e são processados de tempos em tempos: de hora em hora, uma vez por dia. É simples e barato. No fluxo contínuo (streaming), cada evento é processado assim que chega, em segundos. É rápido, mas dá mais trabalho e custa mais. A pergunta é: quanto tempo a decisão pode esperar?" data-en="In batch, data piles up and is processed every so often: hourly, once a day. It&#39;s simple and cheap. In streaming, each event is processed as soon as it arrives, within seconds. It&#39;s fast, but more work and more expensive. The question is: how long can the decision wait?">No lote (batch), os dados se acumulam e são processados de tempos em tempos: de hora em hora, uma vez por dia. É simples e barato. No fluxo contínuo (streaming), cada evento é processado assim que chega, em segundos. É rápido, mas dá mais trabalho e custa mais. A pergunta é: quanto tempo a decisão pode esperar?</p>
+        <ol class="figura-canal"><li class="fig-estacao"><span class="fig-txt"><span data-pt="Lote: de tempos em tempos" data-en="Batch: every so often">Lote: de tempos em tempos</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Correnteza: a cada evento" data-en="Stream: every event">Correnteza: a cada evento</span></span></li><li class="fig-estacao"><span class="fig-txt"><span data-pt="Quanto a decisão espera?" data-en="How long can it wait?">Quanto a decisão espera?</span></span></li></ol>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Lote ou correnteza? Pense em quanto tempo cada decisão pode esperar." data-en="Batch or stream? Think about how long each decision can wait.">Lote ou correnteza? Pense em quanto tempo cada decisão pode esperar.</span></li>
+        <li><span data-pt="Alguém propõe fazer TUDO em correnteza, &quot;porque é mais moderno&quot;. O que você responde?" data-en="Someone proposes doing EVERYTHING as a stream, &quot;because it&#39;s more modern&quot;. What do you say?">Alguém propõe fazer TUDO em correnteza, &quot;porque é mais moderno&quot;. O que você responde?</span></li>
+        <li><b><span data-pt="Caso novo:" data-en="New case:">Caso novo:</span></b> <span data-pt="O sensor do rio manda um evento por minuto. A defesa civil quer saber em até 1 minuto se o nível passou de 3 metros. E a prefeitura quer a média do mês. Qual montagem?" data-en="The river sensor sends one event per minute. Civil defence wants to know within 1 minute if the level passed 3 metres. And the council wants the monthly average. Which setup?">O sensor do rio manda um evento por minuto. A defesa civil quer saber em até 1 minuto se o nível passou de 3 metros. E a prefeitura quer a média do mês. Qual montagem?</span></li>
+      </ol>
+      <p class="small" data-pt="Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada." data-en="Every step has explained feedback and hints in three steps. No programming or installation needed.">Cada passo tem retorno explicado e dicas em três degraus. Não precisa saber programar nem instalar nada.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../falhas-e-reprocessamento-de-pipelines/">← <span data-pt="A estação em atraso" data-en="The late station">A estação em atraso</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../janelas-de-tempo-streaming/"><span data-pt="Eventos que chegam atrasados" data-en="Events that arrive late">Eventos que chegam atrasados</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

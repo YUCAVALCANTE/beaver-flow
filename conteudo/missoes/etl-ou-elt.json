@@ -1,0 +1,264 @@
+{
+ "id": "etl-ou-elt",
+ "mundo": 2,
+ "quem": "beaver",
+ "titulo": {
+  "pt": "Tratar antes ou depois?",
+  "en": "Treat before or after?"
+ },
+ "resumo": {
+  "pt": "ETL e ELT: onde e quando a transformação acontece.",
+  "en": "ETL and ELT: where and when transformation happens."
+ },
+ "seo": {
+  "slug": "etl-e-elt",
+  "titulo": {
+   "pt": "ETL e ELT, a diferença explicada: aula grátis com exercícios",
+   "en": "ETL vs ELT explained: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Entenda do zero a diferença entre ETL e ELT: extrair, transformar e carregar em ordens diferentes, e quando usar cada uma.",
+   "en": "Understand from scratch the difference between ETL and ELT: extract, transform and load in different orders, and when to use each."
+  }
+ },
+ "passos": [
+  {
+   "tipo": "fala",
+   "quem": "beaver",
+   "texto": {
+    "pt": "A água do rio pode ser tratada no caminho, antes de chegar ao reservatório, ou depois, já lá dentro. Com dados é igual, e cada jeito tem nome.",
+    "en": "River water can be treated on the way, before it reaches the reservoir, or afterwards, once it's inside. Data works the same way, and each approach has a name."
+   }
+  },
+  {
+   "tipo": "ideia",
+   "quem": "beaver",
+   "titulo": {
+    "pt": "ETL e ELT",
+    "en": "ETL and ELT"
+   },
+   "texto": {
+    "pt": "Os dois têm as mesmas três etapas: Extrair (buscar na fonte), Transformar (limpar, padronizar, juntar) e Carregar (guardar no reservatório). No ETL, transforma no caminho e carrega o resultado pronto. No ELT, carrega o bruto primeiro e transforma lá dentro, quando precisar. O ELT ficou comum porque guardar ficou barato e os reservatórios ficaram fortes.",
+    "en": "Both have the same three steps: Extract (fetch from the source), Transform (clean, standardise, join) and Load (store in the reservoir). In ETL you transform on the way and load the finished result. In ELT you load the raw data first and transform inside, whenever you need to. ELT became common because storage got cheap and reservoirs got powerful."
+   },
+   "figura": [
+    {
+     "ico": "fonte",
+     "t": {
+      "pt": "Extrair",
+      "en": "Extract"
+     }
+    },
+    {
+     "ico": "fluxo",
+     "t": {
+      "pt": "Transformar",
+      "en": "Transform"
+     }
+    },
+    {
+     "ico": "reservatorio",
+     "t": {
+      "pt": "Carregar",
+      "en": "Load"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "ordenar",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Ponha em ordem as etapas de um ETL.",
+    "en": "Put the steps of an ETL in order."
+   },
+   "itens": [
+    {
+     "pt": "Extrair as leituras dos medidores",
+     "en": "Extract the readings from the meters"
+    },
+    {
+     "pt": "Padronizar as datas no caminho",
+     "en": "Standardise the dates on the way"
+    },
+    {
+     "pt": "Carregar a tabela pronta no reservatório",
+     "en": "Load the finished table into the reservoir"
+    }
+   ],
+   "fb": {
+    "pt": "No ETL, a água chega tratada: a transformação fica entre a extração e a carga.",
+    "en": "In ETL the water arrives treated: transformation sits between extraction and loading."
+   },
+   "dicas": [
+    {
+     "pt": "O nome já diz a ordem: E, T, L.",
+     "en": "The name gives the order: E, T, L."
+    },
+    {
+     "pt": "Transformar vem antes de carregar.",
+     "en": "Transform comes before load."
+    },
+    {
+     "pt": "Extrair, padronizar, carregar.",
+     "en": "Extract, standardise, load."
+    }
+   ]
+  },
+  {
+   "tipo": "ordenar",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "Agora ponha em ordem as etapas de um ELT.",
+    "en": "Now put the steps of an ELT in order."
+   },
+   "itens": [
+    {
+     "pt": "Extrair as leituras dos medidores",
+     "en": "Extract the readings from the meters"
+    },
+    {
+     "pt": "Carregar as leituras brutas no reservatório",
+     "en": "Load the raw readings into the reservoir"
+    },
+    {
+     "pt": "Transformar lá dentro, com uma consulta",
+     "en": "Transform inside, with a query"
+    }
+   ],
+   "fb": {
+    "pt": "No ELT, o bruto fica guardado e a transformação roda dentro do reservatório, quantas vezes precisar.",
+    "en": "In ELT the raw data is kept and transformation runs inside the reservoir, as many times as needed."
+   },
+   "dicas": [
+    {
+     "pt": "E, L, T.",
+     "en": "E, L, T."
+    },
+    {
+     "pt": "Carregar vem antes de transformar.",
+     "en": "Load comes before transform."
+    },
+    {
+     "pt": "Extrair, carregar bruto, transformar dentro.",
+     "en": "Extract, load raw, transform inside."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "A associação quer calcular o consumo de três jeitos diferentes no mês que vem, e ainda não sabe quais. O que ajuda mais?",
+    "en": "The association wants to calculate usage three different ways next month, and doesn't know which yet. What helps most?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "ELT: guardar o bruto agora e transformar depois, de cada jeito",
+      "en": "ELT: keep the raw data now and transform later, each way"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Com o bruto guardado, cada nova pergunta vira uma nova transformação, sem buscar de novo na fonte.",
+      "en": "Right. With the raw data kept, each new question becomes a new transformation, without fetching from the source again."
+     }
+    },
+    {
+     "texto": {
+      "pt": "ETL: decidir agora um único jeito e guardar só o resultado",
+      "en": "ETL: decide one way now and keep only the result"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se só o resultado fica guardado, um jeito novo de calcular exige extrair tudo de novo.",
+      "en": "If only the result is kept, a new way of calculating means extracting everything again."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tanto faz",
+      "en": "It doesn't matter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Faz diferença: o que está guardado decide o que dá para recalcular.",
+      "en": "It does matter: what you keep decides what you can recalculate."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O que precisa estar guardado para recalcular depois?",
+     "en": "What must be stored to recalculate later?"
+    },
+    {
+     "pt": "Quem guarda o bruto é o ELT.",
+     "en": "ELT is the one that keeps the raw data."
+    },
+    {
+     "pt": "ELT: carregar o bruto e transformar depois.",
+     "en": "ELT: load the raw data and transform later."
+    }
+   ]
+  },
+  {
+   "tipo": "escolha",
+   "quem": "beaver",
+   "pergunta": {
+    "pt": "No ETL, onde e quando a transformação acontece?",
+    "en": "In ETL, where and when does transformation happen?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "No caminho, antes de carregar no reservatório",
+      "en": "On the way, before loading into the reservoir"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. No ETL o reservatório recebe o dado já tratado.",
+      "en": "Right. In ETL the reservoir receives already-treated data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dentro do reservatório, depois de carregar",
+      "en": "Inside the reservoir, after loading"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o ELT.",
+      "en": "That's ELT."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na fonte, antes de extrair",
+      "en": "At the source, before extracting"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A fonte é de quem manda os dados; a transformação é nossa.",
+      "en": "The source belongs to whoever sends the data; transformation is ours."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Lembre a ordem das letras: E, T, L.",
+     "en": "Remember the letter order: E, T, L."
+    },
+    {
+     "pt": "T fica entre E e L.",
+     "en": "T sits between E and L."
+    },
+    {
+     "pt": "No caminho, antes de carregar.",
+     "en": "On the way, before loading."
+    }
+   ],
+   "transf": true
+  }
+ ]
+}
