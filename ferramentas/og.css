@@ -1,10 +1,10 @@
 html, body.og { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #F1EEE1; color-scheme: light; }
 .og-quadro { width: 1200px; height: 630px; display: grid; grid-template-columns: 500px 1fr; align-items: center; padding: 0 40px 0 70px; box-sizing: border-box;
   background: radial-gradient(circle at 75% 45%, #DCEBEE 0, #F1EEE1 60%); }
-.og h1 { font-size: 104px; color: #29463F; margin: 6px 0 0; }
+.og h1 { font-size: 92px; white-space: nowrap; color: #29463F; margin: 6px 0 0; }
 .og .ponto-flow { color: #3E7F95; }
 .og .slogan { font-size: 40px; color: #8A6236; margin-top: 4px; }
 .og-cf { font: 700 22px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: #638E65; }
-.og-sub { font: 700 22px/1.35 var(--fonte); color: #4E5F59; margin-top: 26px; max-width: 420px; }
-.og-cena { width: 640px; height: 416px; }
+.og-sub { font: 700 22px/1.35 var(--fonte); color: #4E5F59; margin-top: 26px; max-width: 400px; }
+.og-cena { width: 640px; height: 448px; }
 .og .cena-svg { width: 100%; height: 100%; }

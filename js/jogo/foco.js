@@ -1,9 +1,11 @@
 // Beaver.flow: a tela focada (missão, revisão e "Já sei um pouco"). O topo do jogo some; fica uma faixa com
-// "< Code Fauna", o ✕ que volta ao mapa, a barra de progresso (um canal que enche) e o botão de som.
+// "< Code Fauna", o × que volta ao mapa, a barra de progresso (um canal que enche) e o botão de som.
 import { L } from './i18n.js';
-import { h } from './ui.js';
+import { h, icone } from './ui.js';
 import * as E from './estado.js';
 import { som } from './som.js';
+import { castorVivo } from './mascote.js';
+import { ilhaSVG } from './ilhas.js';
 
 export function botaoSom(classe = 'b-icone som-botao') {
   const b = h('button', { class: classe, type: 'button' });
@@ -11,7 +13,7 @@ export function botaoSom(classe = 'b-icone som-botao') {
     const on = E.estado().ajustes.som !== false;
     b.setAttribute('aria-pressed', String(on));
     b.setAttribute('aria-label', L('Sons', 'Sounds'));
-    b.textContent = on ? '🔊' : '🔇';
+    b.replaceChildren(icone(on ? 'som' : 'mudo'));
   };
   b.addEventListener('click', () => {
     E.ajustar('som', E.estado().ajustes.som === false);
@@ -32,7 +34,7 @@ export function cabecaFoco(frac, rotulo) {
   const agua = h('i', { style: { width: `${Math.round(frac * 100)}%` } });
   return h('header', { class: 'foco-cab' },
     voltarCF(),
-    h('a', { class: 'foco-sair', href: '#/mapa', 'aria-label': L('Sair para o mapa', 'Leave to the map') }, '✕'),
+    h('a', { class: 'foco-sair', href: '#/mapa', 'aria-label': L('Sair para o mapa', 'Leave to the map') }, icone('fechar')),
     h('div', { class: 'foco-prog' },
       h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': rotulo || L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(frac * 100)) }, agua)),
     botaoSom());
@@ -42,4 +44,11 @@ export function atualizarBarra(cab, frac) {
   if (!b) return;
   b.setAttribute('aria-valuenow', String(Math.round(frac * 100)));
   b.firstChild.style.width = `${Math.round(frac * 100)}%`;
+}
+
+// O trecho de rio no fim da missão e da revisão, com o castor à esquerda e a ilha do mundo à direita. É só enfeite
+// (fora da leitura) e fica no fluxo da página: nunca cobre o que a pessoa está lendo ou respondendo.
+export function margemDoRio(ilha) {
+  return h('div', { class: 'margem-rio', 'aria-hidden': 'true' }, h('i', { class: 'brilhos' }), h('div', { class: 'castor-margem' }, h('img', { src: 'img/maquete/jangada.webp', alt: '', width: '520', height: '320' }), castorVivo('na-jangada')),
+    ilha ? h('div', { class: 'margem-ilha', arte: ilhaSVG(ilha) }) : null);
 }

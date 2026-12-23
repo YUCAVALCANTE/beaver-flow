@@ -4,12 +4,10 @@ import { L } from './i18n.js';
 import { h } from './ui.js';
 import { som } from './som.js';
 
-let n = 0;
 export function castorVivo(classe = '') {
-  const id = `v${++n}`;
   const el = h('span', { class: `castor-vivo ${classe}`, 'aria-hidden': 'true',
-    arte: `<svg viewBox="-62 -122 126 132" class="castor-svg" focusable="false"><g class="corpo-vivo">${window.ARTE?.castor('vivo', id) || ''}</g>` +
-      `<g class="respingo"><circle cx="46" cy="-2" r="3" fill="#9CE0F2"/><circle cx="56" cy="-10" r="2.2" fill="#9CE0F2"/><circle cx="38" cy="-12" r="1.8" fill="#9CE0F2"/></g></svg>` });
+    arte: `<svg viewBox="-48 -118 130 130" class="castor-svg" focusable="false"><g class="corpo-vivo">${window.ARTE?.castor('vivo') || ''}</g>` +
+      `<g class="respingo"><circle cx="62" cy="-10" r="3" fill="#9CE0F2"/><circle cx="72" cy="-20" r="2.2" fill="#9CE0F2"/><circle cx="52" cy="-22" r="1.8" fill="#9CE0F2"/></g></svg>` });
   return el;
 }
 

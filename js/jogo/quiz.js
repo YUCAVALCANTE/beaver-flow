@@ -5,7 +5,7 @@ import { tx, L } from './i18n.js';
 import { h, limpar, fala, anunciar, icone } from './ui.js';
 import * as E from './estado.js';
 import { PASSOS } from './passos.js';
-import { cabecaFoco, atualizarBarra } from './foco.js';
+import { cabecaFoco, atualizarBarra, margemDoRio } from './foco.js';
 import { castorVivo, reagir } from './mascote.js';
 import { som } from './som.js';
 import { ev } from './metricas.js';
@@ -35,7 +35,7 @@ function sessao(raiz, { titulo, itens, aoResponder, aoFim }) {
   const cab = cabecaFoco(0, titulo);
   const palco = h('main', { class: 'palco', id: 'principal', tabindex: '-1' });
   const barra = h('div', { class: 'barra-acao' });
-  limpar(raiz).append(h('div', { class: 'tela-missao tela-quiz' }, cab, h('div', { class: 'palco-rio' }, palco, h('div', { class: 'margem', 'aria-hidden': 'true' }, castorVivo('castor-margem'))), barra));
+  limpar(raiz).append(h('div', { class: 'tela-missao tela-quiz' }, cab, h('div', { class: 'palco-rio' }, palco), margemDoRio(), barra));
   const proximo = () => {
     atualizarBarra(cab, k / itens.length);
     if (k >= itens.length) return aoFim(acertos, k, palco, barra);

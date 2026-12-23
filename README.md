@@ -40,7 +40,7 @@ conteudo/missoes/*.json     as 21 missões: falas, ideias e passos (escolha, ord
                             previsão, cenário, fluxo, dag, jusante, partição, linhagem), com 3 dicas por passo
 conteudo/diagnostico.json   perguntas do "Já sei um pouco"
 js/jogo/                    o jogo: dados.js (simulador das peças), lab.js (laboratórios), missao.js, quiz.js,
-                            jornada.js (XP, níveis, travas), ilhas.js e mascote.js (arte SVG), conta.js (Supabase)
+                            jornada.js (XP, níveis, travas), ilhas.js e mascote.js (arte), conta.js (Supabase)
 css/jogo.css                cenário do jogo (madeira, pedras, rio)
 supabase/esquema.sql        tabela progresso_flow e linha do certificado (rodar no Supabase)
 ferramentas/gerar_paginas.mjs  gera aulas/, o bloco de SEO da raiz, sitemap.xml e robots.txt

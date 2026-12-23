@@ -38,7 +38,7 @@ PASSOS.fluxo = (p, ctx) => {
           h('span', { class: 'estacao-bts' },
             h('button', { type: 'button', class: 'b-mini', disabled: pos === 0, 'aria-label': L(`Mover antes: ${tx(pc.nome)}`, `Move earlier: ${tx(pc.nome)}`), onclick: () => mover(pos, -1) }, '←'),
             h('button', { type: 'button', class: 'b-mini', disabled: pos === canal.length - 1, 'aria-label': L(`Mover depois: ${tx(pc.nome)}`, `Move later: ${tx(pc.nome)}`), onclick: () => mover(pos, 1) }, '→'),
-            h('button', { type: 'button', class: 'b-mini peca-tirar', 'aria-label': L(`Tirar do canal: ${tx(pc.nome)}`, `Remove from the channel: ${tx(pc.nome)}`), onclick: () => { canal.splice(pos, 1); som('tirar'); mudou(); pintar(); bancada.querySelector(`.peca:nth-child(${k + 1})`)?.focus(); } }, '✕')));
+            h('button', { type: 'button', class: 'b-mini peca-tirar', 'aria-label': L(`Tirar do canal: ${tx(pc.nome)}`, `Remove from the channel: ${tx(pc.nome)}`), onclick: () => { canal.splice(pos, 1); som('tirar'); mudou(); pintar(); bancada.querySelector(`.peca:nth-child(${k + 1})`)?.focus(); } }, icone('fechar'))));
       }),
       canal.length ? null : h('li', { class: 'canal-vazio' }, L('Toque nas peças da bancada para montar o canal.', 'Tap the pieces on the workbench to build the channel.')),
       h('li', { class: 'canal-ponta reservatorio' }, icone('reservatorio'), h('span', {}, h('b', {}, L('Reservatório', 'Reservoir')), rodou ? h('small', {}, linhasTxt(rodou.linhas.length)) : null))].filter(Boolean));
@@ -118,7 +118,7 @@ PASSOS.dag = (p, ctx) => {
       icone('agenda', 'peca-ico'), h('span', {}, tx(t.nome)))));
     fila.replaceChildren(...p.tarefas.map((_, i) => seq[i]
       ? h('li', { class: 'vaga cheia' }, h('span', { class: 'vaga-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, nome(seq[i])),
-          h('button', { type: 'button', class: 'b-mini', 'aria-label': L(`Tirar da fila: ${nome(seq[i])}`, `Remove from the queue: ${nome(seq[i])}`), onclick: () => { seq.splice(i, 1); som('tirar'); pintar(); ctx.mudou(); } }, '✕'))
+          h('button', { type: 'button', class: 'b-mini', 'aria-label': L(`Tirar da fila: ${nome(seq[i])}`, `Remove from the queue: ${nome(seq[i])}`), onclick: () => { seq.splice(i, 1); som('tirar'); pintar(); ctx.mudou(); } }, icone('fechar')))
       : h('li', { class: 'vaga' }, h('span', { class: 'vaga-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'vaga-vazia' }, L('vaga', 'slot')))));
   };
   pintar();

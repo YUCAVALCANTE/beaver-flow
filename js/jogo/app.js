@@ -62,7 +62,7 @@ function montarTopo() {
       h('a', { href: '#/' }, L('Início', 'Home')), h('a', { href: '#/mapa' }, L('Mapa do rio', 'River map')), h('a', { href: '#/revisao' }, L('Revisão', 'Review'))),
     h('div', { class: 'controles' },
       botaoConta(), botaoSom(),
-      h('button', { class: 'b-icone', type: 'button', 'aria-label': L('Ajustes', 'Settings'), onclick: abrirAjustes }, '⚙'),
+      h('button', { class: 'b-icone', type: 'button', 'aria-label': L('Ajustes', 'Settings'), onclick: abrirAjustes }, icone('ajustes')),
       h('button', { id: 'b-idioma', class: 'b-icone b-idioma', type: 'button', lang: getLang() === 'pt' ? 'en' : 'pt', 'aria-label': getLang() === 'pt' ? 'EN: switch to English' : 'PT: mudar para português', onclick: () => trocarIdioma(getLang() === 'pt' ? 'en' : 'pt') }, getLang() === 'pt' ? 'EN' : 'PT'))));
   marcarMenu();
 }
@@ -84,7 +84,7 @@ function abrirAjustes() {
   } }, L('Apagar meu progresso neste aparelho', 'Delete my progress on this device'));
   const fechar = () => { dlg.close(); dlg.remove(); document.querySelectorAll('.som-botao').forEach(x => x.dispatchEvent(new Event('repintar'))); voltar?.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
-    h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, L('Ajustes', 'Settings')), h('button', { class: 'b-icone', type: 'button', 'aria-label': L('Fechar', 'Close'), onclick: () => fechar() }, '✕')),
+    h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, L('Ajustes', 'Settings')), h('button', { class: 'b-icone', type: 'button', 'aria-label': L('Fechar', 'Close'), onclick: () => fechar() }, icone('fechar'))),
     caixa(L('Sons', 'Sounds'), a.som !== false, v => E.ajustar('som', v)),
     caixa(L('Texto maior', 'Larger text'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(L('Alto contraste', 'High contrast'), !!a.contraste, v => E.ajustar('contraste', v)),
@@ -178,7 +178,7 @@ function telaMapa() {
       const rotEstado = { feito: L('Concluído', 'Completed'), andamento: L('Em andamento', 'In progress'), aberto: L('Aberto', 'Open'), travado: L('Travado', 'Locked') }[estado];
       const pedras = h('ul', { class: 'pedras', 'aria-label': L(`Missões do mundo ${m.n}`, `World ${m.n} missions`) }, m.missoes.map(id => {
         const r = st.missoes[id], ok = r?.concluida, lib = desbloqueada(C, id);
-        const conteudo = [h('span', { class: 'pedra-marca', 'aria-hidden': 'true' }, ok ? '✓' : lib ? '' : '🔒'), h('span', { class: 'pedra-txt' }, tx(C.missoes[id].titulo)),
+        const conteudo = [h('span', { class: 'pedra-marca', 'aria-hidden': 'true' }, ok ? icone('certo') : lib ? '' : icone('cadeado')), h('span', { class: 'pedra-txt' }, tx(C.missoes[id].titulo)),
           h('span', { class: 'so-leitor' }, ok ? L(' (concluída)', ' (completed)') : lib ? '' : L(' (travada)', ' (locked)'))];
         return h('li', {}, lib ? h('a', { class: `pedra${ok ? ' ok' : ''}${id === proximaMissao(C) ? ' atual' : ''}`, href: `#/missao/${id}` }, conteudo)
           : h('span', { class: 'pedra travada' }, conteudo));
@@ -187,7 +187,7 @@ function telaMapa() {
         h('div', { class: 'ilha-arte', 'aria-hidden': 'true', arte: ilhaSVG(m.n) }),
         estado === 'travado' ? h('span', { class: 'neblina', 'aria-hidden': 'true' }) : null,
         h('div', { class: 'ilha-placa' },
-          h('h2', {}, h('span', { class: 'ilha-num' }, m.projeto ? '★' : dois(m.n)), h('span', {}, m.projeto ? L('Projeto final', 'Final project') : m.nome)),
+          h('h2', {}, h('span', { class: 'ilha-num' }, m.projeto ? icone('estrela') : dois(m.n)), h('span', {}, m.projeto ? L('Projeto final', 'Final project') : m.nome)),
           h('p', { class: 'ilha-comp' }, tx(m.competencia)),
           h('p', { class: `ilha-estado e-${estado}` }, rotEstado),
           pedras)));
@@ -212,18 +212,28 @@ function telaMapa() {
   if (atual) requestAnimationFrame(() => atual.closest('.ilha').scrollIntoView({ block: 'center', behavior: 'instant' }));
 }
 
-// O rio passa por baixo de cada ilha, fazendo curvas entre uma e outra
+// O rio nasce na primeira ilha e passa por baixo das outras, com seixos e juncos nas margens
 function desenharRio(mapa, rio) {
   const ilhas = [...mapa.querySelectorAll('.ilha-arte')];
   if (!ilhas.length) return;
   const mb = mapa.getBoundingClientRect();
   const pts = ilhas.map(el => { const b = el.getBoundingClientRect(); return [b.left - mb.left + b.width / 2, b.top - mb.top + b.height * 0.72]; });
   const W = mapa.clientWidth, H = mapa.clientHeight;
-  pts.unshift([pts[0][0], Math.max(0, pts[0][1] - 160)]); pts.push([pts[pts.length - 1][0], H]);
   let d = `M${pts[0][0]},${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2; d += ` C${x0},${m} ${x1},${m} ${x1},${y1}`; }
   const feitas = mapa.querySelectorAll('.ilha.feito').length;
-  rio.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="rio-margem" d="${d}"/><path class="rio-agua" d="${d}"/><path class="rio-brilho" d="${d}"/></svg>`;
+  rio.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><pattern id="p-agua" width="480" height="200" patternUnits="userSpaceOnUse"><image href="img/maquete/agua.webp" width="480" height="200" preserveAspectRatio="none"/></pattern></defs>` +
+    `<path class="rio-margem" d="${d}"/><path class="rio-raso" d="${d}"/><path class="rio-agua" d="${d}" stroke="url(#p-agua)"/><path class="rio-brilho" d="${d}"/><path class="rio-brilho b2" d="${d}"/><g class="rio-beira"></g></svg>`;
+  // beira: posições sorteadas sempre iguais (sem Math.random), para o mapa não mudar a cada visita
+  const linha = rio.querySelector('.rio-agua'), total = linha.getTotalLength(), beira = [];
+  for (let s = 60, k = 1; s < total - 20; s += 34, k++) {
+    const r = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, lado = k % 2 ? 1 : -1;
+    const a = linha.getPointAtLength(s), b = linha.getPointAtLength(s + 2), n = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    const dist = lado * (36 + r * 9), x = Math.round(a.x - (b.y - a.y) / n * dist), y = Math.round(a.y + (b.x - a.x) / n * dist), t = 4 + r * 6;
+    if (k % 5 === 0) beira.push(`<path class="junco-r" d="M${x - 5},${y + 4}q-3,-14 -6,-22M${x},${y + 5}q0,-18 1,-30M${x + 5},${y + 4}q2,-12 7,-20"/><path class="junco-e" d="M${x + 1},${y - 24}v-10M${x - 11},${y - 17}l-2,-8"/>`);
+    else beira.push(`<ellipse cx="${x}" cy="${y + 2}" rx="${t + 1}" ry="${t * 0.62}" fill="#1E3530" opacity=".18"/><ellipse cx="${x}" cy="${y}" rx="${t}" ry="${t * 0.66}" fill="${['#A3A79B', '#8B938B', '#C2BEAC'][k % 3]}"/><ellipse cx="${x - t * 0.25}" cy="${y - t * 0.2}" rx="${t * 0.5}" ry="${t * 0.26}" fill="#fff" opacity=".35"/>`);
+  }
+  rio.querySelector('.rio-beira').innerHTML = beira.join('');
   rio.dataset.feitas = String(feitas);
 }
 

@@ -28,7 +28,7 @@ export function desenharSetas(caixa, tarefas, nos) {
   const r = el => { const b = el.getBoundingClientRect(); return { x: b.left - cb.left, y: b.top - cb.top, w: b.width, h: b.height }; };
   const vertical = caixa.classList.contains('vertical');
   const defs = document.createElementNS(NS, 'defs');
-  defs.innerHTML = '<marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ponta"/></marker>';
+  defs.innerHTML = '<marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M1,.8 Q6,3.2 9.6,5 Q6,6.8 1,9.2 Q3,5 1,.8z" class="ponta"/></marker>';
   svg.append(defs);
   for (const t of tarefas) for (const d of t.deps || []) {
     const a = nos.get(d), b = nos.get(t.id);
