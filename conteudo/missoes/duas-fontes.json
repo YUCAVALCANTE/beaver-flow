@@ -278,8 +278,8 @@
     },
     {
      "texto": {
-      "pt": "Porque o reservatório só aceita quatro colunas",
-      "en": "Because the reservoir only accepts four columns"
+      "pt": "Porque o reservatório só aceita arquivos com quatro colunas ou mais, e o lote seria recusado logo na entrada, sem aviso",
+      "en": "Because the reservoir only accepts files with four columns or more, and the batch would be refused right at the entrance, without warning"
      },
      "ok": false,
      "fb": {

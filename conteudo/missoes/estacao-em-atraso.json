@@ -97,8 +97,8 @@
     },
     {
      "texto": {
-      "pt": "Rodar tudo de novo, sem parar, até dar certo",
-      "en": "Rerun everything nonstop until it works"
+      "pt": "Rodar tudo de novo, sem parar, até o cadastro chegar",
+      "en": "Rerun everything nonstop until the register arrives at last"
      },
      "ok": false,
      "fb": {
@@ -240,8 +240,8 @@
     },
     {
      "texto": {
-      "pt": "Rodar só uma vez por semana",
-      "en": "Only run once a week"
+      "pt": "Rodar o fluxo só uma vez por semana, para nunca haver duas execuções no mesmo dia",
+      "en": "Run the flow only once a week, so there are never two runs on the same day at all"
      },
      "ok": false,
      "fb": {

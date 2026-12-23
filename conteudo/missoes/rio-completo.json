@@ -569,8 +569,8 @@
     },
     {
      "texto": {
-      "pt": "O consumo de cada casa com o nome do responsável",
-      "en": "Each house's usage with the responsible person's name"
+      "pt": "O consumo de cada casa, com o nome do responsável, para os vizinhos poderem se comparar",
+      "en": "Each house's usage, with the responsible person's name, so that neighbours can compare"
      },
      "ok": false,
      "fb": {

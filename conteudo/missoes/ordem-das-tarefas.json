@@ -239,8 +239,8 @@
     },
     {
      "texto": {
-      "pt": "Nenhuma: tudo roda em fila",
-      "en": "None: everything runs in a line"
+      "pt": "Nenhuma: tudo roda em fila, uma por vez",
+      "en": "None: everything runs in line, one at a time"
      },
      "ok": false,
      "fb": {
