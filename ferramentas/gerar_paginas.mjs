@@ -147,7 +147,7 @@ function paginaAvancada(m, i) {
         ${bi(p.titulo, 'h2')}
         ${bi(p.texto, 'p')}
 ${p.figura ? `        <ol class="figura-canal">${p.figura.map(f => `<li class="fig-estacao"><span class="fig-txt">${bi(f.t)}</span></li>`).join('')}</ol>\n` : ''}${(p.mais || []).map(x => extraAula(x, ++n) + '\n').join('')}      </section>`).join('\n');
-  const pratica = m.passos.filter(p => !['fala', 'ideia'].includes(p.tipo)).map(p => `        <li>${p.transf ? `<b>${bi({ pt: 'Quase sem ajuda:', en: 'With almost no help:' })}</b> ` : ''}${bi(p.pergunta)}</li>`).join('\n');
+  const pratica = m.passos.filter(p => !['fala', 'ideia'].includes(p.tipo)).map(p => `        <li>${p.transf ? `<b>${bi({ pt: 'Quase sem ajuda:', en: 'With almost no help:' })}</b> ` : ''}${bi({ pt: p.pergunta.pt.replace(/`/g, ''), en: p.pergunta.en.replace(/`/g, '') })}</li>`).join('\n');
   const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: s.titulo.pt, description: m.resumo.pt, url, inLanguage: ['pt-BR', 'en'], isAccessibleForFree: true,
     educationalLevel: 'Avançado', learningResourceType: 'Exercício interativo', image: `${SITE}img/og-beaver-flow.png`, isPartOf: curso };
   const lugar = { pt: `Nível avançado · ${est.nome.pt}`, en: `Advanced level · ${est.nome.en}` }, porta = nomeMundo(abre);

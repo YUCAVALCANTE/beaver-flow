@@ -17,6 +17,12 @@ const nomeArq = (p, a) => p.modo === 'dbt' ? `${a.nome}.sql` : a.nome;
 const codigo = (txt, rotulo) => h('pre', { class: 'codigo', tabindex: '0', role: 'region', 'aria-label': rotulo }, h('code', { lang: 'en', translate: 'no' }, txt));
 export { codigo };
 
+// No enunciado, nomes de tabela, coluna e arquivo saem com letra de código: o que está entre crases, o que tem "_" ou ":ds",
+// os textos entre aspas simples e a lista depois de "Colunas:"
+export const comNomes = txt => txt.replace(/(Colunas|Columns): ([^.]+)/, (_, r, lista) => `${r}: ${lista.replace(/\([^)]*\)|[a-z]\w*/g, x => x[0] === '(' || x === 'e' || x === 'and' ? x : `\`${x}\``)}`)
+  .split(/(`[^`]+`|\bsource\([^)]*\)|'[^' ]+(?: [^' ]+)?'|:ds\b|\b[a-z]\w*_\w+(?:\.sql)?\b|\b[a-z]+\.sql\b)/).filter(Boolean)
+  .map((x, i) => /^(`|source\(|'|:ds|[a-z]\w*_|[a-z]+\.sql$)/.test(x) && !/^[a-z]\w*\s/.test(x) ? h('code', { translate: 'no' }, x.replace(/`/g, '')) : x);
+
 const resultado = (r, legenda, destaque) => {
   if (!r || !r.columns) return h('p', { class: 'sem-linhas' }, L('Nenhuma linha.', 'No rows.'));
   const corte = r.values.slice(0, MAX), marcadas = new Set(destaque || []);

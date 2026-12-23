@@ -5,7 +5,7 @@ import { h, limpar, fala, anunciar, icone, retrato, papel, tabela } from './ui.j
 import * as E from './estado.js';
 import { PASSOS, figura } from './passos.js';
 import './lab.js';
-import { codigo } from './editor.js';
+import { codigo, comNomes } from './editor.js';
 import { cabecaFoco, atualizarBarra, margemDoRio } from './foco.js';
 import { castorVivo, reagir } from './mascote.js';
 import { som } from './som.js';
@@ -69,7 +69,7 @@ export function abrirMissao(C, raiz, id, av = null) {
     const pergunta = p.tipo === 'fluxo' ? p.pedido : p.pergunta;
     limpar(palco).append(h('section', { class: `passo passo-ex tipo-${p.tipo}${p.transf ? ' transf' : ''}` }, cabecalho,
       p.transf ? h('p', { class: 'faixa-transf' }, icone('rio'), h('span', {}, h('b', {}, L('Agora sem copiar. ', 'Now without copying. ')), av ? L('Você constrói, e as provas tentam quebrar.', 'You build it, and the checks try to break it.') : L('Um caso novo, para ver se a ideia ficou.', 'A new case, to see if the idea stuck.'))) : null,
-      fala(p.quem || def.quem, h('h1', { class: 'pergunta', tabindex: '-1' }, tx(pergunta))),
+      fala(p.quem || def.quem, h('h1', { class: 'pergunta', tabindex: '-1' }, p.tipo === 'sql' ? comNomes(tx(pergunta)) : tx(pergunta))),
       p.codigo ? codigo(tx(p.codigo), L('Código da pergunta', 'Code for the question')) : null,
       h('div', { class: 'area' }, api.el), fb, caixaDicas));
     const rotulo = api.rotuloBotao || L('Conferir', 'Check');
