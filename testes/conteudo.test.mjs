@@ -45,6 +45,11 @@ for (const id of ids) {
         assert.ok(!comparar(s.linhas, r.linhas).ok, `${onde}: a peça ${k} sozinha já resolve`);
       });
     }
+    if (p.tipo === 'fluxo') {
+      // o nome lido na peça diz o que ela faz: nunca duas peças com o mesmo texto na bancada
+      for (const l of ['pt', 'en']) { const n = p.pecas.map(pc => (pc.rotulo || pc.nome)[l]); assert.ok(n.every(Boolean), `${onde}: peça sem nome em ${l}`); assert.equal(new Set(n).size, n.length, `${onde}: peças com o mesmo nome em ${l}`); }
+      assert.ok(!p.gabarito.some(k => p.pecas[k].proibida), `${onde}: o gabarito usa uma peça proibida`);
+    }
     if (p.tipo === 'dag') assert.ok(ordemValida(ordem(p.tarefas), p.tarefas).ok, `${onde}: DAG sem ordem`);
     if (p.tipo === 'jusante') assert.ok(aJusante(p.falhou, p.tarefas).length >= 2, `${onde}`);
     if (p.tipo === 'linhagem') assert.ok(p.nos.some(n => n.id === p.culpado), `${onde}: culpado inexistente`);

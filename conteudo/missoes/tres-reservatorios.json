@@ -38,8 +38,8 @@
     "en": "Three reservoirs"
    },
    "texto": {
-    "pt": "O lago (data lake) guarda arquivos de qualquer formato, brutos e baratos: fotos, JSON, planilhas. O armazém (data warehouse) guarda tabelas arrumadas, com colunas definidas, para consultas e relatórios rápidos. O lakehouse junta os dois: arquivos do lago com regras de tabela por cima, como colunas definidas e histórico de versões.",
-    "en": "The lake (data lake) stores files in any format, raw and cheap: photos, JSON, spreadsheets. The warehouse (data warehouse) stores tidy tables with defined columns, for fast queries and reports. The lakehouse combines both: lake files with table rules on top, such as defined columns and version history."
+    "pt": "O lago (data lake) guarda arquivos de qualquer formato, brutos e baratos: fotos, JSON, planilhas. O armazém (data warehouse) guarda tabelas arrumadas, com colunas definidas, para consultas e relatórios rápidos. Muitos armazéns de hoje também aceitam JSON e leem arquivos do lago, mas guardar todo o bruto ali costuma sair mais caro. O lakehouse junta os dois: arquivos do lago com regras de tabela por cima, como colunas definidas e histórico de versões.",
+    "en": "The lake (data lake) stores files in any format, raw and cheap: photos, JSON, spreadsheets. The warehouse (data warehouse) stores tidy tables with defined columns, for fast queries and reports. Many warehouses today also accept JSON and read lake files, but keeping all the raw data there usually costs more. The lakehouse combines both: lake files with table rules on top, such as defined columns and version history."
    },
    "figura": [
     {
@@ -133,8 +133,8 @@
     }
    ],
    "fb": {
-    "pt": "O lago aceita tudo; o armazém exige forma; o lakehouse dá forma ao que está no lago.",
-    "en": "The lake accepts anything; the warehouse demands shape; the lakehouse gives shape to what's in the lake."
+    "pt": "O lago aceita tudo; o armazém trabalha melhor com tabelas definidas; o lakehouse dá forma ao que está no lago.",
+    "en": "The lake accepts anything; the warehouse works best with defined tables; the lakehouse gives shape to what's in the lake."
    },
    "dicas": [
     {
@@ -269,8 +269,8 @@
      },
      "ok": false,
      "fb": {
-      "pt": "O armazém pede tabelas com colunas definidas; foto não é tabela.",
-      "en": "The warehouse wants tables with defined columns; a photo isn't a table."
+      "pt": "O armazém é feito para tabelas com colunas definidas. Foto não é tabela, e guardar 10 mil arquivos ali sairia caro.",
+      "en": "The warehouse is made for tables with defined columns. A photo isn't a table, and storing ten thousand files there would be expensive."
      }
     },
     {

@@ -85,6 +85,13 @@ const confere = (c, msg) => { console.log(`${c ? 'ok   ' : 'FALHA'} ${msg}`); if
             await p.locator('.no-canal .peca-tirar').first().click();
           }
         }
+        const proibida = s.pecas.findIndex(x => x.proibida);
+        if (proibida >= 0) { // a conta fecha, mas a peça fere a regra da missão
+          for (const k of [proibida, ...s.gabarito]) await p.locator('.bancada .peca').nth(k).click();
+          await principal().click();
+          confere((await p.locator('.retorno.erro').innerText().catch(() => '')).includes(s.pecas[proibida].proibida.pt.slice(0, 30)), `${id}: peça proibida é recusada com explicação`);
+          while (await p.locator('.no-canal .peca-tirar').count()) await p.locator('.no-canal .peca-tirar').first().click();
+        }
         for (const k of s.gabarito) await p.locator('.bancada .peca').nth(k).click();
         if (s.prever) await p.fill('.previsao-fluxo .campo-num', String(s.prever.campo));
         await capt(`lab-${id}-${i}`);

@@ -128,8 +128,8 @@
      },
      "valores": {
       "formato": {
-       "pt": "Só tabelas definidas",
-       "en": "Defined tables only"
+       "pt": "Melhor com tabelas; muitos leem JSON",
+       "en": "Best with tables; many read JSON"
       },
       "consulta": {
        "pt": "Rápidas",
@@ -250,8 +250,8 @@
      },
      "valores": {
       "formato": {
-       "pt": "Só tabelas definidas",
-       "en": "Defined tables only"
+       "pt": "Melhor com tabelas; muitos leem JSON",
+       "en": "Best with tables; many read JSON"
       },
       "consulta": {
        "pt": "Rápidas",
@@ -372,8 +372,8 @@
      },
      "valores": {
       "formato": {
-       "pt": "Só tabelas definidas",
-       "en": "Defined tables only"
+       "pt": "Melhor com tabelas; muitos leem JSON",
+       "en": "Best with tables; many read JSON"
       },
       "consulta": {
        "pt": "Rápidas",
@@ -386,8 +386,8 @@
      },
      "ok": false,
      "fb": {
-      "pt": "O armazém pediria transformar tudo em tabela antes, perdendo o bruto.",
-      "en": "The warehouse would require turning everything into tables first, losing the raw data."
+      "pt": "Muitos armazéns aceitam JSON e até leem arquivos de fora, mas guardar todo o bruto dos sensores ali costuma sair mais caro. Os arquivos já estão no lago: falta dar regras de tabela a eles.",
+      "en": "Many warehouses accept JSON and even read external files, but keeping all the raw sensor data there usually costs more. The files are already in the lake: what's missing is table rules on top."
      }
     },
     {

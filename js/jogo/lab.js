@@ -11,6 +11,8 @@ import { reagir } from './mascote.js';
 
 const ICO_OP = { unir: 'fonte', selecionar: 'tabela', padronizar_data: 'relogio', juntar: 'juntar', filtrar_vazios: 'filtro', deduplicar: 'copia',
   manter_recente: 'relogio', validar: 'contrato', filtrar: 'filtro', agregar: 'soma' };
+// o nome que a pessoa lê na peça (em "somar", o campo nome é o da coluna criada; o texto da peça vem em rotulo)
+const nomePeca = pc => tx(pc.rotulo || pc.nome);
 const linhasTxt = n => n === 1 ? L('1 linha', '1 row') : L(`${num(n)} linhas`, `${num(n)} rows`);
 
 // ---------- o canal de peças ----------
@@ -25,7 +27,7 @@ PASSOS.fluxo = (p, ctx) => {
   const pintarBancada = () => bancada.replaceChildren(...p.pecas.map((pc, k) => {
     const usada = canal.includes(k);
     return h('button', { type: 'button', class: `peca${usada ? ' usada' : ''}`, disabled: usada, onclick: () => { canal.push(k); som('encaixe'); mudou(); pintar(); trilho.querySelector('.no-canal:last-child .peca-tirar')?.focus(); } },
-      icone(ICO_OP[pc.op] || 'fluxo', 'peca-ico'), h('span', {}, tx(pc.nome)), h('span', { class: 'so-leitor' }, usada ? L(' (já no canal)', ' (already in the channel)') : L(': colocar no canal', ': place in the channel')));
+      icone(ICO_OP[pc.op] || 'fluxo', 'peca-ico'), h('span', {}, nomePeca(pc)), h('span', { class: 'so-leitor' }, usada ? L(' (já no canal)', ' (already in the channel)') : L(': colocar no canal', ': place in the channel')));
   }));
   const pintarTrilho = () => {
     const passos = rodou?.passos || [];
@@ -34,12 +36,12 @@ PASSOS.fluxo = (p, ctx) => {
       ...canal.map((k, pos) => {
         const pc = p.pecas[k], ps = passos[pos];
         return h('li', { class: `no-canal${ps ? ' passou' : ''}` },
-          h('span', { class: 'estacao-placa' }, icone(ICO_OP[pc.op] || 'fluxo', 'peca-ico'), h('span', { class: 'estacao-nome' }, tx(pc.nome))),
+          h('span', { class: 'estacao-placa' }, icone(ICO_OP[pc.op] || 'fluxo', 'peca-ico'), h('span', { class: 'estacao-nome' }, nomePeca(pc))),
           ps ? h('span', { class: 'estacao-conta' }, `${num(ps.entrou)} → ${num(ps.saiu)}`, ps.rejeitou ? h('em', { class: 'rej' }, ` · ${num(ps.rejeitou)} ${L('rejeitado(s)', 'rejected')}`) : null, ps.copias ? h('em', { class: 'cop' }, ` · ${num(ps.copias)} ${L('cópia(s)', 'copies')}`) : null) : null,
           h('span', { class: 'estacao-bts' },
-            h('button', { type: 'button', class: 'b-mini', disabled: pos === 0, 'aria-label': L(`Mover antes: ${tx(pc.nome)}`, `Move earlier: ${tx(pc.nome)}`), onclick: () => mover(pos, -1) }, '←'),
-            h('button', { type: 'button', class: 'b-mini', disabled: pos === canal.length - 1, 'aria-label': L(`Mover depois: ${tx(pc.nome)}`, `Move later: ${tx(pc.nome)}`), onclick: () => mover(pos, 1) }, '→'),
-            h('button', { type: 'button', class: 'b-mini peca-tirar', 'aria-label': L(`Tirar do canal: ${tx(pc.nome)}`, `Remove from the channel: ${tx(pc.nome)}`), onclick: () => { canal.splice(pos, 1); som('tirar'); mudou(); pintar(); bancada.querySelector(`.peca:nth-child(${k + 1})`)?.focus(); } }, icone('fechar'))));
+            h('button', { type: 'button', class: 'b-mini', disabled: pos === 0, 'aria-label': L(`Mover antes: ${nomePeca(pc)}`, `Move earlier: ${nomePeca(pc)}`), onclick: () => mover(pos, -1) }, '←'),
+            h('button', { type: 'button', class: 'b-mini', disabled: pos === canal.length - 1, 'aria-label': L(`Mover depois: ${nomePeca(pc)}`, `Move later: ${nomePeca(pc)}`), onclick: () => mover(pos, 1) }, '→'),
+            h('button', { type: 'button', class: 'b-mini peca-tirar', 'aria-label': L(`Tirar do canal: ${nomePeca(pc)}`, `Remove from the channel: ${nomePeca(pc)}`), onclick: () => { canal.splice(pos, 1); som('tirar'); mudou(); pintar(); bancada.querySelector(`.peca:nth-child(${k + 1})`)?.focus(); } }, icone('fechar'))));
       }),
       canal.length ? null : h('li', { class: 'canal-vazio' }, L('Toque nas peças da bancada para montar o canal.', 'Tap the pieces on the workbench to build the channel.')),
       h('li', { class: 'canal-ponta reservatorio' }, icone('reservatorio'), h('span', {}, h('b', {}, L('Reservatório', 'Reservoir')), rodou ? h('small', {}, linhasTxt(rodou.linhas.length)) : null))].filter(Boolean));
@@ -89,6 +91,9 @@ PASSOS.fluxo = (p, ctx) => {
         caixas,
         previu == null ? null : h('p', { class: `prev-res ${previu ? 'ok' : ''}` }, previu ? L(`Sua previsão (${campoPrev.value}) bateu.`, `Your prediction (${campoPrev.value}) was right.`) : L(`Você previu ${campoPrev.value}. Vale entender a diferença: é aí que o raciocínio se ajusta.`, `You predicted ${campoPrev.value}. Worth understanding the difference: that's where reasoning adjusts.`)));
       const c = comparar(r.linhas, quer.linhas);
+      // peça que resolve a conta mas fere a regra da missão (ex.: levar nome e telefone adiante)
+      const proibida = canal.map(k => p.pecas[k]).find(pc => pc.proibida);
+      if (c.ok && proibida) return { ok: false, msg: tx(proibida.proibida), detalhe: `proibida: ${proibida.op}` };
       const okExtras = r.rejeitados.length === quer.rejeitados.length && r.copias.length === quer.copias.length;
       if (c.ok && okExtras) return { ok: true, msg: tx(p.fb) };
       let msg, detalhe = c.motivo || 'extras';
@@ -176,11 +181,13 @@ PASSOS.linhagem = (p, ctx) => {
   const sel = new Set();
   const nome = id => tx(p.nos.find(t => t.id === id).nome);
   const variacao = n => { const d = n.hoje - n.ontem, pct = n.ontem ? Math.round(100 * d / n.ontem) : 0; return { d, pct }; };
+  const pior = n => n.medida && Math.abs(variacao(n.medida).pct) > Math.abs(variacao(n).pct) ? variacao(n.medida) : variacao(n);
+  const contagem = (rot, n) => h('span', { class: 'lin-nums' }, rot ? h('span', { class: 'lin-med' }, `${tx(rot)}:`) : null, h('small', {}, L(' ontem', ' yesterday')), ` ${num(n.ontem)}`, h('small', {}, L(' hoje', ' today')), ` ${num(n.hoje)}`);
   const { caixa, nos } = grafo(p.nos, t => {
-    const { d, pct } = variacao(t);
+    const { d, pct } = pior(t);
     return h('button', { type: 'button', class: 'no-tarefa no-linhagem marcavel' },
       h('span', { class: 'lin-nome' }, tx(t.nome)),
-      h('span', { class: 'lin-nums' }, h('small', {}, L('ontem', 'yesterday')), ` ${num(t.ontem)}`, h('small', {}, L(' hoje', ' today')), ` ${num(t.hoje)}`),
+      contagem(t.medida ? { pt: 'Linhas', en: 'Rows' } : null, t), t.medida ? contagem(t.medida.nome, t.medida) : null,
       h('span', { class: `lin-var ${Math.abs(pct) >= 10 ? 'forte' : ''}` }, d === 0 ? '=' : `${d > 0 ? '+' : ''}${pct}%`));
   });
   const titulo = h('p', { class: 'rotulo-lab' }, tx(p.pergunta));
@@ -205,7 +212,7 @@ PASSOS.linhagem = (p, ctx) => {
       if (fase === 1) {
         if (culpado !== p.culpado) {
           const n = p.nos.find(x => x.id === culpado);
-          const msg = n.hoje === n.ontem || Math.abs(variacao(n).pct) < 5
+          const msg = Math.abs(pior(n).pct) < 5
             ? L(`“${nome(culpado)}” está normal hoje. Procure onde o número muda de verdade.`, `“${nome(culpado)}” looks normal today. Look for where the number really changes.`)
             : L(`“${nome(culpado)}” mudou, mas herdou isso de uma etapa anterior. Volte mais um passo no caminho.`, `“${nome(culpado)}” changed, but it inherited that from an earlier step. Go one step further back.`);
           return { ok: false, msg, detalhe: `culpado ${culpado}` };
