@@ -275,7 +275,11 @@
      "op": "agregar",
      "por": "id_casa",
      "campo": "litros",
-     "func": "soma"
+     "func": "soma",
+     "rotulo": {
+      "pt": "Somar litros por casa",
+      "en": "Add up litres by house"
+     }
     }
    ],
    "gabarito": [
@@ -417,7 +421,11 @@
      "op": "agregar",
      "por": "id_casa",
      "campo": "litros",
-     "func": "soma"
+     "func": "soma",
+     "rotulo": {
+      "pt": "Somar litros por casa",
+      "en": "Add up litres by house"
+     }
     }
    ],
    "gabarito": [

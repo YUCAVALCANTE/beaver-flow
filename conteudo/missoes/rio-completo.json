@@ -318,14 +318,22 @@
      "op": "agregar",
      "por": "bairro",
      "campo": "litros",
-     "func": "soma"
+     "func": "soma",
+     "rotulo": {
+      "pt": "Somar litros por bairro",
+      "en": "Add up litres by neighbourhood"
+     }
     },
     {
      "nome": "litros_total",
      "op": "agregar",
      "por": "id_casa",
      "campo": "litros",
-     "func": "soma"
+     "func": "soma",
+     "rotulo": {
+      "pt": "Somar litros por casa",
+      "en": "Add up litres by house"
+     }
     }
    ],
    "gabarito": [

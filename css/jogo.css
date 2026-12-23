@@ -363,6 +363,7 @@ button.no-tarefa { cursor: pointer; width: 100%; }
 .no-tarefa.culpado { border-color: #C9A03A; box-shadow: 0 3px 0 #8A6A1E, 0 0 0 4px rgba(224,178,67,.45); }
 .lin-nums { font-weight: 400; font-size: .84rem; }
 .lin-nums small { color: #5E4227; }
+.lin-med { display: block; }
 .lin-var { font-size: .8rem; padding: 1px 7px; border-radius: 999px; background: #FBF4E6; }
 .lin-var.forte { background: #F8E0D8; color: #8E3E2A; }
 .dag-montar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }

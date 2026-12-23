@@ -38,8 +38,8 @@
     "en": "Only what's needed, only for who needs it"
    },
    "texto": {
-    "pt": "Dado pessoal é qualquer informação que identifica uma pessoa, direta ou indiretamente: nome, telefone, endereço. Três cuidados: minimização (guardar e passar adiante só o que a pergunta precisa), acesso (cada um vê só o que precisa para o trabalho) e retenção (definir por quanto tempo guardar, e apagar depois).",
-    "en": "Personal data is any information that identifies a person, directly or indirectly: name, phone number, address. Three precautions: minimisation (store and pass on only what the question needs), access (everyone sees only what they need for their work) and retention (decide how long to keep it, then delete)."
+    "pt": "Dado pessoal é qualquer informação que identifica uma pessoa, direta ou indiretamente: nome, telefone, endereço. Três cuidados: minimização (guardar e passar adiante só o que a pergunta precisa), acesso (cada um vê só o que precisa para o trabalho) e retenção (definir por quanto tempo guardar, e apagar depois). A retenção vale também para o Bronze: ninguém conserta o Bronze por cima, mas o dado pessoal que passou do prazo sai dele.",
+    "en": "Personal data is any information that identifies a person, directly or indirectly: name, phone number, address. Three precautions: minimisation (store and pass on only what the question needs), access (everyone sees only what they need for their work) and retention (decide how long to keep it, then delete). Retention applies to Bronze too: nobody patches Bronze in place, but personal data past its deadline is removed from it."
    },
    "figura": [
     {
@@ -126,8 +126,8 @@
     }
    ],
    "fb": {
-    "pt": "Nome, telefone e endereço apontam para uma família. Bairro e totais do bairro, não.",
-    "en": "Name, phone and address point to a family. Neighbourhood and its totals don't."
+    "pt": "Nome, telefone e endereço apontam para uma família. O bairro e o total de um bairro com várias casas, não. Cuidado com grupo pequeno: se o bairro tivesse uma casa só, o total seria o consumo daquela família.",
+    "en": "Name, phone and address point to a family. The neighbourhood, and the total of a neighbourhood with several houses, don't. Beware of small groups: if the neighbourhood had a single house, the total would be that family's usage."
    },
    "dicas": [
     {
@@ -172,6 +172,15 @@
       "telefone": "9999-0002"
      },
      {
+      "id_leitura": "L4",
+      "id_casa": "C4",
+      "data": "2026-03-01",
+      "litros": 60,
+      "bairro": "Ribeira",
+      "nome": "Célia",
+      "telefone": "9999-0004"
+     },
+     {
       "id_leitura": "L3",
       "id_casa": "C3",
       "data": "2026-03-01",
@@ -181,6 +190,24 @@
       "telefone": "9999-0003"
      },
      {
+      "id_leitura": "L6",
+      "id_casa": "C6",
+      "data": "2026-03-01",
+      "litros": 80,
+      "bairro": "Ponte",
+      "nome": "Edu",
+      "telefone": "9999-0006"
+     },
+     {
+      "id_leitura": "L7",
+      "id_casa": "C7",
+      "data": "2026-03-01",
+      "litros": 110,
+      "bairro": "Ponte",
+      "nome": "Flora",
+      "telefone": "9999-0007"
+     },
+     {
       "id_leitura": "L5",
       "id_casa": "C5",
       "data": "2026-03-01",
@@ -188,6 +215,24 @@
       "bairro": "Ilha",
       "nome": "Dalva",
       "telefone": "9999-0005"
+     },
+     {
+      "id_leitura": "L8",
+      "id_casa": "C8",
+      "data": "2026-03-01",
+      "litros": 70,
+      "bairro": "Ilha",
+      "nome": "Gil",
+      "telefone": "9999-0008"
+     },
+     {
+      "id_leitura": "L9",
+      "id_casa": "C9",
+      "data": "2026-03-01",
+      "litros": 130,
+      "bairro": "Ilha",
+      "nome": "Helena",
+      "telefone": "9999-0009"
      }
     ]
    },
@@ -206,29 +251,41 @@
       "litros",
       "nome",
       "telefone"
-     ]
+     ],
+     "proibida": {
+      "pt": "O total até sai, mas no caminho você copiou nome e telefone de todas as famílias para mais uma tabela. Minimizar é não levar adiante o que a pergunta não pede: tire essa peça do canal.",
+      "en": "The total does come out, but on the way you copied every family's name and phone into one more table. Minimising means not passing on what the question doesn't ask for: take that piece out of the channel."
+     }
     },
     {
      "nome": "litros_total",
      "op": "agregar",
      "por": "bairro",
      "campo": "litros",
-     "func": "soma"
+     "func": "soma",
+     "rotulo": {
+      "pt": "Somar litros por bairro",
+      "en": "Add up litres by neighbourhood"
+     }
     },
     {
      "nome": "litros_total",
      "op": "agregar",
      "por": "nome",
      "campo": "litros",
-     "func": "soma"
+     "func": "soma",
+     "rotulo": {
+      "pt": "Somar litros por pessoa",
+      "en": "Add up litres by person"
+     }
     }
    ],
    "gabarito": [
     1
    ],
    "fb": {
-    "pt": "Ribeira 210, Ponte 150, Ilha 200, e nenhum nome no painel. Somar por bairro já tira os dados pessoais.",
-    "en": "Ribeira 210, Ponte 150, Island 200, and no names on the dashboard. Summing by neighbourhood already removes personal data."
+    "pt": "Ribeira 270, Ponte 340, Ilha 400, e nenhum nome no painel. A soma só protege as famílias porque cada bairro aqui tem três casas: com uma casa só, o total seria o consumo dela. Por isso painéis públicos exigem um número mínimo de casas por grupo.",
+    "en": "Ribeira 270, Ponte 340, Island 400, and no names on the dashboard. The sum only protects families because every neighbourhood here has three houses: with a single house, the total would be its usage. That's why public dashboards require a minimum number of houses per group."
    },
    "dicas": [
     {

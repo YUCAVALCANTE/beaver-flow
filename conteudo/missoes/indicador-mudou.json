@@ -69,8 +69,8 @@
    "tipo": "linhagem",
    "quem": "brook",
    "pergunta": {
-    "pt": "Compare ontem e hoje em cada etapa (número de linhas). Toque na PRIMEIRA etapa que mudou sem motivo.",
-    "en": "Compare yesterday and today at each step (number of rows). Tap the FIRST step that changed for no reason."
+    "pt": "Compare ontem e hoje em cada etapa: o número de linhas e, nas tabelas somadas, os litros da Ribeira. Toque na PRIMEIRA etapa que mudou sem motivo.",
+    "en": "Compare yesterday and today at each step: the number of rows and, in the summed tables, Ribeira's litres. Tap the FIRST step that changed for no reason."
    },
    "nos": [
     {
@@ -128,7 +128,15 @@
       "jun"
      ],
      "ontem": 3,
-     "hoje": 3
+     "hoje": 3,
+     "medida": {
+      "nome": {
+       "pt": "Litros da Ribeira",
+       "en": "Ribeira's litres"
+      },
+      "ontem": 74400,
+      "hoje": 37200
+     }
     },
     {
      "id": "pai",
@@ -140,7 +148,15 @@
       "sum"
      ],
      "ontem": 3,
-     "hoje": 3
+     "hoje": 3,
+     "medida": {
+      "nome": {
+       "pt": "Litros da Ribeira",
+       "en": "Ribeira's litres"
+      },
+      "ontem": 74400,
+      "hoje": 37200
+     }
     }
    ],
    "culpado": "jun",
@@ -149,8 +165,8 @@
     "en": "Now mark what needs reprocessing after fixing that step."
    },
    "fb": {
-    "pt": "As leituras cresceram normalmente (1.000 para 1.012), mas \"Leituras com bairro\" caiu para 640: a junção perdeu linhas. Hoje o cadastro passou a escrever as casas em minúsculas (c1 em vez de C1), e a junção não achou o par.",
-    "en": "Readings grew normally (1,000 to 1,012), but \"Readings with neighbourhood\" fell to 640: the join lost rows. Today the house list started writing houses in lowercase (c1 instead of C1), and the join found no match."
+    "pt": "As leituras cresceram normalmente (1.000 para 1.012), mas \"Leituras com bairro\" caiu para 640: a junção perdeu 372 linhas. Hoje parte do cadastro (casas da Ribeira) passou a vir em minúsculas (c1 em vez de C1), e essas casas não acharam o par. Repare no fim do caminho: \"Consumo por bairro\" continua com 3 linhas, uma por bairro, e só a soma dos litros denuncia a queda. Contar linhas não basta em tabela somada.",
+    "en": "Readings grew normally (1,000 to 1,012), but \"Readings with neighbourhood\" fell to 640: the join lost 372 rows. Today part of the house list (the Ribeira houses) started arriving in lowercase (c1 instead of C1), and those houses found no match. Look at the end of the path: \"Usage by neighbourhood\" still has 3 rows, one per neighbourhood, and only the sum of litres reveals the drop. Counting rows isn't enough in a summed table."
    },
    "dicas": [
     {
@@ -171,8 +187,8 @@
    "tipo": "escolha",
    "quem": "beaver",
    "pergunta": {
-    "pt": "A junção perdeu linhas porque o cadastro mudou o jeito de escrever a casa. Qual conserto dura mais?",
-    "en": "The join lost rows because the house list changed how it writes the house. Which fix lasts longest?"
+    "pt": "A junção perdeu linhas porque parte do cadastro mudou o jeito de escrever a casa. Qual conserto dura mais?",
+    "en": "The join lost rows because part of the house list changed how it writes the house. Which fix lasts longest?"
    },
    "opcoes": [
     {
@@ -228,8 +244,8 @@
    "tipo": "linhagem",
    "quem": "brook",
    "pergunta": {
-    "pt": "Outro dia, outro susto: o painel mostra consumo zero na Ilha. Toque na primeira etapa que mudou sem motivo.",
-    "en": "Another day, another scare: the dashboard shows zero usage on the Island. Tap the first step that changed for no reason."
+    "pt": "Outro dia, outro susto: a Ilha sumiu do painel. Toque na primeira etapa que mudou sem motivo.",
+    "en": "Another day, another scare: the Island vanished from the dashboard. Tap the first step that changed for no reason."
    },
    "nos": [
     {
@@ -287,7 +303,7 @@
       "jun"
      ],
      "ontem": 3,
-     "hoje": 3
+     "hoje": 2
     },
     {
      "id": "pai",
@@ -299,7 +315,7 @@
       "sum"
      ],
      "ontem": 3,
-     "hoje": 3
+     "hoje": 2
     }
    ],
    "culpado": "med",
@@ -308,8 +324,8 @@
     "en": "Mark what needs to run again when the Island readings arrive."
    },
    "fb": {
-    "pt": "O problema começou na nascente: chegaram 182 leituras a menos, justamente as da Ilha. O resto do caminho só repassou o que recebeu. Quando o medidor voltar, tudo a jusante roda de novo.",
-    "en": "The problem started at the source: 182 fewer readings arrived, exactly the Island's. The rest of the path just passed on what it got. When the meter is back, everything downstream runs again."
+    "pt": "O problema começou na nascente: chegaram 182 leituras a menos, justamente as da Ilha. O resto do caminho só repassou o que recebeu. Sem nenhuma leitura, a soma por bairro não cria linha para a Ilha: por isso o painel passou de 3 bairros para 2. Quando o medidor voltar, tudo a jusante roda de novo.",
+    "en": "The problem started at the source: 182 fewer readings arrived, exactly the Island's. The rest of the path just passed on what it got. With no readings at all, the sum by neighbourhood creates no row for the Island: that's why the dashboard went from 3 neighbourhoods to 2. When the meter is back, everything downstream runs again."
    },
    "dicas": [
     {
