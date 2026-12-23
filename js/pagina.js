@@ -61,7 +61,7 @@
         h += '<article class="mundo-cartao">';
         h += '<h4><button type="button" class="mundo-botao" data-n="' + m.n + '" aria-expanded="' + aberto + '" aria-controls="det-' + m.n + '">';
         h += '<span class="mundo-num" aria-hidden="true">' + m.n + "</span>";
-        h += '<span class="mundo-ico">' + A.icone(m.icone) + "</span>";
+        h += '<span class="mundo-ico"><img src="' + A.PASTA + "ilha-" + Number(m.n) + '.webp" alt="" width="680" height="458" loading="lazy"></span>';
         h += '<span class="mundo-tit"><span class="so-leitor">' + esc(t("mundo")) + " " + m.n + ": </span><b>" + esc(m.nome) + "</b><small>" + esc(tx(m.competencia)) + "</small></span>";
         h += '<span class="mundo-seta" aria-hidden="true"></span></button></h4>';
         h += '<div class="mundo-det" id="det-' + m.n + '"' + (aberto ? "" : " hidden") + "><dl>";
@@ -107,26 +107,37 @@
     });
     if (!nos.length) return;
     var w = mapa.clientWidth, hgt = mapa.scrollHeight;
-    var pontos = [[nos[0][0], 0]].concat(nos).concat([[nos[nos.length - 1][0], hgt]]);
+    /* nasce atrás da placa do primeiro ato */
+    var placa1 = mapa.querySelector(".ato-cab"), topo = placa1 ? placa1.offsetTop + placa1.offsetHeight / 2 : 0;
+    for (var pai = placa1 && placa1.offsetParent; pai && pai !== mapa; pai = pai.offsetParent) topo += pai.offsetTop;
+    var pontos = [[nos[0][0], topo]].concat(nos);
     var d = "M" + pontos[0][0].toFixed(1) + "," + pontos[0][1].toFixed(1);
     /* o rio passa por cada mundo e faz uma curva entre um e outro (meandro) */
-    var amp = Math.min(70, w * 0.07);
+    var forca = Math.min(1, w / 1000) * 0.36;
     for (var i = 1; i < pontos.length; i++) {
-      var a = pontos[i - 1], b = pontos[i], dy = b[1] - a[1], lado = (i % 2 ? 1 : -1) * amp;
+      var a = pontos[i - 1], b = pontos[i], dy = b[1] - a[1], lado = (i % 2 ? 1 : -1) * dy * forca;
       d += " C" + (a[0] + lado).toFixed(1) + "," + (a[1] + dy * 0.35).toFixed(1) + " " + (b[0] + lado).toFixed(1) + "," + (b[1] - dy * 0.35).toFixed(1) + " " + b[0].toFixed(1) + "," + b[1].toFixed(1);
     }
     svg.setAttribute("viewBox", "0 0 " + w + " " + hgt);
     svg.setAttribute("width", w); svg.setAttribute("height", hgt);
-    svg.innerHTML =
+    svg.innerHTML = '<defs><pattern id="p-agua" width="480" height="200" patternUnits="userSpaceOnUse"><image href="' + A.PASTA + 'agua.webp" width="480" height="200" preserveAspectRatio="none"/></pattern></defs>' +
       '<path class="rio-margem" d="' + d + '"/>' +
       '<path class="rio-agua" d="' + d + '"/>' +
       '<path class="rio-cheio" id="rio-cheio" d="' + d + '"/>' +
-      '<path class="rio-brilho" d="' + d + '"/>';
+      '<path class="rio-brilho" d="' + d + '"/>' + lago(nos[nos.length - 1]);
     var cheio = $("#rio-cheio");
     var L = cheio.getTotalLength();
     cheio.style.strokeDasharray = L + " " + L;
     cheio.setAttribute("data-l", L);
     encherRio();
+  }
+
+  /* o rio termina num lago, com seixos na beira */
+  function lago(fim) {
+    var x = fim[0], y = fim[1] + 30, r = Math.min(74, x + 14), s = "";
+    s += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="36" fill="#DCC598"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + (r - 7) + '" ry="29" fill="#C6E6EC"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + (r - 11) + '" ry="25" fill="url(#p-agua)"/>';
+    for (var i = 0; i < 9; i++) { var a = 0.25 + i * 0.33; s += '<ellipse cx="' + (x + Math.cos(a) * (r - 3)).toFixed(1) + '" cy="' + (y + Math.sin(a) * 33).toFixed(1) + '" rx="' + (4 + i % 3 * 1.6) + '" ry="' + (3 + i % 3) + '" fill="' + ["#A3A79B", "#8B938B", "#C2BEAC"][i % 3] + '"/>'; }
+    return s;
   }
 
   function encherRio() {

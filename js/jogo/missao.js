@@ -5,9 +5,8 @@ import { h, limpar, fala, anunciar, icone, retrato, papel } from './ui.js';
 import * as E from './estado.js';
 import { PASSOS, figura } from './passos.js';
 import './lab.js';
-import { cabecaFoco, atualizarBarra } from './foco.js';
+import { cabecaFoco, atualizarBarra, margemDoRio } from './foco.js';
 import { castorVivo, reagir } from './mascote.js';
-import { ilhaSVG } from './ilhas.js';
 import { som } from './som.js';
 import { ev } from './metricas.js';
 import { xp, nivelMissao, mundoDe, proximaMissao } from './jornada.js';
@@ -28,12 +27,8 @@ export function abrirMissao(C, raiz, id) {
 
   const cab = cabecaFoco(i / passos.length, L('Progresso da missão', 'Mission progress'));
   const palco = h('main', { class: 'palco', id: 'principal', tabindex: '-1' });
-  const margem = h('div', { class: 'margem', 'aria-hidden': 'true' }, castorVivo('castor-margem'));
   const barra = h('div', { class: 'barra-acao' });
-  // Cenário: a margem do rio com a ilha do mundo à direita e o castor à esquerda (só enfeite, fora da leitura).
-  const ilha = h('div', { class: 'margem-ilha', 'aria-hidden': 'true', arte: ilhaSVG(mundo.n) });
-  const rio = h('div', { class: 'margem-rio', 'aria-hidden': 'true' }, h('i', { class: 'onda o1' }), h('i', { class: 'onda o2' }), h('i', { class: 'junco-m j1' }), h('i', { class: 'junco-m j2' }), h('i', { class: 'junco-m j3' }));
-  limpar(raiz).append(h('div', { class: `tela-missao mundo-${mundo.n}` }, cab, h('div', { class: 'palco-rio' }, palco, margem, ilha), rio, barra));
+  limpar(raiz).append(h('div', { class: `tela-missao mundo-${mundo.n}` }, cab, h('div', { class: 'palco-rio' }, palco), margemDoRio(mundo.n), barra));
 
   function mostrar() {
     E.salvarPasso(id, i);

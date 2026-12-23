@@ -9,7 +9,7 @@
 // do banco (supabase/esquema.sql): cada pessoa só lê e grava a própria linha.
 import { L } from './i18n.js';
 const t = k => ({ fechar: L('Fechar', 'Close') })[k] || k;
-import { h, anunciar } from './ui.js';
+import { h, anunciar, icone } from './ui.js';
 import * as E from './estado.js';
 
 const NUVEM = {
@@ -204,7 +204,7 @@ export function abrirConta() {
   const corpo = h('div', { class: 'conta-corpo' });
   const dlg = h('dialog', { class: 'ajustes conta', 'aria-labelledby': 'ct-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'ct-t' }, U ? L('Sua conta', 'Your account') : L('Entrar na Code Fauna', 'Sign in to Code Fauna')),
-      h('button', { class: 'b-icone', type: 'button', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
+      h('button', { class: 'b-icone', type: 'button', 'aria-label': t('fechar'), onclick: fechar }, icone('fechar'))),
     corpo);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   document.body.append(dlg);

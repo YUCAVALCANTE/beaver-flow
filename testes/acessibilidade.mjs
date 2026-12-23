@@ -23,7 +23,25 @@ async function auditar(p, nome) {
   const v = await p.evaluate(async tags => (await axe.run(document, { runOnly: { type: 'tag', values: tags } })).violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`), TAGS);
   const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const pequenos = await p.evaluate(() => [...document.querySelectorAll('button,a,summary,input,select,[role=button],[role=tab]')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && s.visibility !== 'hidden' && (r.width < 24 || r.height < 24) && !e.closest('p, li, td, dd, figcaption') && !(e.tagName === 'INPUT' && e.closest('label')); }).map(e => (e.textContent || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30)));
-  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
+  // Foco não encoberto (WCAG 2.4.11): nada em foco fica escondido atrás de barra fixa
+  const cobertos = await p.evaluate(() => {
+    if (document.querySelector('[aria-modal=true]')) return []; // com a janela aberta, o foco fica preso nela
+    const presas = [...document.querySelectorAll('body *')].filter(e => ['sticky', 'fixed'].includes(getComputedStyle(e).position) && getComputedStyle(e).pointerEvents !== 'none' && e.getBoundingClientRect().height > 0);
+    const antes = document.activeElement, y = scrollY, out = [];
+    document.documentElement.style.scrollBehavior = 'auto';
+    antes?.blur?.(); // quem já está em foco não rolaria de novo
+    for (const e of document.querySelectorAll('main a[href], main button, main input, main select, main textarea, main summary, main [tabindex="0"]')) {
+      if (e.disabled || !e.getClientRects().length) continue;
+      e.focus();
+      if (document.activeElement !== e) continue;
+      const q = e.getBoundingClientRect(), m = q.top + q.height / 2, x = q.left + q.width / 2;
+      if (presas.some(b => { const k = b.getBoundingClientRect(); return !b.contains(e) && !e.contains(b) && m > k.top && m < k.bottom && x > k.left && x < k.right && Math.max(k.top - q.top, q.bottom - k.bottom) < 24; })) out.push((e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 30));
+    }
+    if (antes && antes !== document.body) antes.focus({ preventScroll: true }); else document.activeElement?.blur();
+    scrollTo(0, y); document.documentElement.style.scrollBehavior = '';
+    return out;
+  });
+  const erros = [...v, ...cobertos.map(x => `foco coberto por barra fixa: ${x}`), ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
   problemas += erros.length;
   console.log(`${erros.length ? '✗' : '✓'} ${nome}`); erros.forEach(e => console.log('    ' + e));
 }
@@ -53,7 +71,7 @@ const TELAS = [
   ['ementa/', 'ementa'], ['aulas/', 'lista de aulas'], ['aulas/arquitetura-medalhao-bronze-silver-gold/', 'aula'], ['404.html', 'página 404'],
 ];
 const b = await chromium.launch();
-for (const [modo, opts] of MODOS) for (const tema of ['light', 'dark']) {
+for (const [modo, opts] of MODOS.filter(([m]) => !process.env.MODO || m === process.env.MODO)) for (const tema of ['light', 'dark']) {
   console.log(`\n== ${modo}, tema ${tema === 'light' ? 'claro' : 'escuro'}`);
   const p = await novaPagina(b, { ...opts, colorScheme: tema, locale: 'pt-BR' });
   await p.addInitScript(s => { try { if (location.protocol.startsWith('http') && !sessionStorage.getItem('semeado')) { localStorage.setItem('beaver-flow:v1', s); sessionStorage.setItem('semeado', '1'); } } catch { /* about:blank */ } }, JSON.stringify(SEMENTE));

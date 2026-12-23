@@ -103,7 +103,7 @@ ${p.figura ? `        <ol class="figura-canal">${p.figura.map(f => `<li class="f
     educationalLevel: 'Iniciante', learningResourceType: 'Exercício interativo', image: `${SITE}img/og-beaver-flow.png`, isPartOf: curso };
   return cabeca({ titulo: `${s.titulo.pt} · Beaver.flow`, descricao: s.descricao.pt, url, nivel: '../../', ld }) + `<main id="principal" class="aula wrap">
   <header class="aula-cab">
-    <div class="aula-ilha" aria-hidden="true">${ilhaSVG(mu.n)}</div>
+    <div class="aula-ilha" aria-hidden="true">${ilhaSVG(mu.n, '../../')}</div>
     <div>
       <p class="placa-sobre">${bi(nomeMundo(mu))}</p>
       ${bi(s.titulo, 'h1')}
@@ -134,7 +134,7 @@ ${pratica}
 // ---------- lista de aulas ----------
 function listaAulas(prefixo) {
   return mapa.mundos.map(mu => `    <li class="aulas-mundo">
-      <span class="aulas-ilha" aria-hidden="true">${ilhaSVG(mu.n)}</span>
+      <span class="aulas-ilha" aria-hidden="true">${ilhaSVG(mu.n, prefixo === 'aulas/' ? '' : '../')}</span>
       <div>${bi(nomeMundo(mu), 'h2')}${bi(mu.competencia, 'p')}
         <ul>${mu.missoes.map(id => `<li><a href="${prefixo}${missoes[id].seo.slug}/">${bi(missoes[id].seo.titulo)}</a></li>`).join('')}</ul></div>
     </li>`).join('\n');
