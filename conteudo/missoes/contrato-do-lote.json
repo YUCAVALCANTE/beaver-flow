@@ -312,8 +312,8 @@
     },
     {
      "texto": {
-      "pt": "Desligar a regra para o lote passar",
-      "en": "Turn the rule off so the batch passes"
+      "pt": "Desligar a regra por hoje, para o lote passar inteiro e o painel não atrasar",
+      "en": "Turn the rule off for today, so the whole batch passes and the dashboard isn't late"
      },
      "ok": false,
      "fb": {

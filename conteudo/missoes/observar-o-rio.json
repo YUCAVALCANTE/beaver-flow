@@ -179,8 +179,8 @@
     },
     {
      "texto": {
-      "pt": "Desligar o alerta de volume",
-      "en": "Turn off the volume alert"
+      "pt": "Desligar o alerta de volume aos domingos, já que a equipe não trabalha nesse dia nem olha o painel",
+      "en": "Turn off the volume alert on Sundays, since the team doesn't work that day or look at the dashboard"
      },
      "ok": false,
      "fb": {

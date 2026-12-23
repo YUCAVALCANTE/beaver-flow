@@ -4,6 +4,7 @@ import { tx, L, num } from './i18n.js';
 import { h, tabelaDe, icone, anunciar } from './ui.js';
 import { executar, comparar, colunasDe, ordemValida, aJusante } from './dados.js';
 import { embaralhar, grupoRadio, PASSOS } from './passos.js';
+import { ordemNaTela } from './ordem.js';
 import { grafo } from './grafo.js';
 import { som } from './som.js';
 import { reagir } from './mascote.js';
@@ -225,7 +226,7 @@ PASSOS.linhagem = (p, ctx) => {
 
 // ---------- partições: escolher a divisão mais equilibrada ----------
 PASSOS.particao = (p, ctx) => {
-  const ordem = embaralhar(p.opcoes, ctx.chave);
+  const ordem = ordemNaTela(p.opcoes).map(k => [p.opcoes[k], k]);
   let i = -1;
   const barras = cargas => {
     const max = Math.max(...cargas, 1);

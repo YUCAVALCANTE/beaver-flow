@@ -166,8 +166,8 @@
     },
     {
      "texto": {
-      "pt": "ETL: decidir agora um único jeito e guardar só o resultado",
-      "en": "ETL: decide one way now and keep only the result"
+      "pt": "ETL: decidir agora um único jeito e guardar só o resultado, para economizar",
+      "en": "ETL: decide one way now and keep only the result, to save some space"
      },
      "ok": false,
      "fb": {

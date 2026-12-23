@@ -330,8 +330,8 @@
     },
     {
      "texto": {
-      "pt": "Desligar tudo até o mês que vem",
-      "en": "Turn everything off until next month"
+      "pt": "Desligar todas as tarefas até o mês que vem e religar uma por semana, até a conta voltar ao normal",
+      "en": "Turn every task off until next month and switch them back on one per week, until the bill is back to normal"
      },
      "ok": false,
      "fb": {

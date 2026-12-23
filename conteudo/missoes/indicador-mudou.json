@@ -199,8 +199,8 @@
     },
     {
      "texto": {
-      "pt": "Trocar a junção para não exigir par",
-      "en": "Change the join so it doesn't require a match"
+      "pt": "Trocar a junção para não exigir par: assim nenhuma linha se perde, mesmo que a casa apareça sem bairro no painel do dia",
+      "en": "Change the join so it doesn't require a match: that way no row is lost, even if the house shows up without a neighbourhood on the dashboard"
      },
      "ok": false,
      "fb": {

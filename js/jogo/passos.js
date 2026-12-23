@@ -4,6 +4,7 @@
 import { tx, L, num } from './i18n.js';
 import { h, tabela, icone } from './ui.js';
 import { som } from './som.js';
+import { ordemNaTela } from './ordem.js';
 
 // Embaralha de forma estável (a mesma missão sempre na mesma ordem) e nunca deixa a ordem certa
 function semente(str) { let x = 7; for (const c of str) x = (x * 31 + c.charCodeAt(0)) >>> 0; return () => ((x = (x * 1103515245 + 12345) >>> 0) / 2 ** 32); }
@@ -36,7 +37,7 @@ export function grupoRadio(rotulo, itens, aoEscolher, classe = 'opcoes') {
 const P = {};
 
 P.escolha = (p, ctx) => {
-  const ordem = embaralhar(p.opcoes, ctx.chave);
+  const ordem = ordemNaTela(p.opcoes).map(k => [p.opcoes[k], k]);
   let i = -1;
   const g = grupoRadio(tx(p.pergunta), ordem.map(([o], k) => [h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCD'[k]), h('span', {}, tx(o.texto))]), k => { i = k; ctx.mudou(); });
   return {
@@ -52,7 +53,7 @@ P.escolha = (p, ctx) => {
 };
 
 P.cenario = (p, ctx) => {
-  const ordem = embaralhar(p.opcoes, ctx.chave);
+  const ordem = ordemNaTela(p.opcoes).map(k => [p.opcoes[k], k]);
   let i = -1;
   const g = grupoRadio(tx(p.pergunta), ordem.map(([o]) => [
     h('span', { class: 'cen-nome' }, tx(o.texto)),

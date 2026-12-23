@@ -154,8 +154,8 @@
     },
     {
      "texto": {
-      "pt": "Nada, o Silver já tem tudo",
-      "en": "Nothing, Silver already has everything"
+      "pt": "Nada: o Silver já tem todos os dados do Bronze, só que mais limpos e organizados",
+      "en": "Nothing: Silver already has all of the data from Bronze, only cleaner and better organised"
      },
      "ok": false,
      "fb": {
@@ -222,8 +222,8 @@
     },
     {
      "texto": {
-      "pt": "Editar o Bronze para as datas ficarem certas",
-      "en": "Edit Bronze so the dates are right"
+      "pt": "Editar o Bronze à mão, para as datas ficarem certas desde a origem",
+      "en": "Edit Bronze by hand, so that the dates are right from the very start"
      },
      "ok": false,
      "fb": {

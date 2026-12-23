@@ -319,8 +319,8 @@
     },
     {
      "texto": {
-      "pt": "Porque o cadastro tem a coluna data",
-      "en": "Because the house list has a date column"
+      "pt": "Porque o cadastro também tem a coluna data, então o filtro funciona nas duas tabelas do mesmo jeito",
+      "en": "Because the house list also has a date column, so the filter works in exactly the same way on both of the tables"
      },
      "ok": false,
      "fb": {
