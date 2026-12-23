@@ -1,5 +1,5 @@
 // Beaver.flow: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
-// #/ (o rio), #/mapa, #/missao/<id>, #/revisao, #/diagnostico, #/certificado.
+// #/ (o rio), #/mapa, #/missao/<id>, #/revisao, #/diagnostico, #/certificado, #/represa (nível avançado), #/avancada/<id>.
 import { tx, L, setLang, getLang, num } from './i18n.js';
 import { h, limpar, anunciar, icone } from './ui.js';
 import * as E from './estado.js';
@@ -10,7 +10,9 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado } from './certificado.js';
 import { castorFalante, castorVivo } from './mascote.js';
-import { ilhaSVG } from './ilhas.js';
+import { ilhaSVG, desenharRio } from './ilhas.js';
+import { telaRepresa, convite, abrirAvancada } from './represa.js';
+import { encerrar } from './banco.js';
 import { som } from './som.js';
 import { botaoSom, voltarCF } from './foco.js';
 import { xpTotal, nivelJornada, sequencia, mundoDe, mundoFeito, mundoIniciado, mundoAberto, desbloqueada, proximaMissao, temProgresso } from './jornada.js';
@@ -59,7 +61,7 @@ function montarTopo() {
     voltarCF(),
     h('a', { class: 'marca', href: '#/' }, h('img', { src: 'img/icone.svg', alt: '', width: '34', height: '34' }), h('span', {}, h('strong', {}, 'Beaver', h('span', { class: 'ponto-flow' }, '.flow')))),
     h('nav', { class: 'menu', 'aria-label': L('Jogo', 'Game') },
-      h('a', { href: '#/' }, L('Início', 'Home')), h('a', { href: '#/mapa' }, L('Mapa do rio', 'River map')), h('a', { href: '#/revisao' }, L('Revisão', 'Review'))),
+      h('a', { href: '#/' }, L('Início', 'Home')), h('a', { href: '#/mapa' }, L('Mapa do rio', 'River map')), h('a', { href: '#/represa' }, L('Grande Represa', 'Great Dam')), h('a', { href: '#/revisao' }, L('Revisão', 'Review'))),
     h('div', { class: 'controles' },
       botaoConta(), botaoSom(),
       h('button', { class: 'b-icone', type: 'button', 'aria-label': L('Ajustes', 'Settings'), onclick: abrirAjustes }, icone('ajustes')),
@@ -136,7 +138,7 @@ function telaInicio() {
     prox ? h('div', { class: 'proxima' },
       h('span', { class: 'proxima-ilha', arte: ilhaSVG(m.n) }),
       h('span', {}, h('small', {}, andamento ? L('Continuar de onde parou', 'Continue where you left off') : m.projeto ? L('Projeto final', 'Final project') : `${L('Mundo', 'World')} ${dois(m.n)} · ${m.nome}`), h('b', {}, tx(def.titulo)), h('span', { class: 'proxima-resumo' }, tx(def.resumo))))
-      : h('p', { class: 'lead' }, L('Você completou o rio inteiro. O certificado está pronto, e a revisão mantém tudo fresco.', 'You completed the whole river. Your certificate is ready, and review keeps it all fresh.')),
+      : h('p', { class: 'lead' }, L('Você completou o rio inteiro. O certificado está pronto, a revisão mantém tudo fresco e a Grande Represa está aberta logo abaixo.', 'You completed the whole river. Your certificate is ready, review keeps it all fresh and the Great Dam is open just below.')),
     h('div', { class: 'acoes' },
       prox ? h('a', { class: 'btn b-principal grande', href: `#/missao/${prox}` }, novo ? L('Começar a jornada', 'Start the journey') : andamento ? L('Continuar', 'Continue') : L('Próxima missão', 'Next mission'))
         : h('a', { class: 'btn b-principal grande', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')),
@@ -159,6 +161,7 @@ function telaInicio() {
   limpar(raiz).append(
     h('main', { id: 'principal', tabindex: '-1', class: 'inicio' },
       h('section', { class: 'heroi-jogo' }, cartao, h('div', { class: 'diorama' }, cena, castor)),
+      h('div', { class: 'wrap' }, convite(C)),
       h('div', { class: 'wrap faixa-baixo' }, blocoRevisao,
         h('section', { class: 'margem-bloco', 'aria-labelledby': 'cq-t' }, h('h2', { id: 'cq-t' }, L('Rodelas de conquista', 'Achievement rings')), secaoConquistas(C, E.estado())))),
     rodape());
@@ -202,6 +205,7 @@ function telaMapa() {
         h('p', { class: 'lead' }, L(`${feitas} de ${C.ordem.length} missões concluídas. Cada ilha é um mundo; as pedras são as missões. As ilhas abrem em ordem, ou de uma vez pelo “Já sei um pouco”.`, `${feitas} of ${C.ordem.length} missions completed. Each island is a world; the stepping stones are the missions. Islands open in order, or all at once through “I know a bit”.`))),
       placar()),
     mapa,
+    h('div', { class: 'wrap' }, convite(C)),
     h('div', { class: 'wrap mapa-pe' }, h('a', { class: 'btn alt', href: '#/diagnostico' }, L('Já sei um pouco', 'I know a bit')), h('a', { class: 'btn alt', href: '#/certificado' }, L('Certificado', 'Certificate')), h('a', { class: 'btn alt', href: 'ementa/' }, L('Ementa completa', 'Full syllabus')))),
     rodape());
   desenharRio(mapa, rio);
@@ -212,37 +216,12 @@ function telaMapa() {
   if (atual) requestAnimationFrame(() => atual.closest('.ilha').scrollIntoView({ block: 'center', behavior: 'instant' }));
 }
 
-// O rio nasce na primeira ilha e passa por baixo das outras, com seixos e juncos nas margens
-function desenharRio(mapa, rio) {
-  const ilhas = [...mapa.querySelectorAll('.ilha-arte')];
-  if (!ilhas.length) return;
-  const mb = mapa.getBoundingClientRect();
-  const pts = ilhas.map(el => { const b = el.getBoundingClientRect(); return [b.left - mb.left + b.width / 2, b.top - mb.top + b.height * 0.72]; });
-  const W = mapa.clientWidth, H = mapa.clientHeight;
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2; d += ` C${x0},${m} ${x1},${m} ${x1},${y1}`; }
-  const feitas = mapa.querySelectorAll('.ilha.feito').length;
-  rio.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><pattern id="p-agua" width="480" height="200" patternUnits="userSpaceOnUse"><image href="img/maquete/agua.webp" width="480" height="200" preserveAspectRatio="none"/></pattern></defs>` +
-    `<path class="rio-margem" d="${d}"/><path class="rio-raso" d="${d}"/><path class="rio-agua" d="${d}" stroke="url(#p-agua)"/><path class="rio-brilho" d="${d}"/><path class="rio-brilho b2" d="${d}"/><g class="rio-beira"></g></svg>`;
-  // beira: posições sorteadas sempre iguais (sem Math.random), para o mapa não mudar a cada visita
-  const linha = rio.querySelector('.rio-agua'), total = linha.getTotalLength(), beira = [];
-  for (let s = 60, k = 1; s < total - 20; s += 34, k++) {
-    const r = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, lado = k % 2 ? 1 : -1;
-    const a = linha.getPointAtLength(s), b = linha.getPointAtLength(s + 2), n = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-    const dist = lado * (36 + r * 9), x = Math.round(a.x - (b.y - a.y) / n * dist), y = Math.round(a.y + (b.x - a.x) / n * dist), t = 4 + r * 6;
-    if (k % 5 === 0) beira.push(`<path class="junco-r" d="M${x - 5},${y + 4}q-3,-14 -6,-22M${x},${y + 5}q0,-18 1,-30M${x + 5},${y + 4}q2,-12 7,-20"/><path class="junco-e" d="M${x + 1},${y - 24}v-10M${x - 11},${y - 17}l-2,-8"/>`);
-    else beira.push(`<ellipse cx="${x}" cy="${y + 2}" rx="${t + 1}" ry="${t * 0.62}" fill="#1E3530" opacity=".18"/><ellipse cx="${x}" cy="${y}" rx="${t}" ry="${t * 0.66}" fill="${['#A3A79B', '#8B938B', '#C2BEAC'][k % 3]}"/><ellipse cx="${x - t * 0.25}" cy="${y - t * 0.2}" rx="${t * 0.5}" ry="${t * 0.26}" fill="#fff" opacity=".35"/>`);
-  }
-  rio.querySelector('.rio-beira').innerHTML = beira.join('');
-  rio.dataset.feitas = String(feitas);
-}
-
 // ---------- rotas ----------
 function rota() {
-  pararCena?.(); pararCena = null;
+  pararCena?.(); pararCena = null; encerrar();
   document.querySelectorAll('dialog[open]').forEach(d => { d.close(); d.remove(); });
   const [, tela, arg] = location.hash.match(/^#\/([\w-]+)?\/?([\w-]+)?/) || [];
-  const foco = tela === 'missao' || tela === 'revisao' || tela === 'diagnostico';
+  const foco = tela === 'missao' || tela === 'revisao' || tela === 'diagnostico' || tela === 'avancada';
   document.body.classList.toggle('modo-foco', foco);
   document.getElementById('topo').hidden = foco;
   marcarMenu();
@@ -251,6 +230,7 @@ function rota() {
     document.title = `${tx(C.missoes[arg].titulo)} · Beaver.flow`;
     return abrirMissao(C, raiz, arg);
   }
+  if (tela === 'avancada') return abrirAvancada(C, raiz, arg);
   if (tela === 'revisao') { document.title = `${L('Revisão', 'Review')} · Beaver.flow`; return telaRevisao(C, raiz); }
   if (tela === 'diagnostico') { document.title = `${L('Já sei um pouco', 'I know a bit')} · Beaver.flow`; return telaDiagnostico(C, raiz); }
   if (tela === 'certificado') {
@@ -258,7 +238,8 @@ function rota() {
     limpar(raiz); const box = h('main', { id: 'principal', tabindex: '-1', class: 'pagina-cert-fundo' }); raiz.append(box, rodape());
     telaCertificado(C, box); return;
   }
-  if (tela === 'mapa') { document.title = `${L('Mapa do rio', 'River map')} · Beaver.flow`; telaMapa(); }
+  if (tela === 'represa') { document.title = `${L('A Grande Represa', 'The Great Dam')} · Beaver.flow`; pararCena = telaRepresa(C, raiz, rodape); }
+  else if (tela === 'mapa') { document.title = `${L('Mapa do rio', 'River map')} · Beaver.flow`; telaMapa(); }
   else { document.title = L('Beaver.flow · Engenharia de dados grátis, jogando', 'Beaver.flow · Free data engineering, by playing'); telaInicio(); }
   requestAnimationFrame(() => (raiz.querySelector('h1[tabindex]') || raiz.querySelector('main'))?.focus({ preventScroll: true }));
   if (tela !== 'mapa') window.scrollTo(0, 0);

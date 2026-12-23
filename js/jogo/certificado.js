@@ -90,7 +90,7 @@ export function telaCertificado(C, raiz) {
         h('div', { class: 'acoes esq' }, h('button', { class: 'btn', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in'))),
         h('p', { class: 'small' }, L('Sem conta, o certificado abaixo pode ser impresso, mas não tem código: só o emitido pela conta pode ser validado.', 'Without an account, the certificate below can be printed but has no code: only one issued by the account can be verified.')));
 
-  const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
+  const conquistas = calcularConquistas(C, st).filter(c => c.ganha && !c.avancada); // o certificado é do curso, sem o nível avançado
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
     retrato('beaver', 'cert-castor'),
     h('p', { class: 'cert-marca' }, 'Code Fauna · Beaver.flow'),

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Projeto de engenharia de dados: pipeline completo em SQL (avançado) · Beaver.flow</title>
+<meta name="description" content="Um pipeline inteiro, em quatro arquivos, conferido com lotes repetidos, atrasados, com defeito e com queda.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/projeto-pipeline-de-dados-avancado/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Projeto de engenharia de dados: pipeline completo em SQL (avançado) · Beaver.flow">
+<meta property="og:description" content="Um pipeline inteiro, em quatro arquivos, conferido com lotes repetidos, atrasados, com defeito e com queda.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/projeto-pipeline-de-dados-avancado/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Projeto de engenharia de dados: pipeline completo em SQL (avançado)",
+  "description": "Um pipeline inteiro, em quatro arquivos, conferido com lotes repetidos, atrasados, com defeito e com queda.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/projeto-pipeline-de-dados-avancado/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/ilha-11.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · A noite da cheia" data-en="Advanced level · The night of the flood">Nível avançado · A noite da cheia</span></p>
+      <h1 data-pt="Projeto de engenharia de dados: pipeline completo em SQL (avançado)" data-en="Data engineering project: a complete pipeline in SQL (advanced)">Projeto de engenharia de dados: pipeline completo em SQL (avançado)</h1>
+      <p class="lead" data-pt="Um pipeline inteiro, em quatro arquivos, conferido com lotes repetidos, atrasados, com defeito e com queda." data-en="A whole pipeline, in four files, checked with repeated, late, defective batches and crashes.">Um pipeline inteiro, em quatro arquivos, conferido com lotes repetidos, atrasados, com defeito e com queda.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/noite-da-cheia"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Projeto final. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: Final project. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Projeto final. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Projeto: a noite da cheia" data-en="Project: the night of the flood">Projeto: a noite da cheia</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="O que a represa promete" data-en="What the dam promises">O que a represa promete</h2>
+        <p data-pt="Todo dia, às 6h, chega um lote: linhas de JSON no bronze e a foto do cadastro em foto_casas. A rodada recebe a data do lote em :ds. Dela saem o Silver, o histórico das casas e o Gold, e no fim os testes dizem se dá para publicar." data-en="Every day at 6 am a batch arrives: JSON rows in bronze and the house list snapshot in foto_casas. The run receives the batch date in :ds. Out of it come Silver, the house history and Gold, and at the end the tests say whether to publish.">Todo dia, às 6h, chega um lote: linhas de JSON no bronze e a foto do cadastro em foto_casas. A rodada recebe a data do lote em :ds. Dela saem o Silver, o histórico das casas e o Gold, e no fim os testes dizem se dá para publicar.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="{&quot;id&quot;:&quot;L1&quot;, &quot;casa&quot;:&quot;C1&quot;, &quot;dia&quot;:&quot;2026-03-01&quot;, &quot;litros&quot;:100, &quot;versao&quot;:1}" data-en="{&quot;id&quot;:&quot;L1&quot;, &quot;casa&quot;:&quot;C1&quot;, &quot;dia&quot;:&quot;2026-03-01&quot;, &quot;litros&quot;:100, &quot;versao&quot;:1}">{&quot;id&quot;:&quot;L1&quot;, &quot;casa&quot;:&quot;C1&quot;, &quot;dia&quot;:&quot;2026-03-01&quot;, &quot;litros&quot;:100, &quot;versao&quot;:1}</code></pre>
+        <p class="small" data-pt="Uma linha do bronze: &quot;dia&quot; é quando a água passou, que pode ser antes do dia do lote" data-en="One bronze row: &quot;dia&quot; is when the water passed, which may be before the batch day">Uma linha do bronze: &quot;dia&quot; é quando a água passou, que pode ser antes do dia do lote</p>
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela 2" data-aria-pt="Tabela 2" data-aria-en="Table 2"><table class="tabela"><thead><tr><th scope="col" data-pt="Tabela" data-en="Table">Tabela</th><th scope="col" data-pt="Promessa" data-en="Promise">Promessa</th></tr></thead><tbody><tr><td data-pt="silver_leituras" data-en="silver_leituras">silver_leituras</td><td data-pt="uma linha por leitura, sempre na maior versao já recebida" data-en="one row per reading, always at the highest versao received">uma linha por leitura, sempre na maior versao já recebida</td></tr><tr><td data-pt="quarentena" data-en="quarentena">quarentena</td><td data-pt="linha que não dá para usar, com lote, linha e motivo" data-en="unusable row, with lote, linha and motivo">linha que não dá para usar, com lote, linha e motivo</td></tr><tr><td data-pt="dim_casas" data-en="dim_casas">dim_casas</td><td data-pt="histórico do bairro, valido_de incluído e valido_ate não incluído" data-en="neighbourhood history, valido_de included and valido_ate excluded">histórico do bairro, valido_de incluído e valido_ate não incluído</td></tr><tr><td data-pt="gold_consumo" data-en="gold_consumo">gold_consumo</td><td data-pt="litros por dia e bairro da época; casa sem versão no dia vai para SEM CADASTRO" data-en="litres per day and neighbourhood at the time; a house with no version that day goes to SEM CADASTRO">litros por dia e bairro da época; casa sem versão no dia vai para SEM CADASTRO</td></tr></tbody></table></div>
+        <p data-pt="Combinados: os lotes rodam na ordem dos dias, e o mesmo lote pode rodar de novo logo depois, até com a foto corrigida. O Gold guarda dias tão antigos que o Silver nem tem mais: esses ninguém apaga. Se a rodada cair, ela será repetida do começo." data-en="Agreements: batches run in day order, and the same batch may run again right after, even with a corrected snapshot. Gold holds days so old that Silver no longer has them: nobody deletes those. If the run crashes, it will be repeated from the start.">Combinados: os lotes rodam na ordem dos dias, e o mesmo lote pode rodar de novo logo depois, até com a foto corrigida. O Gold guarda dias tão antigos que o Silver nem tem mais: esses ninguém apaga. Se a rodada cair, ela será repetida do começo.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="A cidade decide as comportas às 7h, e o alarme de cheia precisa de aviso em até 5 minutos. O orçamento é de 300 por mês. Que desenho você leva para a reunião?" data-en="The town decides on the gates at 7 am, and the flood alarm needs a warning within 5 minutes. The budget is 300 a month. Which design do you take to the meeting?">A cidade decide as comportas às 7h, e o alarme de cheia precisa de aviso em até 5 minutos. O orçamento é de 300 por mês. Que desenho você leva para a reunião?</span></li>
+        <li><span data-pt="Chegou o lote do dia 5, com as linhas abaixo. Marque as que obrigam a refazer um dia do Gold ANTERIOR ao dia 5." data-en="The day 5 batch arrived with the rows below. Mark those that force a Gold day BEFORE day 5 to be redone.">Chegou o lote do dia 5, com as linhas abaixo. Marque as que obrigam a refazer um dia do Gold ANTERIOR ao dia 5.</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Escreva os quatro arquivos. Eles rodam na ordem silver, casas, gold; testes.sql roda no fim e devolve uma linha por defeito, ou nenhuma. Motivos da quarentena, nesta ordem: json_invalido, sem_casa, litros_invalido." data-en="Write the four files. They run in the order silver, casas, gold; testes.sql runs at the end and returns one row per defect, or none. Quarantine reasons, in this order: json_invalido, sem_casa, litros_invalido.">Escreva os quatro arquivos. Eles rodam na ordem silver, casas, gold; testes.sql roda no fim e devolve uma linha por defeito, ou nenhuma. Motivos da quarentena, nesta ordem: json_invalido, sem_casa, litros_invalido.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../parquet-particionamento-custo-de-consulta/">← <span data-pt="Quanto custa esta pergunta" data-en="What does this question cost">Quanto custa esta pergunta</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <span></span>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

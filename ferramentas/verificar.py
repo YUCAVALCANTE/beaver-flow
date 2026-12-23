@@ -2,6 +2,7 @@
 """Confere a ementa e os textos do Beaver.flow sem depender de nada além do Python.
 
 - js/ementa.js tem os 10 mundos do GDD, na ordem, e cada ato aponta para mundos que existem;
+- o nível avançado tem as 14 missões (testes/avancado.test.mjs confere se são as mesmas do jogo);
 - todo campo bilíngue tem texto em pt e en;
 - js/textos.js tem as mesmas chaves em pt e en;
 - toda chave data-t / data-t-aria da ementa/index.html existe em js/textos.js.
@@ -59,6 +60,9 @@ for m in ementa["mundos"]:
     for campo in ("competencia", "missao", "evidencia"):
         if campo not in m:
             erros.append(f"mundo {m['n']}: falta {campo}")
+avancadas = [m for e in ementa["avancado"] for m in e["missoes"]]
+if len(avancadas) != 14:
+    erros.append(f"o nível avançado tem 14 missões, a ementa lista {len(avancadas)}")
 bilingue(ementa, "EMENTA")
 
 textos = carregar("js/textos.js", "TEXTOS")

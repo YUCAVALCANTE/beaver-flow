@@ -2,6 +2,7 @@
 // As missões abrem em ordem; o teste "Já sei um pouco" pode liberar mundos inteiros (E.liberado = último mundo liberado).
 import { L } from './i18n.js';
 import * as E from './estado.js';
+import { AVANCADAS } from '../../conteudo/avancado/indice.js';
 
 export const NIVEIS = [
   { min: 0, nome: { pt: 'Aprendiz de canal', en: 'Channel apprentice' } },
@@ -18,7 +19,7 @@ export function xp(reg) {
   const et = Object.values(reg.etapas || {}).reduce((s, e) => s + (e.demo ? 5 : 10), 0);
   return et + (reg.transf ? (reg.transf.demo ? 10 : 25) : 0) + (reg.concluida ? 20 : 0);
 }
-export const xpTotal = (st = E.estado()) => Object.values(st.missoes).reduce((s, r) => s + xp(r), 0);
+export const xpTotal = (st = E.estado()) => [...Object.values(st.missoes), ...Object.values(st.avancado || {})].reduce((s, r) => s + xp(r), 0);
 
 // Nível da missão (rubrica do GDD): 1 Reconhecer (concluiu vendo alguma resposta), 2 Aplicar, 3 Transferir.
 export function nivelMissao(reg) {
@@ -67,4 +68,19 @@ export function proximaMissao(C) {
   const abertas = C.ordem.filter(id => !st.missoes[id]?.concluida && desbloqueada(C, id));
   return abertas.find(id => mundoDe(C, id).n > (st.liberado || 0)) || abertas[0] || null;
 }
+// ---------- nível avançado ----------
+// Abre com o mundo ligado concluído, ou tudo de uma vez para quem concluiu o curso. Começou, não fecha mais.
+export const cursoFeito = C => C.ordem.every(id => E.estado().missoes[id]?.concluida);
+export function avancadaAberta(C, m) {
+  const r = E.estado().avancado[m.id];
+  return !!(r && (r.concluida || r.passo > 0 || Object.keys(r.etapas || {}).length)) || mundoFeito(C, C.mundos.find(x => x.n === m.mundo)) || cursoFeito(C);
+}
+export const avancadasFeitas = () => AVANCADAS.filter(m => E.estado().avancado[m.id]?.concluida).length;
+export function proximaAvancada(C, depoisDe) {
+  const livre = m => !E.estado().avancado[m.id]?.concluida && avancadaAberta(C, m), u = AVANCADAS.find(m => m.id === E.estado().ultimaAv);
+  if (!depoisDe && u && livre(u)) return u;
+  const i = AVANCADAS.findIndex(m => m.id === depoisDe);
+  return AVANCADAS.slice(i + 1).find(livre) || AVANCADAS.find(livre) || null;
+}
+
 export const temProgresso = (st = E.estado()) => Object.keys(st.missoes).length > 0;

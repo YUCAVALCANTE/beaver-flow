@@ -36,6 +36,9 @@ function juntar(o, onde) {
 }
 for (const arquivo of readdirSync(join(RAIZ, 'conteudo'), { recursive: true }).map(String).sort())
   if (arquivo.endsWith('.json')) juntar(JSON.parse(ler(join('conteudo', arquivo))), arquivo);
+// As missões do nível avançado são módulos, com o código das soluções junto
+for (const arquivo of readdirSync(join(RAIZ, 'conteudo/avancado')).sort())
+  if (!/^_|^indice/.test(arquivo)) juntar((await import(`../conteudo/avancado/${arquivo}`)).default, `avancado/${arquivo}`);
 
 const erros = [];
 if (perguntas.length < 30) erros.push(`só ${perguntas.length} perguntas encontradas: o formato do conteúdo mudou?`);

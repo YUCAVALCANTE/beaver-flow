@@ -575,7 +575,10 @@ dialog hr { border: 0; border-top: 1px dashed var(--linha); margin: 12px 0; }
 .aulas-lista { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
 .aulas-mundo { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: center; }
 .aulas-ilha svg { width: 100%; height: auto; }
-.aulas-mundo h2 { font-size: 1.3rem; }
+.aulas-mundo h2, .aulas-mundo h3 { font-size: 1.3rem; }
+.aulas-avancado { margin-top: 44px; font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+.aulas-avancado + .lead { color: var(--suave); }
+.aula-corpo > section { min-width: 0; } .aula-corpo .codigo { margin-top: 12px; } .aula-corpo .codigo code { font: inherit; } .aula-corpo .tabela-rolagem { margin-top: 12px; }
 .aulas-mundo p { color: var(--suave); }
 .aulas-mundo ul { margin: 6px 0 0; padding: 0; list-style: none; }
 .aulas-mundo li li { position: relative; padding-left: 20px; }
@@ -663,3 +666,96 @@ body:not(.carregando) .seo-estatico { display: none; }
   .cats { gap: 8px; }
   .cats .opcao, .cats .opcao:nth-child(2n) { width: auto; flex: 1 1 auto; justify-content: center; text-align: center; border-radius: 46% 54% 50% 50% / 62% 56% 44% 40%; }
 }
+
+/* ---------- a Grande Represa (nível avançado) ---------- */
+.convite { position: relative; margin: 10px 0 34px; border-radius: 26px; overflow: hidden; border: 3px solid var(--tabua-borda); box-shadow: 0 6px 0 -2px #6E4E2C, 0 18px 32px -20px rgba(30,53,48,.6);
+  background: linear-gradient(180deg, #CFE9F1, #EAF4EF 40%, #77B3C7); display: grid; min-height: 330px; }
+.convite-cena { position: absolute; inset: 0; }
+.convite-cena .represa-img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block; }
+.convite.distante .represa-img { filter: saturate(.55) contrast(.8) brightness(1.12); }
+.convite-placa { position: relative; align-self: end; width: min(440px, 100%); margin: 24px; padding: 22px 24px; display: grid; gap: 8px; justify-items: start; }
+.convite-placa h2 { font-size: 1.7rem; color: #29463F; }
+.convite-placa p:not(.placa-sobre) { color: #3D2D20; }
+.convite-placa .convite-conta { font-weight: 700; }
+.pagina-represa .represa-cena { position: relative; background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--agua) 26%, transparent) 55%, transparent 56%); }
+.represa-cab { padding-top: 26px; }
+.represa-cab h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-top: 6px; }
+.represa-cab .placa-sobre { color: var(--madeira-forte); }
+.represa-quadro { position: relative; max-width: 1400px; margin: 0 auto; overflow: hidden; }
+.represa-quadro .represa-img { width: 100%; height: auto; display: block; }
+.represa-placas { position: absolute; inset: 0; pointer-events: none; }
+.placa-estacao { pointer-events: auto; position: absolute; transform: translateX(-50%); min-height: 40px; max-width: 160px; padding: 7px 13px; cursor: pointer; font: 600 .98rem/1.12 var(--fonte-titulo); color: var(--tabua-tinta);
+  background: linear-gradient(180deg, #EFDDBB, var(--tabua-2)); border: 3px solid var(--tabua-borda); border-radius: 9px 13px 8px 12px; box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 -1px #6E4E2C, 0 10px 18px -8px rgba(30,20,12,.6); transition: translate .15s; }
+.placa-estacao::before, .placa-estacao::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 15px; background: #C9AE7C; border-radius: 2px; }
+.placa-estacao::before { left: 20%; } .placa-estacao::after { right: 20%; }
+.placa-estacao:hover { translate: 0 -2px; border-color: #5E4227; }
+.pe-comportas { left: 16%; top: 62%; } .pe-oficina { left: 33%; top: 62%; } .pe-torre { left: 48%; top: 62%; } .pe-corredeiras { left: 63%; top: 76%; } .pe-cais { left: 80%; top: 84%; } .pe-represa { left: 92%; top: 62%; }
+.represa-fala { padding-top: 20px; }
+.represa-fala .fala-balao p + p { margin-top: 8px; }
+.represa-fala .convite-conta { font-weight: 700; }
+.estacoes .pedra-txt small { display: block; font-weight: 400; font-size: .88rem; line-height: 1.35; margin-top: 2px; }
+.estacoes .pedra { align-items: flex-start; padding-top: 10px; padding-bottom: 11px; }
+.estacoes .ilha { margin: 14px 0; }
+.estacoes .ilha h2:focus { outline: none; }
+@media (prefers-color-scheme: dark) { .represa-img { filter: brightness(.82) saturate(.95); } .convite { background: #24474F; } }
+@media (max-width: 860px) {
+  .represa-quadro .represa-img { width: auto; height: 250px; max-width: none; margin-left: calc(50% - 330px); }
+  .represa-placas { position: static; display: flex; flex-wrap: wrap; gap: 20px 10px; justify-content: center; padding: 14px 14px 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--agua) 60%, var(--fundo)), transparent); }
+  .placa-estacao { position: relative; left: auto !important; top: auto !important; transform: none; flex: 1 1 130px; min-height: 44px; }
+}
+@media (max-width: 560px) { .convite { min-height: 0; } .convite-cena { position: static; height: 170px; } .convite-placa { width: auto; margin: -22px 12px 14px; } }
+
+/* ---------- a oficina de código ---------- */
+.avancada .palco { max-width: 940px; width: 100%; box-sizing: border-box; }
+.ideia-corpo { margin-top: 18px; display: grid; gap: 16px; min-width: 0; }
+.ideia-mais { font-size: 1.04rem; line-height: 1.6; max-width: 68ch; }
+.ideia-codigo { margin: 0; min-width: 0; }
+.ideia-codigo figcaption { font-size: .92rem; color: var(--suave); margin-top: 6px; }
+.ideia-codigo .tabela td { white-space: normal; min-width: 7em; }
+.codigo, .editor { font: 400 .95rem/1.55 ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; tab-size: 4; }
+.codigo { margin: 0; padding: 14px 16px; overflow-x: auto; max-width: 100%; box-sizing: border-box; border-radius: 12px; color: #F3EBDC; background: #22332E; border: 3px solid var(--tabua-borda); box-shadow: 0 4px 0 -1px #8A6236; white-space: pre; }
+.tipo-ordenar .codigo, .tipo-escolha .codigo { margin-top: 16px; }
+.oficina { display: grid; gap: 14px; min-width: 0; }
+.oficina > *, .oficina-ver > *, .editor-folha { min-width: 0; }
+.oficina-ver { display: grid; gap: 8px; }
+.prancheta { position: relative; min-width: 0; padding: 14px; border-radius: 18px; color: var(--tabua-tinta); border: 3px solid var(--tabua-borda); background: linear-gradient(180deg, #E9D2A8, var(--tabua-2)); box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 6px 0 -2px #6E4E2C; }
+.abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.aba { min-height: 40px; padding: 6px 14px; border-radius: 12px 12px 4px 4px; border: 2px solid var(--tabua-borda); background: #CFAE7B; color: var(--tabua-tinta); font: 700 .92rem/1 var(--fonte); cursor: pointer; }
+.aba[aria-selected="true"] { background: #22332E; color: #F3EBDC; border-color: #22332E; }
+.editor-nome { display: flex; justify-content: space-between; gap: 10px; font: 700 .92rem/1.2 var(--fonte); margin: 0 4px 6px; }
+.editor-nome small { font-weight: 400; color: #4A331D; }
+.editor { display: block; width: 100%; box-sizing: border-box; resize: vertical; min-height: 170px; padding: 12px 14px; border-radius: 10px; border: 2px solid #5E4227; background: #22332E; color: #F3EBDC; caret-color: #F5D27A; white-space: pre; overflow: auto; }
+.editor::selection { background: #4F8EA3; color: #FFFFFF; }
+.prancheta-pe { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: flex-end; margin-top: 10px; }
+.prancheta-pe p { margin-right: auto; color: #3D2D20; }
+.prancheta .btn.alt { background: #FBF4E6; color: var(--tabua-tinta); border-color: var(--tabua-borda); box-shadow: 0 3px 0 -1px #8A6236; }
+.oficina-saida { display: grid; gap: 10px; min-width: 0; scroll-margin-top: 76px; }
+.oficina-saida:empty { display: none; }
+.oficina-saida > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+.oficina-erro { padding: 12px 14px; border-radius: 12px; border: 2px solid var(--erro); background: var(--erro-fundo); color: var(--erro); font-weight: 700; }
+.tem-quer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tem-quer .rotulo-lab { margin-top: 0; line-height: 1.4; }
+/* comportas: cada prova é um vão; a porta sobe quando ela passa */
+.comportas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px 10px; }
+.comporta { display: grid; justify-items: center; align-content: start; gap: 7px; text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.25; }
+.comporta-vao { position: relative; display: block; width: 84px; height: 58px; overflow: hidden; border: 6px solid #7B5229; border-bottom-color: #5E4227; border-radius: 8px 8px 4px 4px; background: #2B1F17; }
+.comporta-agua { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #5A97AC 0 5px, #9CE0F2 5px 8px, #77B3C7 8px 14px); transform: translateY(100%); transition: transform .6s ease .25s; }
+.comporta-porta { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, #C79A64 0 12px, #8A6236 12px 14px); transition: transform .6s ease; }
+.comporta.aberta .comporta-porta { transform: translateY(-72%); }
+.comporta.aberta .comporta-agua { transform: none; }
+.comporta.fechada .comporta-vao { border-color: #A3412B; }
+.comporta.fechada .comporta-nome { color: var(--erro); }
+.comporta.fechada .comporta-porta::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 1.5rem/1 var(--fonte); color: #7E2A17; }
+.comporta.aberta .comporta-nome::before { content: "✓ "; color: var(--ok); }
+.comporta.espera { color: var(--suave); }
+.comporta.espera .comporta-porta { filter: saturate(.4); }
+.solucao { display: grid; gap: 6px; min-width: 0; }
+.dicas { min-width: 0; }
+.dag-lido .no-tarefa { display: grid; padding: 10px 14px; border-radius: 12px; }
+.dag-lido .no-tarefa small { min-height: 1.2em; }
+.dag-falhou { border-color: #A3412B !important; } .dag-parada { border-style: dashed !important; opacity: .85; }
+.avancada .retorno p { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .tem-quer { grid-template-columns: minmax(0, 1fr); } .comportas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .editor, .codigo { font-size: .88rem; } .prancheta { padding: 10px; } .prancheta-pe p { flex: 1 1 100%; } }
+@media (hover: none) and (pointer: coarse) { .editor { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .comporta-porta, .comporta-agua { transition: none; } }
+.sem-movimento .comporta-porta, .sem-movimento .comporta-agua { transition: none; }

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Testes de qualidade de dados em SQL e alarme de volume: aula avançada · Beaver.flow</title>
+<meta name="description" content="Testes de dados que acusam o defeito, calam quando está tudo bem e avisam se o volume estranhar.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/testes-de-qualidade-de-dados-sql/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Testes de qualidade de dados em SQL e alarme de volume: aula avançada · Beaver.flow">
+<meta property="og:description" content="Testes de dados que acusam o defeito, calam quando está tudo bem e avisam se o volume estranhar.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/testes-de-qualidade-de-dados-sql/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Testes de qualidade de dados em SQL e alarme de volume: aula avançada",
+  "description": "Testes de dados que acusam o defeito, calam quando está tudo bem e avisam se o volume estranhar.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/testes-de-qualidade-de-dados-sql/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-oficina.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Oficina de Modelos" data-en="Advanced level · Model Workshop">Nível avançado · Oficina de Modelos</span></p>
+      <h1 data-pt="Testes de qualidade de dados em SQL e alarme de volume: aula avançada" data-en="Data quality tests in SQL and volume alerts: advanced lesson">Testes de qualidade de dados em SQL e alarme de volume: aula avançada</h1>
+      <p class="lead" data-pt="Testes de dados que acusam o defeito, calam quando está tudo bem e avisam se o volume estranhar." data-en="Data tests that flag the defect, stay quiet when all is well and warn when the volume looks odd.">Testes de dados que acusam o defeito, calam quando está tudo bem e avisam se o volume estranhar.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/testes-que-pegam"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 05 · Quality. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 05 · Quality. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 05 · Quality. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Testes que pegam" data-en="Tests that catch">Testes que pegam</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Um teste é um SELECT que procura defeito" data-en="A test is a SELECT that looks for defects">Um teste é um SELECT que procura defeito</h2>
+        <p data-pt="O padrão que o dbt e várias ferramentas usam é simples: a consulta devolve as linhas com defeito. Nenhuma linha, teste verde. Alguma linha, teste vermelho, e você já tem na mão o que investigar." data-en="The pattern used by dbt and several tools is simple: the query returns the rows with defects. No rows, green test. Any rows, red test, and you already hold what to investigate.">O padrão que o dbt e várias ferramentas usam é simples: a consulta devolve as linhas com defeito. Nenhuma linha, teste verde. Alguma linha, teste vermelho, e você já tem na mão o que investigar.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="-- chave repetida
+SELECT id_leitura, COUNT(*) AS vezes
+FROM silver_leituras
+GROUP BY id_leitura
+HAVING COUNT(*) &gt; 1;
+
+-- leitura de casa que não existe no cadastro
+SELECT l.*
+FROM silver_leituras l
+LEFT JOIN silver_casas c ON c.id_casa = l.id_casa
+WHERE c.id_casa IS NULL;" data-en="-- chave repetida
+SELECT id_leitura, COUNT(*) AS vezes
+FROM silver_leituras
+GROUP BY id_leitura
+HAVING COUNT(*) &gt; 1;
+
+-- leitura de casa que não existe no cadastro
+SELECT l.*
+FROM silver_leituras l
+LEFT JOIN silver_casas c ON c.id_casa = l.id_casa
+WHERE c.id_casa IS NULL;">-- chave repetida
+SELECT id_leitura, COUNT(*) AS vezes
+FROM silver_leituras
+GROUP BY id_leitura
+HAVING COUNT(*) &gt; 1;
+
+-- leitura de casa que não existe no cadastro
+SELECT l.*
+FROM silver_leituras l
+LEFT JOIN silver_casas c ON c.id_casa = l.id_casa
+WHERE c.id_casa IS NULL;</code></pre>
+        <p data-pt="Um teste tem dois jeitos de falhar com você. Ele pode deixar o defeito passar, e pode gritar sem motivo. O segundo é mais traiçoeiro, porque ensina a equipe a ignorar o alarme. Por isso todo teste merece ser testado: com dado bom ele precisa ficar calado, e com cada defeito plantado precisa acusar." data-en="A test can fail you in two ways. It can let the defect through, and it can shout for no reason. The second is more treacherous, because it teaches the team to ignore the alarm. That is why every test deserves to be tested: with good data it must stay quiet, and with each planted defect it must speak up.">Um teste tem dois jeitos de falhar com você. Ele pode deixar o defeito passar, e pode gritar sem motivo. O segundo é mais traiçoeiro, porque ensina a equipe a ignorar o alarme. Por isso todo teste merece ser testado: com dado bom ele precisa ficar calado, e com cada defeito plantado precisa acusar.</p>
+        <p data-pt="Cuidado com o vazio: litros &lt; 0 não acusa litros NULL, e COUNT(coluna) não conta NULL. E antes de escolher um limite, olhe os dados: casa fechada mede 0 litro de verdade, e uma oficina de barcos pode gastar 4.000 num dia." data-en="Beware of empty values: litros &lt; 0 does not flag NULL litros, and COUNT(column) does not count NULL. And before choosing a limit, look at the data: a closed house really measures 0 litres, and a boat workshop may use 4,000 in a day.">Cuidado com o vazio: litros &lt; 0 não acusa litros NULL, e COUNT(coluna) não conta NULL. E antes de escolher um limite, olhe os dados: casa fechada mede 0 litro de verdade, e uma oficina de barcos pode gastar 4.000 num dia.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Escreva um teste só para silver_leituras. Ele acusa: id_leitura repetido, litros vazio ou negativo, e casa vazia ou fora do cadastro. Com dado bom, não devolve nada." data-en="Write a single test for silver_leituras. It flags: repeated id_leitura, empty or negative litros, and a house that is empty or not registered. With good data it returns nothing.">Escreva um teste só para silver_leituras. Ele acusa: id_leitura repetido, litros vazio ou negativo, e casa vazia ou fora do cadastro. Com dado bom, não devolve nada.</span></li>
+        <li><span data-pt="Nada pode sumir no caminho. Devolva os lotes em que o que chegou no Bronze não bate com Silver + quarentena. Colunas: lote, chegaram, gravadas, separadas (sem linha = 0)." data-en="Nothing may vanish on the way. Return the batches where what reached Bronze does not match Silver + quarantine. Columns: lote, chegaram, gravadas, separadas (no rows = 0).">Nada pode sumir no caminho. Devolva os lotes em que o que chegou no Bronze não bate com Silver + quarentena. Colunas: lote, chegaram, gravadas, separadas (sem linha = 0).</span></li>
+        <li><span data-pt="O alarme de volume toca quando o dia fica abaixo da média menos 3 desvios-padrão (divida por 5, a quantidade de dias). Abaixo de quantas linhas ele toca? Vale arredondar." data-en="The volume alert fires when a day falls below the mean minus 3 standard deviations (divide by 5, the number of days). Below how many rows does it fire? Rounding is fine.">O alarme de volume toca quando o dia fica abaixo da média menos 3 desvios-padrão (divida por 5, a quantidade de dias). Abaixo de quantas linhas ele toca? Vale arredondar.</span></li>
+        <li><span data-pt="Quatro testes falharam às 5h da manhã, antes de publicar o painel das 7h. Qual deles deve parar a publicação?" data-en="Four tests failed at 5 am, before publishing the 7 am dashboard. Which one should stop the publication?">Quatro testes falharam às 5h da manhã, antes de publicar o painel das 7h. Qual deles deve parar a publicação?</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Construa o alarme de volume do dia :ds. Compare com os 4 mesmos dias da semana anteriores (7, 14, 21 e 28 dias antes). Toca se a diferença passar do maior entre 3 desvios e 10% da média, para mais ou para menos. Dia sem linha vale 0. Com menos de 3 dias de história, fica calado." data-en="Build the volume alert for day :ds. Compare with the 4 previous same weekdays (7, 14, 21 and 28 days before). It fires if the difference exceeds the larger of 3 deviations and 10% of the mean, above or below. A day with no row counts as 0. With fewer than 3 days of history, it stays quiet.">Construa o alarme de volume do dia :ds. Compare com os 4 mesmos dias da semana anteriores (7, 14, 21 e 28 dias antes). Toca se a diferença passar do maior entre 3 desvios e 10% da média, para mais ou para menos. Dia sem linha vale 0. Com menos de 3 dias de história, fica calado.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../dimensao-historico-scd-tipo-2/">← <span data-pt="A casa mudou de bairro" data-en="The house moved">A casa mudou de bairro</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../contrato-de-dados-quarentena-json/"><span data-pt="A fonte mudou sem avisar" data-en="The source changed unannounced">A fonte mudou sem avisar</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

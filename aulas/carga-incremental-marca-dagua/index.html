@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Carga incremental com marca-d&#39;água em SQL: aula avançada grátis · Beaver.flow</title>
+<meta name="description" content="Carga incremental com marca-d&#39;água: ler pouco, não repetir e não perder o que chega atrasado.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/carga-incremental-marca-dagua/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Carga incremental com marca-d&#39;água em SQL: aula avançada grátis · Beaver.flow">
+<meta property="og:description" content="Carga incremental com marca-d&#39;água: ler pouco, não repetir e não perder o que chega atrasado.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/carga-incremental-marca-dagua/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Carga incremental com marca-d'água em SQL: aula avançada grátis",
+  "description": "Carga incremental com marca-d'água: ler pouco, não repetir e não perder o que chega atrasado.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/carga-incremental-marca-dagua/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-comportas.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Casa das Comportas" data-en="Advanced level · Sluice House">Nível avançado · Casa das Comportas</span></p>
+      <h1 data-pt="Carga incremental com marca-d&#39;água em SQL: aula avançada grátis" data-en="Incremental loads with a watermark in SQL: free advanced lesson">Carga incremental com marca-d&#39;água em SQL: aula avançada grátis</h1>
+      <p class="lead" data-pt="Carga incremental com marca-d&#39;água: ler pouco, não repetir e não perder o que chega atrasado." data-en="Incremental loads with a watermark: read little, never repeat and never lose what arrives late.">Carga incremental com marca-d&#39;água: ler pouco, não repetir e não perder o que chega atrasado.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/so-o-que-mudou"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 02 · Flow. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 02 · Flow. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 02 · Flow. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Só o que mudou" data-en="Only what changed">Só o que mudou</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="A marca na parede do reservatório" data-en="The mark on the reservoir wall">A marca na parede do reservatório</h2>
+        <p data-pt="Na carga completa, você copia tudo de novo. Na incremental, você guarda até onde já leu e pede só o que veio depois. Esse &quot;até onde&quot; é a marca-d&#39;água da carga: o maior valor de atualizado_em que já entrou no Bronze." data-en="In a full load you copy everything again. In an incremental load you store how far you have read and ask only for what came after. That &quot;how far&quot; is the load watermark: the largest atualizado_em that has already entered Bronze.">Na carga completa, você copia tudo de novo. Na incremental, você guarda até onde já leu e pede só o que veio depois. Esse &quot;até onde&quot; é a marca-d&#39;água da carga: o maior valor de atualizado_em que já entrou no Bronze.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="-- 1. só o que passou da marca
+SELECT * FROM origem_leituras
+WHERE atualizado_em &gt; (SELECT marca FROM controle WHERE tabela = &#39;leituras&#39;);
+
+-- 2. a marca anda até onde a carga chegou
+UPDATE controle SET marca = &#39;2026-03-01 11:00:00&#39;
+WHERE tabela = &#39;leituras&#39;;" data-en="-- 1. só o que passou da marca
+SELECT * FROM origem_leituras
+WHERE atualizado_em &gt; (SELECT marca FROM controle WHERE tabela = &#39;leituras&#39;);
+
+-- 2. a marca anda até onde a carga chegou
+UPDATE controle SET marca = &#39;2026-03-01 11:00:00&#39;
+WHERE tabela = &#39;leituras&#39;;">-- 1. só o que passou da marca
+SELECT * FROM origem_leituras
+WHERE atualizado_em &gt; (SELECT marca FROM controle WHERE tabela = &#39;leituras&#39;);
+
+-- 2. a marca anda até onde a carga chegou
+UPDATE controle SET marca = &#39;2026-03-01 11:00:00&#39;
+WHERE tabela = &#39;leituras&#39;;</code></pre>
+        <p class="small" data-pt="Os dois tempos de uma carga incremental" data-en="The two beats of an incremental load">Os dois tempos de uma carga incremental</p>
+        <p data-pt="Dois cuidados que separam o exemplo da vida real. Primeiro: a marca sai dos dados que você gravou, nunca do relógio. Se a rodada usa a hora de agora, tudo o que a origem gravar com um relógio um pouco atrasado some para sempre. Segundo: o que acontece quando não chega nada? MAX() de uma tabela vazia é NULL, e nenhuma data é maior que NULL: a carga fica cega, sem dar erro." data-en="Two precautions separate the example from real life. First: the mark comes from the data you stored, never from the clock. If the run uses the current time, anything the source writes with a slightly slow clock is lost forever. Second: what happens when nothing arrives? MAX() of an empty table is NULL, and no date is greater than NULL: the load goes blind, with no error.">Dois cuidados que separam o exemplo da vida real. Primeiro: a marca sai dos dados que você gravou, nunca do relógio. Se a rodada usa a hora de agora, tudo o que a origem gravar com um relógio um pouco atrasado some para sempre. Segundo: o que acontece quando não chega nada? MAX() de uma tabela vazia é NULL, e nenhuma data é maior que NULL: a carga fica cega, sem dar erro.</p>
+      </section>
+      <section class="aula-ideia">
+        <h2 data-pt="Reler um pouco, gravar uma vez só" data-en="Reread a little, write only once">Reler um pouco, gravar uma vez só</h2>
+        <p data-pt="O remédio comum é a sobreposição: em vez de começar na marca, comece um pouco antes dela, umas duas horas, por exemplo. Assim os atrasados dessa faixa entram. O preço é reler linhas que já estão no Bronze, então a gravação precisa ignorar as repetidas." data-en="The usual remedy is an overlap: instead of starting at the mark, start a little before it, say two hours. Late rows in that stretch get in. The price is rereading rows already in Bronze, so the write must ignore repeats.">O remédio comum é a sobreposição: em vez de começar na marca, comece um pouco antes dela, umas duas horas, por exemplo. Assim os atrasados dessa faixa entram. O preço é reler linhas que já estão no Bronze, então a gravação precisa ignorar as repetidas.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 3" data-aria-pt="Exemplo de código 3" data-aria-en="Code example 3"><code data-pt="-- com a chave (id_leitura, atualizado_em), a repetida é ignorada
+INSERT INTO bronze_leituras
+SELECT ... FROM origem_leituras
+WHERE atualizado_em &gt; datetime(&#39;2026-03-01 11:00:00&#39;, &#39;-2 hours&#39;)
+ON CONFLICT (id_leitura, atualizado_em) DO NOTHING;" data-en="-- com a chave (id_leitura, atualizado_em), a repetida é ignorada
+INSERT INTO bronze_leituras
+SELECT ... FROM origem_leituras
+WHERE atualizado_em &gt; datetime(&#39;2026-03-01 11:00:00&#39;, &#39;-2 hours&#39;)
+ON CONFLICT (id_leitura, atualizado_em) DO NOTHING;">-- com a chave (id_leitura, atualizado_em), a repetida é ignorada
+INSERT INTO bronze_leituras
+SELECT ... FROM origem_leituras
+WHERE atualizado_em &gt; datetime(&#39;2026-03-01 11:00:00&#39;, &#39;-2 hours&#39;)
+ON CONFLICT (id_leitura, atualizado_em) DO NOTHING;</code></pre>
+        <p class="small" data-pt="datetime() do SQLite soma e subtrai tempo" data-en="SQLite&#39;s datetime() adds and subtracts time">datetime() do SQLite soma e subtrai tempo</p>
+        <p data-pt="Limites da técnica: o que atrasar mais do que a faixa ainda se perde, e linha apagada na origem nunca aparece, porque não há o que ler. Por isso times sérios combinam a carga incremental com uma conferência completa de tempos em tempos, ou leem o diário de mudanças do banco (CDC, change data capture), que registra cada inclusão, alteração e exclusão na ordem em que foi confirmada. Em API, a mesma ideia aparece como cursor de paginação: guarde o último cursor, e não o número da página." data-en="Limits of the technique: whatever is later than the overlap is still lost, and a row deleted at the source never shows up, because there is nothing to read. That is why serious teams combine incremental loads with a full check from time to time, or read the database change log (CDC, change data capture), which records every insert, update and delete in the order it was committed. In APIs the same idea appears as a pagination cursor: store the last cursor, not the page number.">Limites da técnica: o que atrasar mais do que a faixa ainda se perde, e linha apagada na origem nunca aparece, porque não há o que ler. Por isso times sérios combinam a carga incremental com uma conferência completa de tempos em tempos, ou leem o diário de mudanças do banco (CDC, change data capture), que registra cada inclusão, alteração e exclusão na ordem em que foi confirmada. Em API, a mesma ideia aparece como cursor de paginação: guarde o último cursor, e não o número da página.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="A marca está em 2026-03-02 06:00:00. A carga pede atualizado_em &gt; marca. Quantas linhas entram?" data-en="The mark is at 2026-03-02 06:00:00. The load asks for atualizado_em &gt; mark. How many rows come in?">A marca está em 2026-03-02 06:00:00. A carga pede atualizado_em &gt; marca. Quantas linhas entram?</span></li>
+        <li><span data-pt="Escreva a carga incremental: copie para bronze_leituras só o que passou da marca e depois avance a marca. Ela vai rodar muitas vezes." data-en="Write the incremental load: copy into bronze_leituras only what is past the mark, then move the mark forward. It will run many times.">Escreva a carga incremental: copie para bronze_leituras só o que passou da marca e depois avance a marca. Ela vai rodar muitas vezes.</span></li>
+        <li><span data-pt="A rodada das 10:00 deixou a marca em 09:58. A próxima, às 11:00, pede atualizado_em &gt; 09:58. Marque as leituras que NUNCA vão entrar no Bronze." data-en="The 10:00 run left the mark at 09:58. The next one, at 11:00, asks for atualizado_em &gt; 09:58. Mark the readings that will NEVER enter Bronze.">A rodada das 10:00 deixou a marca em 09:58. A próxima, às 11:00, pede atualizado_em &gt; 09:58. Marque as leituras que NUNCA vão entrar no Bronze.</span></li>
+        <li><span data-pt="A origem recebe 12.000 linhas por hora, por igual. A carga roda de hora em hora e relê 3 horas antes da marca. Quantas linhas ela lê por rodada?" data-en="The source receives 12,000 rows per hour, evenly. The load runs hourly and rereads 3 hours before the mark. How many rows does it read per run?">A origem recebe 12.000 linhas por hora, por igual. A carga roda de hora em hora e relê 3 horas antes da marca. Quantas linhas ela lê por rodada?</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Construa a carga que vai para produção: relê 2 horas antes da marca, não repete linha, a marca nunca volta e uma queda no meio não deixa nada pela metade." data-en="Build the load that goes to production: it rereads 2 hours before the mark, never repeats a row, the mark never goes back and a crash halfway leaves nothing half done.">Construa a carga que vai para produção: relê 2 horas antes da marca, não repete linha, a marca nunca volta e uma queda no meio não deixa nada pela metade.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <span></span>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../modelagem-dimensional-grao-fato-dimensao/"><span data-pt="Uma linha é o quê?" data-en="What is one row?">Uma linha é o quê?</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

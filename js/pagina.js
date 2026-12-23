@@ -162,6 +162,11 @@
       return '<article class="cartao-missao revelar"><p class="sobretitulo">' + esc(t("missaoReferencia")) + " " + (i + 1) + "</p><h3>" + esc(tx(m.nome)) + "</h3><p>" + esc(tx(m.texto)) + "</p></article>";
     }).join("");
     $("#projeto-final").textContent = tx(E.projetoFinal);
+    $("#av-estacoes").innerHTML = E.avancado.map(function (e) {
+      return '<li class="av-estacao revelar"><img src="' + A.PASTA + e.arte + '.webp" alt="" width="680" height="458" loading="lazy"><div><h3>' + esc(tx(e.nome)) + "</h3><p>" + esc(tx(e.tema)) + "</p><ul>" + e.missoes.map(function (m) {
+        return "<li><b>" + esc(tx(m.titulo)) + "</b> " + esc(tx(m.resumo)) + " <small>" + esc(m.mundo > 10 ? t("avAbreProjeto") : t("avAbre") + " " + (m.mundo < 10 ? "0" : "") + m.mundo) + ".</small></li>";
+      }).join("") + "</ul></div></li>";
+    }).join("");
     $("#personagens").innerHTML = E.personagens.map(function (p) {
       return '<article class="personagem revelar personagem-' + p.id + '">' + A.retrato(p.id) + "<h3>" + esc(p.nome) + "</h3><p>" + esc(tx(p.papel)) + "</p></article>";
     }).join("");

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Airflow na prática: ler, consertar e escrever um DAG (avançado) · Beaver.flow</title>
+<meta name="description" content="Ler, consertar e escrever um DAG do Airflow em Python, com data, tentativas e uma porta de qualidade.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/airflow-dag-python-na-pratica/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Airflow na prática: ler, consertar e escrever um DAG (avançado) · Beaver.flow">
+<meta property="og:description" content="Ler, consertar e escrever um DAG do Airflow em Python, com data, tentativas e uma porta de qualidade.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/airflow-dag-python-na-pratica/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Airflow na prática: ler, consertar e escrever um DAG (avançado)",
+  "description": "Ler, consertar e escrever um DAG do Airflow em Python, com data, tentativas e uma porta de qualidade.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/airflow-dag-python-na-pratica/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-torre.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Torre do Sino" data-en="Advanced level · Bell Tower">Nível avançado · Torre do Sino</span></p>
+      <h1 data-pt="Airflow na prática: ler, consertar e escrever um DAG (avançado)" data-en="Airflow in practice: read, fix and write a DAG (advanced)">Airflow na prática: ler, consertar e escrever um DAG (avançado)</h1>
+      <p class="lead" data-pt="Ler, consertar e escrever um DAG do Airflow em Python, com data, tentativas e uma porta de qualidade." data-en="Read, fix and write an Airflow DAG in Python, with dates, retries and a quality gate.">Ler, consertar e escrever um DAG do Airflow em Python, com data, tentativas e uma porta de qualidade.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/dag-em-codigo"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 06 · Schedule. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 06 · Schedule. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 06 · Schedule. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="O mapa vira código" data-en="The map becomes code">O mapa vira código</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Um arquivo que descreve, e não executa" data-en="A file that describes, and does not run">Um arquivo que descreve, e não executa</h2>
+        <p data-pt="O arquivo do DAG é lido pelo Airflow muitas vezes por hora, só para saber quais tarefas existem e quem depende de quem. O SQL só roda quando chega a vez da tarefa. A seta a &gt;&gt; b quer dizer &quot;b espera a terminar bem&quot;." data-en="The DAG file is read by Airflow many times an hour, only to learn which tasks exist and who depends on whom. The SQL runs only when the task&#39;s turn comes. The arrow a &gt;&gt; b means &quot;b waits for a to finish well&quot;.">O arquivo do DAG é lido pelo Airflow muitas vezes por hora, só para saber quais tarefas existem e quem depende de quem. O SQL só roda quando chega a vez da tarefa. A seta a &gt;&gt; b quer dizer &quot;b espera a terminar bem&quot;.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="with DAG(
+    dag_id=&quot;visitas&quot;,
+    schedule=&quot;0 6 * * *&quot;,             # todo dia, às 6h
+    start_date=datetime(2026, 3, 1),  # fixa: nunca datetime.now()
+    catchup=False,                    # não cria as rodadas passadas ao ligar
+    default_args={&quot;retries&quot;: 2, &quot;retry_delay&quot;: timedelta(minutes=5)},
+) as dag:
+    contar = SQLExecuteQueryOperator(
+        task_id=&quot;contar&quot;,
+        sql=&quot;&quot;&quot;
+            DELETE FROM visitas_dia WHERE data = &#39;{{ ds }}&#39;;
+            INSERT INTO visitas_dia
+            SELECT data, COUNT(*) FROM visitas WHERE data = &#39;{{ ds }}&#39; GROUP BY data
+        &quot;&quot;&quot;,
+    )" data-en="with DAG(
+    dag_id=&quot;visitas&quot;,
+    schedule=&quot;0 6 * * *&quot;,             # todo dia, às 6h
+    start_date=datetime(2026, 3, 1),  # fixa: nunca datetime.now()
+    catchup=False,                    # não cria as rodadas passadas ao ligar
+    default_args={&quot;retries&quot;: 2, &quot;retry_delay&quot;: timedelta(minutes=5)},
+) as dag:
+    contar = SQLExecuteQueryOperator(
+        task_id=&quot;contar&quot;,
+        sql=&quot;&quot;&quot;
+            DELETE FROM visitas_dia WHERE data = &#39;{{ ds }}&#39;;
+            INSERT INTO visitas_dia
+            SELECT data, COUNT(*) FROM visitas WHERE data = &#39;{{ ds }}&#39; GROUP BY data
+        &quot;&quot;&quot;,
+    )">with DAG(
+    dag_id=&quot;visitas&quot;,
+    schedule=&quot;0 6 * * *&quot;,             # todo dia, às 6h
+    start_date=datetime(2026, 3, 1),  # fixa: nunca datetime.now()
+    catchup=False,                    # não cria as rodadas passadas ao ligar
+    default_args={&quot;retries&quot;: 2, &quot;retry_delay&quot;: timedelta(minutes=5)},
+) as dag:
+    contar = SQLExecuteQueryOperator(
+        task_id=&quot;contar&quot;,
+        sql=&quot;&quot;&quot;
+            DELETE FROM visitas_dia WHERE data = &#39;{{ ds }}&#39;;
+            INSERT INTO visitas_dia
+            SELECT data, COUNT(*) FROM visitas WHERE data = &#39;{{ ds }}&#39; GROUP BY data
+        &quot;&quot;&quot;,
+    )</code></pre>
+        <p data-pt="{{ ds }} é trocado pela data da rodada na hora de executar. Por isso, ao refazer o dia 1º no dia 20, a tarefa recebe 2026-03-01. No Airflow 3, um agendamento cron como esse usa a data em que a rodada dispara; no Airflow 2, o mesmo cron recebia a data do dia anterior. Ao trabalhar num DAG antigo, confira a versão antes de mexer na data." data-en="{{ ds }} is replaced with the run date at execution time. So when you redo the 1st on the 20th, the task receives 2026-03-01. In Airflow 3 a cron schedule like this uses the date on which the run fires; in Airflow 2 the same cron received the previous day&#39;s date. When working on an old DAG, check the version before touching dates.">{{ ds }} é trocado pela data da rodada na hora de executar. Por isso, ao refazer o dia 1º no dia 20, a tarefa recebe 2026-03-01. No Airflow 3, um agendamento cron como esse usa a data em que a rodada dispara; no Airflow 2, o mesmo cron recebia a data do dia anterior. Ao trabalhar num DAG antigo, confira a versão antes de mexer na data.</p>
+        <p data-pt="Duas tarefas sem seta entre elas podem rodar em qualquer ordem, ou juntas. Às vezes a ordem dá certo por sorte. É daí que vem o &quot;às vezes o painel vem zerado&quot;." data-en="Two tasks with no arrow between them may run in any order, or together. Sometimes the order works out by luck. That is where &quot;sometimes the dashboard comes out empty&quot; comes from.">Duas tarefas sem seta entre elas podem rodar em qualquer ordem, ou juntas. Às vezes a ordem dá certo por sorte. É daí que vem o &quot;às vezes o painel vem zerado&quot;.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Leia o DAG e ponha as tarefas na ordem em que elas rodam." data-en="Read the DAG and put the tasks in the order they run.">Leia o DAG e ponha as tarefas na ordem em que elas rodam.</span></li>
+        <li><span data-pt="O bilhete falava deste DAG. Às vezes o painel sai vazio, às vezes sai com o Gold de ontem. O SQL está certo. Conserte as dependências." data-en="The note was about this DAG. Sometimes the dashboard comes out empty, sometimes with yesterday&#39;s Gold. The SQL is right. Fix the dependencies.">O bilhete falava deste DAG. Às vezes o painel sai vazio, às vezes sai com o Gold de ontem. O SQL está certo. Conserte as dependências.</span></li>
+        <li><span data-pt="Este DAG tem três doenças: só sabe fazer hoje, soma em dobro (ou quebra) se repetir e desiste no primeiro soluço da rede. Cure as três. A equipe quer aguentar duas falhas seguidas." data-en="This DAG has three illnesses: it only knows today, it doubles (or breaks) when repeated and it gives up at the first network hiccup. Cure all three. The team wants it to survive two failures in a row.">Este DAG tem três doenças: só sabe fazer hoje, soma em dobro (ou quebra) se repetir e desiste no primeiro soluço da rede. Cure as três. A equipe quer aguentar duas falhas seguidas.</span></li>
+        <li><span data-pt="A última tarefa do DAG é &quot;limpar&quot;, com trigger_rule=&quot;all_done&quot;, para apagar os rascunhos mesmo se algo falhar. Ontem o gold falhou e ninguém foi avisado. Por quê?" data-en="The last task in the DAG is &quot;limpar&quot; (clean up), with trigger_rule=&quot;all_done&quot;, so drafts are deleted even if something fails. Yesterday gold failed and nobody was told. Why?">A última tarefa do DAG é &quot;limpar&quot;, com trigger_rule=&quot;all_done&quot;, para apagar os rascunhos mesmo se algo falhar. Ontem o gold falhou e ninguém foi avisado. Por quê?</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Escreva o DAG inteiro: silver, uma conferência, gold e painel. Se o dia não tiver linha ou tiver litros negativo, o Gold e o painel não mudam. Uma falha de rede por tarefa é tolerada. Ele será ligado no dia 4 e precisa fazer desde 1º de março." data-en="Write the whole DAG: silver, a check, gold and painel. If the day has no rows or has negative litros, Gold and the dashboard do not change. One network failure per task is tolerated. It will be switched on on day 4 and must cover everything since 1 March.">Escreva o DAG inteiro: silver, uma conferência, gold e painel. Se o dia não tiver linha ou tiver litros negativo, o Gold e o painel não mudam. Uma falha de rede por tarefa é tolerada. Ele será ligado no dia 4 e precisa fazer desde 1º de março.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../backfill-reprocessamento-idempotente/">← <span data-pt="Refazer três dias" data-en="Redo three days">Refazer três dias</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../streaming-janelas-watermark-dados-atrasados/"><span data-pt="Quando a janela fecha" data-en="When the window closes">Quando a janela fecha</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

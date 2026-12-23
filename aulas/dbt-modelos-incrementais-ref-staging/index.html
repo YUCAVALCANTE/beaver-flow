@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>dbt na prática: ref, staging e modelos incrementais (avançado) · Beaver.flow</title>
+<meta name="description" content="ref, source, camada de staging e modelos incrementais no estilo do dbt, rodando de verdade.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/dbt-modelos-incrementais-ref-staging/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="dbt na prática: ref, staging e modelos incrementais (avançado) · Beaver.flow">
+<meta property="og:description" content="ref, source, camada de staging e modelos incrementais no estilo do dbt, rodando de verdade.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/dbt-modelos-incrementais-ref-staging/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "dbt na prática: ref, staging e modelos incrementais (avançado)",
+  "description": "ref, source, camada de staging e modelos incrementais no estilo do dbt, rodando de verdade.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/dbt-modelos-incrementais-ref-staging/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-oficina.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Oficina de Modelos" data-en="Advanced level · Model Workshop">Nível avançado · Oficina de Modelos</span></p>
+      <h1 data-pt="dbt na prática: ref, staging e modelos incrementais (avançado)" data-en="dbt in practice: ref, staging and incremental models (advanced)">dbt na prática: ref, staging e modelos incrementais (avançado)</h1>
+      <p class="lead" data-pt="ref, source, camada de staging e modelos incrementais no estilo do dbt, rodando de verdade." data-en="ref, source, a staging layer and incremental models in dbt style, really running.">ref, source, camada de staging e modelos incrementais no estilo do dbt, rodando de verdade.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/modelos-dbt"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 09 · Trace. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 09 · Trace. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 09 · Trace. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Modelos que se conhecem" data-en="Models that know each other">Modelos que se conhecem</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Escreva o SELECT; a ferramenta cuida do resto" data-en="Write the SELECT; the tool does the rest">Escreva o SELECT; a ferramenta cuida do resto</h2>
+        <p data-pt="No dbt, um modelo é um arquivo com um SELECT. O nome do arquivo vira o nome da tabela. Em vez de escrever o nome de outra tabela, você escreve ref(&#39;nome&#39;) para um modelo e source(&#39;origem&#39;, &#39;tabela&#39;) para um dado que veio de fora. É lendo esses ref que o dbt descobre a ordem e desenha a linhagem." data-en="In dbt, a model is a file with a SELECT. The file name becomes the table name. Instead of writing another table&#39;s name, you write ref(&#39;name&#39;) for a model and source(&#39;origin&#39;, &#39;table&#39;) for data from outside. By reading those refs dbt works out the order and draws the lineage.">No dbt, um modelo é um arquivo com um SELECT. O nome do arquivo vira o nome da tabela. Em vez de escrever o nome de outra tabela, você escreve ref(&#39;nome&#39;) para um modelo e source(&#39;origem&#39;, &#39;tabela&#39;) para um dado que veio de fora. É lendo esses ref que o dbt descobre a ordem e desenha a linhagem.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="-- visitas_por_dia.sql
+{{ config(materialized=&#39;table&#39;) }}
+
+SELECT data, COUNT(*) AS visitas
+FROM {{ ref(&#39;stg_visitas&#39;) }}
+GROUP BY data" data-en="-- visitas_por_dia.sql
+{{ config(materialized=&#39;table&#39;) }}
+
+SELECT data, COUNT(*) AS visitas
+FROM {{ ref(&#39;stg_visitas&#39;) }}
+GROUP BY data">-- visitas_por_dia.sql
+{{ config(materialized=&#39;table&#39;) }}
+
+SELECT data, COUNT(*) AS visitas
+FROM {{ ref(&#39;stg_visitas&#39;) }}
+GROUP BY data</code></pre>
+        <p data-pt="materialized diz como guardar. view: nada é guardado, a consulta roda a cada leitura. table: refaz a tabela inteira a cada rodada. incremental: na primeira vez cria tudo e, nas seguintes, só processa o que o seu filtro deixar passar." data-en="materialized says how to store. view: nothing is stored, the query runs on every read. table: rebuilds the whole table on each run. incremental: creates everything the first time and afterwards processes only what your filter lets through.">materialized diz como guardar. view: nada é guardado, a consulta roda a cada leitura. table: refaz a tabela inteira a cada rodada. incremental: na primeira vez cria tudo e, nas seguintes, só processa o que o seu filtro deixar passar.</p>
+        <p data-pt="As camadas do dbt conversam com Bronze, Silver e Gold. Um modelo de staging por tabela de origem: ali se renomeia, converte o tipo e tira repetição, e mais ninguém lê a origem direto. Daí para a frente, todo mundo parte do mesmo dado limpo." data-en="dbt layers match Bronze, Silver and Gold. One staging model per source table: there you rename, cast and deduplicate, and nobody else reads the source directly. From there on, everyone starts from the same clean data.">As camadas do dbt conversam com Bronze, Silver e Gold. Um modelo de staging por tabela de origem: ali se renomeia, converte o tipo e tira repetição, e mais ninguém lê a origem direto. Daí para a frente, todo mundo parte do mesmo dado limpo.</p>
+      </section>
+      <section class="aula-ideia">
+        <h2 data-pt="Incremental: a tabela que se lembra" data-en="Incremental: the table that remembers">Incremental: a tabela que se lembra</h2>
+        <p data-pt="Num modelo incremental, o bloco is_incremental() só entra na consulta quando a tabela já existe e ninguém pediu para refazer tudo. Dentro dele, {{ this }} é a própria tabela, como a última rodada a deixou." data-en="In an incremental model, the is_incremental() block only joins the query when the table already exists and nobody asked for a full rebuild. Inside it, {{ this }} is the table itself, as the last run left it.">Num modelo incremental, o bloco is_incremental() só entra na consulta quando a tabela já existe e ninguém pediu para refazer tudo. Dentro dele, {{ this }} é a própria tabela, como a última rodada a deixou.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 4" data-aria-pt="Exemplo de código 4" data-aria-en="Code example 4"><code data-pt="{{ config(materialized=&#39;incremental&#39;, unique_key=&#39;id_visita&#39;) }}
+
+SELECT id_visita, pagina, data
+FROM {{ ref(&#39;stg_visitas&#39;) }}
+{% if is_incremental() %}
+WHERE data &gt;= (SELECT MAX(data) FROM {{ this }})
+{% endif %}" data-en="{{ config(materialized=&#39;incremental&#39;, unique_key=&#39;id_visita&#39;) }}
+
+SELECT id_visita, pagina, data
+FROM {{ ref(&#39;stg_visitas&#39;) }}
+{% if is_incremental() %}
+WHERE data &gt;= (SELECT MAX(data) FROM {{ this }})
+{% endif %}">{{ config(materialized=&#39;incremental&#39;, unique_key=&#39;id_visita&#39;) }}
+
+SELECT id_visita, pagina, data
+FROM {{ ref(&#39;stg_visitas&#39;) }}
+{% if is_incremental() %}
+WHERE data &gt;= (SELECT MAX(data) FROM {{ this }})
+{% endif %}</code></pre>
+        <p data-pt="unique_key diz o que fazer com linha que já existe: substituir. Sem ela, o dbt só acrescenta. Se a mesma chave vier duas vezes no lote novo, muitos bancos param com erro." data-en="unique_key says what to do with a row that already exists: replace it. Without it, dbt only appends. If the same key comes twice in the new batch, many databases stop with an error.">unique_key diz o que fazer com linha que já existe: substituir. Sem ela, o dbt só acrescenta. Se a mesma chave vier duas vezes no lote novo, muitos bancos param com erro.</p>
+        <p data-pt="dbt run --full-refresh ignora a memória e refaz do zero. É a saída quando a regra muda, e também a prova final de um modelo incremental: rodando aos poucos ou de uma vez, o resultado deveria ser o mesmo." data-en="dbt run --full-refresh ignores the memory and rebuilds from scratch. It is the way out when the rule changes, and also the ultimate test of an incremental model: running bit by bit or all at once, the result should be the same.">dbt run --full-refresh ignora a memória e refaz do zero. É a saída quando a regra muda, e também a prova final de um modelo incremental: rodando aos poucos ou de uma vez, o resultado deveria ser o mesmo.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Leia os quatro modelos e ponha na ordem em que o dbt precisa construir." data-en="Read the four models and put them in the order dbt must build them.">Leia os quatro modelos e ponha na ordem em que o dbt precisa construir.</span></li>
+        <li><span data-pt="Este projeto funciona na máquina de quem fez e quebra numa base nova. Os dois modelos escrevem nomes de tabela direto. Conserte para o dbt enxergar as dependências." data-en="This project works on its author&#39;s machine and breaks on a fresh database. Both models write table names directly. Fix them so dbt can see the dependencies.">Este projeto funciona na máquina de quem fez e quebra numa base nova. Os dois modelos escrevem nomes de tabela direto. Conserte para o dbt enxergar as dependências.</span></li>
+        <li><span data-pt="Escreva stg_leituras a partir de source(&#39;bronze&#39;, &#39;leituras&#39;). Colunas: id_leitura, id_casa, litros (inteiro), data (só o dia de medido_em) e recebido_em. Uma linha por leitura: vale a recebida por último. Leitura sem casa fica de fora." data-en="Write stg_leituras from source(&#39;bronze&#39;, &#39;leituras&#39;). Columns: id_leitura, id_casa, litros (integer), data (only the day of medido_em) and recebido_em. One row per reading: the last received wins. Readings with no house stay out.">Escreva stg_leituras a partir de source(&#39;bronze&#39;, &#39;leituras&#39;). Colunas: id_leitura, id_casa, litros (inteiro), data (só o dia de medido_em) e recebido_em. Uma linha por leitura: vale a recebida por último. Leitura sem casa fica de fora.</span></li>
+        <li><span data-pt="Torne fato_leituras incremental, com uma linha por id_leitura. Cada rodada relê os últimos 3 dias (a partir da maior data já gravada, menos 3 dias), para pegar atrasos e correções." data-en="Make fato_leituras incremental, with one row per id_leitura. Each run rereads the last 3 days (from the highest date already stored, minus 3 days), to catch late rows and corrections.">Torne fato_leituras incremental, com uma linha por id_leitura. Cada rodada relê os últimos 3 dias (a partir da maior data já gravada, menos 3 dias), para pegar atrasos e correções.</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Escreva consumo_diario incremental: data, bairro, litros e ultimo_recebido (o maior recebido_em do grupo). A cada rodada, refaça inteiros só os dias que receberam leitura nova desde o maior ultimo_recebido gravado. Bairro vem de stg_casas; casa sem cadastro fica em &#39;SEM CADASTRO&#39;." data-en="Write an incremental consumo_diario: data, bairro, litros and ultimo_recebido (the highest recebido_em of the group). On each run, rebuild in full only the days that got new readings since the highest stored ultimo_recebido. Bairro comes from stg_casas; unregistered houses go to &#39;SEM CADASTRO&#39;.">Escreva consumo_diario incremental: data, bairro, litros e ultimo_recebido (o maior recebido_em do grupo). A cada rodada, refaça inteiros só os dias que receberam leitura nova desde o maior ultimo_recebido gravado. Bairro vem de stg_casas; casa sem cadastro fica em &#39;SEM CADASTRO&#39;.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../data-skew-shuffle-salting-spark/">← <span data-pt="A chave que pesa demais" data-en="The key that weighs too much">A chave que pesa demais</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../parquet-particionamento-custo-de-consulta/"><span data-pt="Quanto custa esta pergunta" data-en="What does this question cost">Quanto custa esta pergunta</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

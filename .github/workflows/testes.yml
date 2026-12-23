@@ -1,7 +1,7 @@
 name: Testes
 
 # Roda a cada envio e a cada pull request. Confere a sintaxe do JavaScript, o conteúdo das 21 missões
-# (cada gabarito roda no simulador), as páginas de aula geradas, a ementa, e joga o jogo inteiro no Chromium.
+# (cada gabarito roda no simulador) e das 14 avançadas (cada solução roda no SQLite), as páginas de aula geradas, a ementa, e joga o jogo inteiro no Chromium.
 on:
   push:
   pull_request:
@@ -20,9 +20,11 @@ jobs:
       - name: Respostas sem padrão (posição e tamanho das alternativas)
         run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
-        run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.cjs testes/*.mjs ferramentas/*.js ferramentas/*.mjs; do node --check "$f"; done
+        run: for f in js/*.js js/jogo/*.js conteudo/avancado/*.js testes/*.js testes/*.cjs testes/*.mjs ferramentas/*.js ferramentas/*.mjs; do node --check "$f"; done
       - name: Conteúdo das missões
         run: node testes/conteudo.test.mjs
+      - name: Nível avançado (soluções, erros típicos e progresso à parte)
+        run: node testes/avancado.test.mjs
       - name: Páginas de aula em dia
         run: node ferramentas/gerar_paginas.mjs --verificar
       - name: Ementa e textos
@@ -39,6 +41,7 @@ jobs:
           sleep 1
           node testes/e2e.js http://localhost:8765/ementa/
           node testes/jogo.cjs http://localhost:8765/
+          node testes/avancado.cjs http://localhost:8765/
 
   acessibilidade:
     # Abre todas as telas do jogo, a ementa e as aulas no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
