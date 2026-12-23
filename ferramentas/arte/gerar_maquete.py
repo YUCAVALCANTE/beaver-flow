@@ -45,7 +45,13 @@ def estacao(nome):  # estações do nível avançado, na mesma moldura das ilhas
 
 
 def panorama():
-    limpa(21); represa.panorama(); sol(d=(.45, .7, -.8)); area(0, -14, 9, 700, 12, '#FFF3DE'); camera((0, 0, 1.62), 30); grava('represa', 2200, 860, 40, 80)
+    limpa(21); represa.panorama(); sol(d=(.45, .7, -.8)); area(0, -14, 9, 700, 12, '#FFF3DE'); camera((0, 0, 1.62), 30); grava('represa', 2200, 860, 40, 80); fechar_vaos()
+
+
+def fechar_vaos():
+    """abaixo da passarela nada é céu: a fresta ao lado das quedas vira madeira na sombra"""
+    f = os.path.join(SAIDA, 'represa.webp'); im = Image.open(f).convert('RGBA'); y = int(im.height * .44)
+    baixo = im.crop((0, y, im.width, im.height)); fundo = Image.new('RGBA', baixo.size, '#4A3220'); fundo.alpha_composite(baixo); im.paste(fundo, (0, y)); im.save(f, quality=84, method=6)
 
 
 def estudio(alvo, larg, elev=12): sol(3.4, d=(.5, .6, -.8)); area(-5, -6, 5, 420, 4, '#FFF3DE', (0, 0, 1)); area(5, 2, 5, 300, 3, '#CFE6FF', (0, 0, 1)); camera(alvo, larg, elev=elev)
