@@ -15,6 +15,12 @@ const dias = (linhas) => `DELETE FROM volume_diario; INSERT INTO volume_diario V
 const NORMAL = [['2026-02-02', 1000], ['2026-02-09', 1040], ['2026-02-16', 980], ['2026-02-23', 1020], ['2026-02-01', 200], ['2026-02-08', 210], ['2026-02-15', 190], ['2026-02-22', 205]];
 const SEG = { ds: '2026-03-02' }, DOM = { ds: '2026-03-01' };
 
+const ESQ_CAL = `CREATE TABLE dias (data TEXT PRIMARY KEY, linhas INTEGER, esperado INTEGER, defeito INTEGER);
+CREATE TABLE limites (tolerancia INTEGER PRIMARY KEY);
+INSERT INTO limites VALUES (5), (10), (20), (40);
+INSERT INTO dias VALUES ('2026-03-02',1000,1000,0), ('2026-03-03',930,1000,0), ('2026-03-04',880,1000,0), ('2026-03-05',700,1000,1),
+ ('2026-03-06',1060,1000,0), ('2026-03-07',2000,1000,1), ('2026-03-08',150,200,0), ('2026-03-09',850,1000,1);`;
+
 export default {
   id: 'testes-que-pegam', mundo: 5, estacao: 'oficina', quem: 'brook',
   titulo: t('Testes que pegam', 'Tests that catch'),
@@ -90,6 +96,27 @@ WHERE b.n <> COALESCE(s.n, 0) + COALESCE(q.n, 0);` }],
       tabela: { colunas: ['data', 'linhas'], linhas: [['2026-03-02', 1000], ['2026-03-03', 980], ['2026-03-04', 1020], ['2026-03-05', 1010], ['2026-03-06', 990]] },
       resposta: 957.6, tolerancia: 1, fb: t('Média 1.000. Os quadrados das distâncias somam 0 + 400 + 400 + 100 + 100 = 1.000; dividido por 5 dá 200, e a raiz é 14,14. O limite fica em 1.000 − 42,4 = 957,6. Um dia com 950 linhas já dispara, e talvez ele fosse normal: com dados muito regulares, o limite fica apertado demais.', 'Mean 1,000. The squared distances add up to 0 + 400 + 400 + 100 + 100 = 1,000; divided by 5 is 200, and the root is 14.14. The limit is 1,000 − 42.4 = 957.6. A day with 950 rows already fires, and it may well be normal: with very regular data the limit gets too tight.'),
       dicas: [t('Média primeiro. Depois, a distância de cada dia até ela, ao quadrado.', 'Mean first. Then the distance of each day from it, squared.'), t('Some os quadrados, divida por 5 e tire a raiz. Esse é o desvio.', 'Add the squares, divide by 5 and take the square root. That is the deviation.'), t('Desvio 14,14; limite perto de 957,6.', 'Deviation 14.14; limit close to 957.6.')] },
+    { tipo: 'sql', modo: 'consulta', quem: 'beaver', pergunta: t('Calibre o alarme com o passado. dias traz o volume, o esperado e se houve defeito de verdade (1). O alarme toca quando a distância até o esperado passa de tolerancia por cento. Para cada tolerância de limites, conte falsos (tocou sem defeito) e perdidos (defeito sem tocar). Colunas: tolerancia, falsos, perdidos.', 'Calibrate the alarm with the past. dias holds the volume, the expected value and whether there was a real defect (1). The alarm fires when the distance from the expected value exceeds tolerancia per cent. For each tolerance in limites, count falsos (fired with no defect) and perdidos (defect with no alarm). Columns: tolerancia, falsos, perdidos.'),
+      esquema: ESQ_CAL, arquivos: [{ nome: 'calibrar.sql', inicial: `SELECT l.tolerancia, COUNT(*) AS falsos, 0 AS perdidos
+FROM limites l
+JOIN dias d ON d.linhas < d.esperado * (1 - l.tolerancia / 100)
+GROUP BY l.tolerancia;`, solucao: `WITH julgado AS (
+  SELECT l.tolerancia, d.defeito,
+         100 * abs(d.linhas - d.esperado) > l.tolerancia * d.esperado AS tocou
+  FROM limites l CROSS JOIN dias d
+)
+SELECT tolerancia,
+       SUM(CASE WHEN tocou = 1 AND defeito = 0 THEN 1 ELSE 0 END) AS falsos,
+       SUM(CASE WHEN tocou = 0 AND defeito = 1 THEN 1 ELSE 0 END) AS perdidos
+FROM julgado
+GROUP BY tolerancia;` }],
+      provas: [
+        { nome: t('Oito dias conhecidos', 'Eight known days'), roteiro: [roda()], falha: t('Com 5% são 4 falsos e 0 perdidos; com 40%, 0 falsos e 2 perdidos. O dia 7 veio em dobro: distância conta para os dois lados. E 5 / 100, com inteiros, dá 0.', 'At 5% there are 4 falsos and 0 perdidos; at 40%, 0 falsos and 2 perdidos. Day 7 came in double: distance counts both ways. And 5 / 100, with integers, is 0.') },
+        { nome: t('Bem em cima do limite', 'Right on the limit'), roteiro: ["INSERT INTO dias VALUES ('2026-03-10',1100,1000,0), ('2026-03-11',600,1000,1)", roda()], falha: t('O dia 10 está a exatos 10% e o dia 11 a exatos 40%. O combinado é tocar quando passa do limite, e não quando encosta nele.', 'Day 10 is at exactly 10% and day 11 at exactly 40%. The agreement is to fire when the limit is exceeded, not when it is touched.') },
+        { nome: t('História sem defeito', 'A history with no defects'), roteiro: ["DELETE FROM dias WHERE defeito = 1; DELETE FROM dias WHERE data = '2026-03-08'", roda()], falha: t('Sem defeito na história, perdidos é 0 em todas, e as tolerâncias que nunca tocam continuam na resposta, com 0 e 0. É justo o que se quer ver ao escolher.', 'With no defects in the history, perdidos is 0 for all, and the tolerances that never fire stay in the answer, with 0 and 0. That is exactly what you want to see when choosing.') },
+      ],
+      fb: t('Com 10% nada escapa e há 2 falsos em oito dias; com 20% sobra 1 falso e 1 defeito passa. Nenhum limite zera os dois, então a escolha depende do preço de cada erro. Repare que um dos falsos é o domingo, com volume baixo: melhorar o esperado ajuda mais do que afrouxar o limite. É o que você vai construir no fim desta missão.', 'At 10% nothing escapes and there are 2 falsos in eight days; at 20% 1 false alarm remains and 1 defect gets through. No limit brings both to zero, so the choice depends on the price of each error. Notice that one of the false alarms is the Sunday, with its low volume: improving the expected value helps more than loosening the limit. That is what you will build at the end of this mission.'),
+      dicas: [t('Primeiro julgue cada dia com cada tolerância: tocou ou não? Só depois conte, por tolerância, as duas formas de errar.', 'First judge each day with each tolerance: did it fire or not? Only then count, per tolerance, the two ways of being wrong.'), t('limites CROSS JOIN dias, com 100 * abs(linhas - esperado) > tolerancia * esperado. Depois SUM(CASE ...) duas vezes, sem WHERE, para nenhuma tolerância sumir.', 'limites CROSS JOIN dias, with 100 * abs(linhas - esperado) > tolerancia * esperado. Then SUM(CASE ...) twice, with no WHERE, so no tolerance disappears.')] },
     { tipo: 'escolha', quem: 'brook', pergunta: t('Quatro testes falharam às 5h da manhã, antes de publicar o painel das 7h. Qual deles deve parar a publicação?', 'Four tests failed at 5 am, before publishing the 7 am dashboard. Which one should stop the publication?'),
       opcoes: [
         { texto: t('Três leituras sem telefone de contato, campo que o painel não usa', 'Three readings with no contact phone, a field the dashboard does not use'), ok: false, fb: t('Vale um aviso para quem cuida do cadastro. O painel não usa esse campo, e parar por ele custa mais do que ajuda.', 'It deserves a notice to whoever maintains the list. The dashboard does not use that field, and stopping for it costs more than it helps.') },

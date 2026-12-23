@@ -49,7 +49,7 @@ const ERROS = [
   ['so-o-que-mudou', 7, 'carga.sql', "> (SELECT datetime(marca, '-2 hours') FROM controle WHERE tabela = 'leituras')", "> '1900-01-01'", 'Sem varrer a origem inteira'],
   ['so-o-que-mudou', 7, 'carga.sql', ['BEGIN;', 'COMMIT;'], '', 'Queda em cada comando'],
   // grão
-  ['uma-linha-e-o-que', 3, 'consumo_e_valor.sql', '*', 'SELECT c.bairro, SUM(l.litros) AS litros, SUM(b.valor) AS valor FROM casas c JOIN leituras l ON l.id_casa = c.id_casa JOIN contas b ON b.id_casa = c.id_casa GROUP BY c.bairro', 'Os três bairros de hoje'],
+  ['uma-linha-e-o-que', 3, 'consumo_e_valor.sql', '*', 'SELECT c.bairro, SUM(l.litros) AS litros, SUM(b.valor) AS valor FROM casas c JOIN leituras l ON l.id_casa = c.id_casa JOIN contas b ON b.id_casa = c.id_casa GROUP BY c.bairro', 'As casas de hoje'],
   ['uma-linha-e-o-que', 3, 'consumo_e_valor.sql', '*', 'SELECT c.bairro, SUM(l.litros) AS litros, SUM(DISTINCT b.valor) AS valor FROM casas c JOIN leituras l ON l.id_casa = c.id_casa JOIN contas b ON b.id_casa = c.id_casa GROUP BY c.bairro', 'Duas casas pagam o mesmo valor'],
   ['uma-linha-e-o-que', 4, 'estrela.sql', 'LEFT JOIN dim_casa', 'JOIN dim_casa', 'Casas sem cadastro'],
   ['uma-linha-e-o-que', 5, 'nivel_do_mes.sql', 'SUM(CASE WHEN n = 1 THEN nivel_m3 END)', 'SUM(nivel_m3)', 'Março e abril'],
@@ -64,12 +64,15 @@ const ERROS = [
   ['a-casa-mudou', 7, 'historico.sql', 'UPDATE dim_casas SET valido_ate = NULL WHERE valido_ate = :ds;', '', 'A mudança era engano'],
   ['a-casa-mudou', 7, 'historico.sql', ['BEGIN;', 'COMMIT;'], '', 'Queda em cada comando'],
   // testes de dados
+  ['testes-que-pegam', 5, 'calibrar.sql', 'abs(d.linhas - d.esperado)', '(d.esperado - d.linhas)', 'Oito dias conhecidos'],
+  ['testes-que-pegam', 5, 'calibrar.sql', '100 * abs(d.linhas - d.esperado) > l.tolerancia * d.esperado', '100 * abs(d.linhas - d.esperado) >= l.tolerancia * d.esperado', 'Bem em cima do limite'],
+  ['testes-que-pegam', 5, 'calibrar.sql', 'FROM julgado\n', 'FROM julgado WHERE tocou <> defeito\n', 'História sem defeito'],
   ['testes-que-pegam', 2, 'teste_leituras.sql', 'WHERE litros IS NULL OR litros < 0', 'WHERE NOT litros >= 0', 'Litros vazio'],
   ['testes-que-pegam', 2, 'teste_leituras.sql', '*', 'SELECT id_leitura FROM silver_leituras', 'Dado bom: silêncio'],
   ['testes-que-pegam', 3, 'conciliacao.sql', 'LEFT JOIN s', 'JOIN s', 'Lote inteiro sumiu'],
-  ['testes-que-pegam', 6, 'alarme_volume.sql', 'MAX(3 * historia.desvio, 0.1 * historia.media)', '3 * historia.desvio', 'História igualzinha'],
-  ['testes-que-pegam', 6, 'alarme_volume.sql', 'historia.n >= 3', 'historia.n >= 1', 'Pouca história'],
-  ['testes-que-pegam', 6, 'alarme_volume.sql', 'COALESCE((SELECT linhas FROM volume_diario WHERE data = :ds), 0)', '(SELECT linhas FROM volume_diario WHERE data = :ds)', 'Não chegou nada'],
+  ['testes-que-pegam', 7, 'alarme_volume.sql', 'MAX(3 * historia.desvio, 0.1 * historia.media)', '3 * historia.desvio', 'História igualzinha'],
+  ['testes-que-pegam', 7, 'alarme_volume.sql', 'historia.n >= 3', 'historia.n >= 1', 'Pouca história'],
+  ['testes-que-pegam', 7, 'alarme_volume.sql', 'COALESCE((SELECT linhas FROM volume_diario WHERE data = :ds), 0)', '(SELECT linhas FROM volume_diario WHERE data = :ds)', 'Não chegou nada'],
   // contrato
   ['fonte-mudou', 3, 'ler_eventos.sql', '*', "SELECT id_evento, COALESCE(json_extract(corpo, '$.casa'), json_extract(corpo, '$.id_casa')) AS id_casa, COALESCE(json_extract(corpo, '$.litros'), json_extract(corpo, '$.consumo_litros')) AS litros FROM bronze_eventos", 'Campo antigo com outro sentido'],
   ['fonte-mudou', 5, 'separar.sql', "WHEN COALESCE(json_type(corpo, '$.litros'), '') NOT IN ('integer', 'real') THEN 1", '', 'Litros em texto e litros ausente'],
@@ -104,14 +107,17 @@ const ERROS = [
   ['custo-da-consulta', 6, 'mais_caras.sql', 'gb DESC, consulta ROWS UNBOUNDED PRECEDING', 'gb DESC', 'Empate no tamanho'],
   ['custo-da-consulta', 7, 'compactar.sql', 'data < :ds', 'data <= :ds', 'Dia 3, olhando para trás'],
   // projeto
-  ['noite-da-cheia', 4, 'silver.sql', 'WHERE excluded.versao > silver_leituras.versao', '', 'Correção velha chega depois'],
-  ['noite-da-cheia', 4, 'silver.sql', 'DELETE FROM quarentena WHERE lote = :ds;', '', 'Lote com defeito'],
-  ['noite-da-cheia', 4, 'gold.sql', 'ON d.id_casa = l.id_casa AND l.data >= d.valido_de\n AND (l.data < d.valido_ate OR d.valido_ate IS NULL)', 'ON d.id_casa = l.id_casa AND d.valido_ate IS NULL', 'A casa mudou de bairro'],
-  ['noite-da-cheia', 4, 'casas.sql', 'UPDATE dim_casas SET valido_ate = NULL WHERE valido_ate = :ds;', '', 'A foto veio corrigida'],
-  ['noite-da-cheia', 4, 'gold.sql', /DELETE FROM gold_consumo WHERE data IN \([\s\S]*?\);/, 'DELETE FROM gold_consumo;', 'Duas noites calmas'],
-  ['noite-da-cheia', 4, 'silver.sql', "WHEN NOT json_valid(corpo) THEN 1", '', 'Lote com defeito'],
-  ['noite-da-cheia', 4, 'testes.sql', '*', "SELECT 'sempre' AS defeito", 'Testes calados com dado bom'],
-  ['noite-da-cheia', 4, 'testes.sql', '*', "SELECT 'nunca' AS defeito WHERE 1 = 0", 'Testes pegam o Gold adulterado'],
+  ['noite-da-cheia', 4, 'diagnostico.sql', '*', 'WITH e AS (SELECT data, SUM(litros) AS n FROM silver_leituras GROUP BY data), g AS (SELECT data, SUM(litros) AS n FROM gold_consumo GROUP BY data) SELECT e.data, NULL AS bairro, g.n AS no_gold, e.n AS esperado FROM e JOIN g ON g.data = e.data WHERE g.n <> e.n', 'O Gold daquela manhã'],
+  ['noite-da-cheia', 4, 'diagnostico.sql', 'WHERE data IN (SELECT data FROM silver_leituras)', '', 'O Gold daquela manhã'],
+  ['noite-da-cheia', 4, 'diagnostico.sql', "COALESCE(d.bairro, 'SEM CADASTRO')", 'd.bairro', 'O Gold daquela manhã'],
+  ['noite-da-cheia', 6, 'silver.sql', 'WHERE excluded.versao > silver_leituras.versao', '', 'Correção velha chega depois'],
+  ['noite-da-cheia', 6, 'silver.sql', 'DELETE FROM quarentena WHERE lote = :ds;', '', 'Lote com defeito'],
+  ['noite-da-cheia', 6, 'gold.sql', 'ON d.id_casa = l.id_casa AND l.data >= d.valido_de\n AND (l.data < d.valido_ate OR d.valido_ate IS NULL)', 'ON d.id_casa = l.id_casa AND d.valido_ate IS NULL', 'A casa mudou de bairro'],
+  ['noite-da-cheia', 6, 'casas.sql', 'UPDATE dim_casas SET valido_ate = NULL WHERE valido_ate = :ds;', '', 'A foto veio corrigida'],
+  ['noite-da-cheia', 6, 'gold.sql', /DELETE FROM gold_consumo WHERE data IN \([\s\S]*?\);/, 'DELETE FROM gold_consumo;', 'Duas noites calmas'],
+  ['noite-da-cheia', 6, 'silver.sql', "WHEN NOT json_valid(corpo) THEN 1", '', 'Lote com defeito'],
+  ['noite-da-cheia', 6, 'testes.sql', '*', "SELECT 'sempre' AS defeito", 'Testes calados com dado bom'],
+  ['noite-da-cheia', 6, 'testes.sql', '*', "SELECT 'nunca' AS defeito WHERE 1 = 0", 'Testes pegam o Gold adulterado'],
 ];
 let barrados = 0;
 for (const [id, i, arq, de, para, prova] of ERROS.filter(e => !so || e[0] === so)) {

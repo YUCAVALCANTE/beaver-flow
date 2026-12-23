@@ -16,7 +16,7 @@ export const AVANCADAS = [
   { id: 'a-casa-mudou', mundo: 4, estacao: 'oficina', passos: 8,
     titulo: t('A casa mudou de bairro', 'The house moved'),
     resumo: t('Histórico de dimensão tipo 2: fechar a versão antiga, abrir a nova e responder pelo que valia na época.', 'Type 2 dimension history: close the old version, open the new one and answer with what was true at the time.') },
-  { id: 'testes-que-pegam', mundo: 5, estacao: 'oficina', passos: 7,
+  { id: 'testes-que-pegam', mundo: 5, estacao: 'oficina', passos: 8,
     titulo: t('Testes que pegam', 'Tests that catch'),
     resumo: t('Testes de dados que acusam o defeito, calam quando está tudo bem e avisam se o volume estranhar.', 'Data tests that flag the defect, stay quiet when all is well and warn when the volume looks odd.') },
   { id: 'fonte-mudou', mundo: 5, estacao: 'comportas', passos: 7,
@@ -43,7 +43,7 @@ export const AVANCADAS = [
   { id: 'custo-da-consulta', mundo: 10, estacao: 'cais', passos: 8,
     titulo: t('Quanto custa esta pergunta', 'What does this question cost'),
     resumo: t('Formato colunar, poda de partições, arquivos pequenos e a conta no fim do mês.', 'Columnar formats, partition pruning, small files and the bill at the end of the month.') },
-  { id: 'noite-da-cheia', mundo: 11, estacao: 'represa', passos: 5, projeto: true,
+  { id: 'noite-da-cheia', mundo: 11, estacao: 'represa', passos: 7, projeto: true,
     titulo: t('Projeto: a noite da cheia', 'Project: the night of the flood'),
     resumo: t('Um pipeline inteiro, em quatro arquivos, conferido com lotes repetidos, atrasados, com defeito e com queda.', 'A whole pipeline, in four files, checked with repeated, late, defective batches and crashes.') },
 ];

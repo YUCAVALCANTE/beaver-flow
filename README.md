@@ -31,7 +31,7 @@ Cada missão segue o ciclo: receber uma necessidade de informação, inspecionar
 
 ## Nível avançado: a Grande Represa
 
-14 missões e 66 exercícios, 38 deles de código, em seis estações. O SQL roda no navegador (SQLite, com sql.js em um Web Worker) e é conferido pelo que deixa nas tabelas quando a carga se repete, o dado atrasa, a linha vem com defeito ou a rodada cai no meio. O texto escrito nunca é comparado com um gabarito.
+14 missões e 69 exercícios, 40 deles de código, em seis estações. O SQL roda no navegador (SQLite, com sql.js em um Web Worker) e é conferido pelo que deixa nas tabelas quando a carga se repete, o dado atrasa, a linha vem com defeito ou a rodada cai no meio. O texto escrito nunca é comparado com um gabarito.
 
 | Estação | Missões | Abre com |
 | --- | --- | --- |
