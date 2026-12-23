@@ -4,6 +4,7 @@ name: Testes
 # (cada gabarito roda no simulador), as páginas de aula geradas, a ementa, e joga o jogo inteiro no Chromium.
 on:
   push:
+    branches: [main]  # nas outras branches, os testes rodam no pull request
   pull_request:
 
 permissions:
