@@ -39,14 +39,23 @@ export function fala(quem, ...conteudo) {
     h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, papel(quem)), ...conteudo));
 }
 
+// O que é mais largo do que a tela rola para o lado, e a borda mostra que há mais: um esmaecido com uma seta
+export function rolo(el) {
+  const caixa = h('div', { class: 'rolo' }, el);
+  const ver = () => { const resta = el.scrollWidth - el.clientWidth - el.scrollLeft; caixa.classList.toggle('mais', resta > 4); caixa.classList.toggle('antes', el.scrollLeft > 4); };
+  for (const e of ['scroll', 'input']) el.addEventListener(e, ver, { passive: true });
+  new ResizeObserver(ver).observe(el);
+  return caixa;
+}
+
 // Tabela legível por leitor de tela; vazio aparece como "vazio"
 export function tabela(colunas, linhas, { legenda, marcar } = {}) {
   const cel = v => v == null || v === '' ? h('td', { class: 'nulo' }, L('vazio', 'empty')) : h('td', {}, String(v));
-  return h('div', { class: 'tabela-rolagem', tabindex: '0', role: 'region', 'aria-label': legenda || L('Tabela', 'Table') },
+  return rolo(h('div', { class: 'tabela-rolagem', tabindex: '0', role: 'region', 'aria-label': legenda || L('Tabela', 'Table') },
     h('table', { class: 'tabela' },
       legenda ? h('caption', { class: 'so-leitor' }, legenda) : null,
       h('thead', {}, h('tr', {}, colunas.map(c => h('th', { scope: 'col' }, c)))),
-      h('tbody', {}, linhas.map((l, i) => h('tr', { class: marcar?.(i) ? 'marcada' : null }, l.map(cel))))));
+      h('tbody', {}, linhas.map((l, i) => h('tr', { class: marcar?.(i) ? 'marcada' : null }, l.map(cel)))))));
 }
 export const tabelaDe = (regs, opts) => {
   const cols = []; regs.forEach(r => Object.keys(r).forEach(c => { if (!cols.includes(c)) cols.push(c); }));

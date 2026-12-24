@@ -2,7 +2,7 @@
 // pronto() diz se já dá para conferir; conferir() devolve { ok, msg, detalhe }.
 // O laboratório de fluxo e os desenhos de dependência ficam em lab.js.
 import { tx, L, num, cel } from './i18n.js';
-import { h, tabela, icone } from './ui.js';
+import { h, tabela, icone, rolo } from './ui.js';
 import { som } from './som.js';
 import { ordemNaTela } from './ordem.js';
 
@@ -127,10 +127,10 @@ P.marcar = (p, ctx) => {
     e.currentTarget.closest('tr').classList.toggle('marcada', sel.has(i));
     som('clique'); ctx.mudou();
   } }, h('span', { class: 'so-leitor' }, `${L('Marcar', 'Mark')} ${cel(l[0])}`)));
-  const t = h('div', { class: 'tabela-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Tabela para marcar', 'Table to mark') },
+  const t = rolo(h('div', { class: 'tabela-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Tabela para marcar', 'Table to mark') },
     h('table', { class: 'tabela marcavel' },
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'so-leitor' }, L('Marcar', 'Mark'))), p.colunas.map(c => h('th', { scope: 'col' }, cel(c))))),
-      h('tbody', {}, p.linhas.map((l, i) => h('tr', {}, h('td', { class: 'td-marca' }, bts[i]), l.map(v => v === '' || v == null ? h('td', { class: 'nulo' }, L('vazio', 'empty')) : h('td', {}, String(cel(v)))))))));
+      h('tbody', {}, p.linhas.map((l, i) => h('tr', {}, h('td', { class: 'td-marca' }, bts[i]), l.map(v => v === '' || v == null ? h('td', { class: 'nulo' }, L('vazio', 'empty')) : h('td', {}, String(cel(v))))))))));
   return {
     el: t, pronto: () => sel.size > 0,
     conferir: () => {

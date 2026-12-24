@@ -61,7 +61,7 @@ conteudo/diagnostico.json   perguntas do "Já sei um pouco"
 js/jogo/                    o jogo: dados.js (simulador das peças), lab.js (laboratórios), missao.js, quiz.js,
                             jornada.js (XP, níveis, travas), ilhas.js e mascote.js (arte), conta.js (Supabase);
                             avançado: represa.js (telas), editor.js, oficina.js (provas), banco.js (SQLite no Web Worker),
-                            modelos.js (dbt em miniatura), orquestra.js (DAG)
+                            modelos.js (dbt em miniatura), orquestra.js (DAG), glossario.js (nomes em inglês)
 js/vendor/sqljs/            sql.js (MIT), o SQLite compilado para WebAssembly
 css/jogo.css                cenário do jogo (madeira, pedras, rio)
 supabase/esquema.sql        tabela progresso_flow e linha do certificado (rodar no Supabase)

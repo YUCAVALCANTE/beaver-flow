@@ -61,6 +61,7 @@ const ERROS = [
   ['a-casa-mudou', 3, 'bairro_da_epoca.sql', 'l.data < d.valido_ate', 'l.data <= d.valido_ate', 'Antes e depois da mudança'],
   ['a-casa-mudou', 3, 'bairro_da_epoca.sql', '*', 'SELECT d.bairro, SUM(l.litros) AS litros FROM leituras l JOIN dim_casas d ON d.id_casa = l.id_casa AND d.valido_ate IS NULL GROUP BY d.bairro', 'Antes e depois da mudança'],
   ['a-casa-mudou', 6, 'historico.sql', 'f.bairro IS NOT dim_casas.bairro', 'f.bairro <> dim_casas.bairro', 'Bairro que estava vazio'],
+  ['a-casa-mudou', 6, 'historico.sql', /^([\s\S]*?;)\s*([\s\S]*)$/, (_, fecha, abre) => `${abre}\n${fecha}`, 'O dia da mudança'],
   ['a-casa-mudou', 7, 'historico.sql', 'UPDATE dim_casas SET valido_ate = NULL WHERE valido_ate = :ds;', '', 'A mudança era engano'],
   ['a-casa-mudou', 7, 'historico.sql', ['BEGIN;', 'COMMIT;'], '', 'Queda em cada comando'],
   // testes de dados
@@ -68,6 +69,8 @@ const ERROS = [
   ['testes-que-pegam', 5, 'calibrar.sql', '100 * abs(d.linhas - d.esperado) > l.tolerancia * d.esperado', '100 * abs(d.linhas - d.esperado) >= l.tolerancia * d.esperado', 'Bem em cima do limite'],
   ['testes-que-pegam', 5, 'calibrar.sql', 'FROM julgado\n', 'FROM julgado WHERE tocou <> defeito\n', 'História sem defeito'],
   ['testes-que-pegam', 2, 'teste_leituras.sql', 'WHERE litros IS NULL OR litros < 0', 'WHERE NOT litros >= 0', 'Litros vazio'],
+  ['testes-que-pegam', 2, 'teste_leituras.sql', /SELECT l\.id_leitura, 'casa'[\s\S]*$/, "SELECT id_leitura, 'casa' FROM silver_leituras WHERE id_casa IS NULL OR id_casa NOT IN (SELECT id_casa FROM silver_casas)", 'NULL dentro do cadastro'],
+  ['testes-que-pegam', 7, 'alarme_volume.sql', /data IN \(date[^\n]*/, "data < :ds AND strftime('%w', data) = strftime('%w', :ds)", 'Só as quatro últimas'],
   ['testes-que-pegam', 2, 'teste_leituras.sql', '*', 'SELECT id_leitura FROM silver_leituras', 'Dado bom: silêncio'],
   ['testes-que-pegam', 3, 'conciliacao.sql', 'LEFT JOIN s', 'JOIN s', 'Lote inteiro sumiu'],
   ['testes-que-pegam', 7, 'alarme_volume.sql', 'MAX(3 * historia.desvio, 0.1 * historia.media)', '3 * historia.desvio', 'História igualzinha'],
@@ -121,16 +124,46 @@ const ERROS = [
 ];
 let barrados = 0;
 for (const [id, i, arq, de, para, prova] of ERROS.filter(e => !so || e[0] === so)) {
-  const p = missoes[id].passos[i], c = codigos(p, 'solucao'), antes = c[arq], onde = `${id} ${i} (${JSON.stringify(para).slice(0, 60)})`;
+  const p = missoes[id].passos[i], c = codigos(p, 'solucao'), antes = c[arq], onde = `${id} ${i} (${String(JSON.stringify(para) ?? de).slice(0, 60)})`;
   assert.ok(antes, `${onde}: não há o arquivo ${arq}`);
-  c[arq] = de === '*' ? para : [de].flat().reduce((s, d) => s.replace(d, () => para), antes);
+  c[arq] = de === '*' ? para : [de].flat().reduce((s, d) => s.replace(d, typeof para === 'function' ? para : () => para), antes);
   assert.notEqual(c[arq], antes, `${onde}: o trecho a trocar não está mais na solução`);
   const r = await avaliar(abrir, p, c), k = r.provas.findIndex(x => !x.ok);
   assert.ok(!r.ok, `${onde}: um erro típico passou em todas as provas`);
-  if (process.env.LISTA) console.log(id, i, JSON.stringify(para).slice(0, 50), '=>', k, p.provas[k]?.nome.pt, r.erro?.pt || '', '| esperado:', prova);
+  if (process.env.LISTA) console.log(id, i, onde, '=>', k, p.provas[k]?.nome.pt, r.erro?.pt || '', '| esperado:', prova);
   else assert.equal(p.provas[k]?.nome.pt, prova, `${onde}: barrado pela prova errada${r.erro ? `: ${r.erro.pt}` : ''}`);
   barrados++;
 }
+
+// ---------- 2b. respostas certas escritas de outro jeito: as provas olham o que ficou no banco, e não o texto ----------
+const OUTRAS = [
+  ['so-o-que-mudou', 7, "BEGIN; INSERT OR IGNORE INTO bronze_leituras SELECT * FROM origem_leituras WHERE atualizado_em > datetime((SELECT marca FROM controle), '-2 hours'); UPDATE controle SET marca = max(marca, COALESCE((SELECT MAX(atualizado_em) FROM origem_leituras), marca)); COMMIT;"],
+  ['uma-linha-e-o-que', 3, 'SELECT bairro, SUM(COALESCE((SELECT SUM(litros) FROM leituras l WHERE l.id_casa = c.id_casa), 0)) AS litros, SUM(COALESCE((SELECT SUM(valor) FROM contas f WHERE f.id_casa = c.id_casa), 0)) AS valor FROM casas c GROUP BY bairro'],
+  ['sem-duplicar', 2, 'SELECT DISTINCT id_leitura, FIRST_VALUE(id_casa) OVER w AS id_casa, FIRST_VALUE(litros) OVER w AS litros FROM bronze_leituras WINDOW w AS (PARTITION BY id_leitura ORDER BY versao DESC, arquivo DESC)'],
+  ['a-casa-mudou', 3, "SELECT bairro, SUM(litros) AS litros FROM leituras l JOIN dim_casas d ON d.id_casa = l.id_casa AND data >= valido_de AND data < COALESCE(valido_ate, '9999-12-31') GROUP BY 1"],
+  ['testes-que-pegam', 3, 'SELECT lote, SUM(a) AS chegaram, SUM(b) AS gravadas, SUM(c) AS separadas FROM (SELECT lote, 1 AS a, 0 AS b, 0 AS c FROM bronze UNION ALL SELECT lote, 0, 1, 0 FROM silver UNION ALL SELECT lote, 0, 0, 1 FROM quarentena) GROUP BY lote HAVING SUM(a) <> SUM(b) + SUM(c)'],
+  ['testes-que-pegam', 5, 'SELECT tolerancia, SUM(defeito = 0 AND abs(1.0 * linhas / esperado - 1) > tolerancia / 100.0) AS falsos, SUM(defeito = 1 AND NOT abs(1.0 * linhas / esperado - 1) > tolerancia / 100.0) AS perdidos FROM limites, dias GROUP BY 1'],
+  ['fonte-mudou', 3, "SELECT id_evento, iif(corpo->>'$.versao' = 1, corpo->>'$.casa', corpo->>'$.id_casa') AS id_casa, iif(corpo->>'$.versao' = 1, corpo->>'$.litros', corpo->>'$.consumo_litros') AS litros FROM bronze_eventos"],
+  ['refazer-tres-dias', 3, 'BEGIN; INSERT INTO gold_consumo SELECT data, bairro, SUM(litros) FROM silver_leituras WHERE data = :ds GROUP BY 1, 2 ON CONFLICT (data, bairro) DO UPDATE SET litros = excluded.litros; DELETE FROM gold_consumo WHERE data = :ds AND bairro NOT IN (SELECT bairro FROM silver_leituras WHERE data = :ds); COMMIT;'],
+  ['chave-pesada', 3, 'SELECT id_bacia, linhas, parte FROM (SELECT id_bacia, COUNT(*) AS linhas, 100.0 * COUNT(*) / SUM(COUNT(*)) OVER () AS parte, AVG(COUNT(*)) OVER () AS m FROM leituras GROUP BY 1) WHERE linhas > 3 * m'],
+  ['custo-da-consulta', 6, 'WITH a AS (SELECT consulta, SUM(gb_lidos) AS gb FROM historico GROUP BY 1) SELECT consulta, gb FROM a WHERE (SELECT COALESCE(SUM(gb), 0) FROM a b WHERE b.gb > a.gb OR (b.gb = a.gb AND b.consulta < a.consulta)) < 0.8 * (SELECT SUM(gb) FROM a)'],
+  ['dag-em-codigo', 6, `with DAG("outro", schedule="@daily", start_date=datetime(2026, 3, 1), catchup=True, default_args={"retries": 3}) as dag:
+    s = SQLExecuteQueryOperator(task_id="carregar", sql=["DELETE FROM silver WHERE data = '{{ ds }}'", "INSERT INTO silver SELECT * FROM bronze WHERE data = '{{ ds }}'"])
+    c = SQLCheckOperator(task_id="conferir", sql="SELECT COUNT(*), MIN(litros) >= 0 FROM silver WHERE data = '{{ ds }}'")
+    g = SQLExecuteQueryOperator(task_id="somar", sql="INSERT OR REPLACE INTO gold SELECT data, SUM(litros) FROM silver WHERE data = '{{ ds }}' GROUP BY data")
+    p = SQLExecuteQueryOperator(task_id="publicar", sql="INSERT OR REPLACE INTO painel SELECT * FROM gold WHERE data = '{{ ds }}'")
+    chain(s, c, g, p)`],
+];
+for (const [id, i, codigo] of OUTRAS.filter(o => !so || o[0] === so)) {
+  const p = missoes[id].passos[i], r = await avaliar(abrir, p, { [p.arquivos[0].nome]: codigo });
+  assert.ok(r.ok, `${id} ${i}: uma resposta certa diferente da oficial foi recusada: ${r.erro?.pt || JSON.stringify(r.provas)}`);
+  if (id === 'dag-em-codigo') {
+    const sem = async c => avaliar(abrir, p, { [p.arquivos[0].nome]: c });
+    assert.equal(p.provas[(await sem(codigo.replace('"retries": 3', '"retries": 0'))).provas.findIndex(x => !x.ok)]?.nome.pt, 'Um soluço em cada tarefa', 'a falha de rede vale para qualquer nome de tarefa');
+    assert.match((await sem(codigo.replaceAll("'{{ ds }}'", '{{ ds }}'))).erro.pt, /sem aspas/);
+  }
+}
+assert.match((await avaliar(abrir, missoes['refazer-tres-dias'].passos[3], { 'gold_do_dia.sql': "DELETE FROM gold_consumo WHERE data = ':ds'" })).erro.pt, /:ds sem aspas/);
 
 // ---------- 3. entrada absurda, erro de sintaxe, laço infinito ----------
 {
@@ -222,4 +255,4 @@ for (const a of AVANCADAS) {
 }
 const nCodigo = Math.round(deCodigo / exercicios * 100);
 assert.ok(nCodigo >= 55, 'a maioria dos exercícios é de código');
-console.log(`nível avançado ok: ${AVANCADAS.length} missões, ${exercicios} exercícios (${deCodigo} de código, ${nCodigo}%), ${provas} provas executadas, ${barrados} erros típicos barrados`);
+console.log(`nível avançado ok: ${AVANCADAS.length} missões, ${exercicios} exercícios (${deCodigo} de código, ${nCodigo}%), ${provas} provas executadas, ${barrados} erros típicos barrados, ${OUTRAS.length} respostas alternativas aceitas`);

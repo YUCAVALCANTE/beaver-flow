@@ -148,8 +148,12 @@ export async function rodarDag(db, codigos, passo, item, fila) {
       const t = fila === 'primeira' ? prontas[0] : prontas.at(-1);
       resta.splice(resta.indexOf(t), 1);
       if (t.regra === 'all_success' && t.deps.some(d => estado[d] !== 'ok')) { estado[t.id] = 'parada'; diario.push({ ds, tarefa: t.id, estado: 'parada' }); continue; }
-      const cai = item.falha?.[t.id] || 0;
+      const cai = item.falha?.[t.id] ?? item.falha?.['*'] ?? 0; // '*' = qualquer tarefa, seja qual for o nome dela
       if (cai > t.retries) { estado[t.id] = 'falhou'; diario.push({ ds, tarefa: t.id, estado: 'falhou', tentativas: t.retries + 1 }); continue; }
+      // sem aspas, 2026-03-01 é uma subtração: o SQL roda e compara a data com 2022
+      const semComentario = t.sql.replace(/--[^\n]*/g, '');
+      for (const m of semComentario.matchAll(/\{\{\s*ds\s*\}\}/g)) if ((semComentario.slice(0, m.index).match(/'/g) || []).length % 2 === 0)
+        throw erro(`${t.id}: {{ ds }} está sem aspas no SQL. Ele vira 2026-03-01, que o banco lê como a conta 2026 − 3 − 1 = 2022. Escreva '{{ ds }}'.`, `${t.id}: {{ ds }} has no quotes in the SQL. It becomes 2026-03-01, which the database reads as the sum 2026 − 3 − 1 = 2022. Write '{{ ds }}'.`);
       const sql = t.sql.replace(/\{\{\s*ds\s*\}\}/g, ds), sobra = sql.match(/\{\{[^}]*\}\}/);
       if (sobra) throw erro(`${t.id}: ${sobra[0]} não existe nesta oficina. A data da rodada é {{ ds }}.`, `${t.id}: ${sobra[0]} does not exist in this workshop. The run date is {{ ds }}.`);
       let r;

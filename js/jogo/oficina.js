@@ -9,7 +9,7 @@
 //   modo:     'script' (padrão) | 'consulta' (a resposta é o resultado do SELECT) | 'dbt' | 'dag'
 // No roteiro, { roda: true } executa o que a pessoa escreveu. Opções: ds (data da rodada, no lugar de :ds),
 // cai: true (a rodada morre depois de cada comando, um caso por ponto de queda; com tudoOuNada na prova, sem repetir), arquivo (só aquele arquivo),
-// cheia: true (dbt --full-refresh), falha: { tarefa: vezes } e liga: 'data' (DAG).
+// cheia: true (dbt --full-refresh), falha: { tarefa: vezes } ('*' = todas) e liga: 'data' (DAG).
 import { rodarDbt } from './modelos.js';
 import { lerDag, rodarDag } from './orquestra.js';
 
@@ -69,6 +69,7 @@ export function compararTabelas(tem, quer) {
 // "abrir" devolve um banco novo: { exec(sql) -> [{ columns, values }] }
 const semLinhas = { columns: null, values: [] };
 async function rodarSql(db, sql, { ds, ate } = {}) {
+  if (ds && comandos(sql).some(c => /':ds'/.test(c))) throw new ErroDeCodigo("Escreva :ds sem aspas. ':ds' entre aspas é um texto comum, com dois-pontos, d e s, e não a data da rodada.", "Write :ds without quotes. ':ds' in quotes is plain text, a colon, a d and an s, not the run date.");
   const lista = comandos(ds ? sql.replace(/:ds\b/g, `'${ds}'`) : sql);
   let ultimo = null;
   for (const c of ate == null ? lista : lista.slice(0, ate)) {

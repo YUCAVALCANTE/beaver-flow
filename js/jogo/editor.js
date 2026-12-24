@@ -1,8 +1,9 @@
 // Beaver.flow: o exercício de código do nível avançado. A pessoa escreve num campo de texto comum (funciona com teclado,
 // leitor de tela e celular), experimenta quantas vezes quiser e, ao conferir, cada prova abre ou não a sua comporta.
 // Quem executa é oficina.js, num SQLite dentro de um Web Worker (banco.js). O texto escrito fica só no aparelho.
-import { tx, L, num } from './i18n.js';
-import { h, limpar, tabela, icone } from './ui.js';
+import { tx, L, num, getLang } from './i18n.js';
+import { h, limpar, tabela, icone, rolo } from './ui.js';
+import { glossario } from './glossario.js';
 import * as E from './estado.js';
 import { PASSOS } from './passos.js';
 import { avaliar, experimentar } from './oficina.js';
@@ -14,7 +15,7 @@ import { som } from './som.js';
 const MAX = 14; // linhas mostradas numa tabela de resultado
 const LING = { dag: 'Python', dbt: 'SQL + Jinja' };
 const nomeArq = (p, a) => p.modo === 'dbt' ? `${a.nome}.sql` : a.nome;
-const codigo = (txt, rotulo) => h('pre', { class: 'codigo', tabindex: '0', role: 'region', 'aria-label': rotulo }, h('code', { lang: 'en', translate: 'no' }, txt));
+const codigo = (txt, rotulo) => rolo(h('pre', { class: 'codigo', tabindex: '0', role: 'region', 'aria-label': rotulo }, h('code', { lang: 'en', translate: 'no' }, txt)));
 export { codigo };
 
 // No enunciado, nomes de tabela, coluna e arquivo saem com letra de código: o que está entre crases, o que tem "_" ou ":ds",
@@ -64,11 +65,11 @@ PASSOS.sql = (p, ctx) => {
     area.value = guardado[a.nome] ?? inicial(a);
     areas.set(a.nome, area);
     paineis.push(h('div', { class: 'editor-folha', id: `${id}-p`, hidden: k > 0, ...(p.arquivos.length > 1 ? { role: 'tabpanel', 'aria-labelledby': `${id}-t` } : {}) },
-      h('label', { class: 'editor-nome', for: id }, h('span', { class: 'so-leitor' }, L('Seu código em ', 'Your code in ')), nomeArq(p, a), h('small', {}, LING[p.modo] || 'SQL')), area));
+      h('label', { class: 'editor-nome', for: id }, h('span', { class: 'so-leitor' }, L('Seu código em ', 'Your code in ')), nomeArq(p, a), h('small', {}, LING[p.modo] || 'SQL')), rolo(area)));
     if (p.arquivos.length > 1) abas.push(h('button', { type: 'button', role: 'tab', id: `${id}-t`, 'aria-controls': `${id}-p`, 'aria-selected': String(!k), tabindex: k ? '-1' : '0', class: 'aba', onclick: () => mostrar(k),
       onkeydown: e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const j = (k + d + abas.length) % abas.length; mostrar(j); abas[j].focus(); } } }, nomeArq(p, a)));
   });
-  function ajustarAltura(area) { area.rows = Math.min(22, Math.max(7, area.value.split('\n').length + 1)); }
+  function ajustarAltura(area) { area.rows = Math.min(22, Math.max(7, area.value.split('\n').length + 1)); area.dispatchEvent(new Event('scroll')); }
   areas.forEach(ajustarAltura);
   function mostrar(k) { paineis.forEach((x, i) => { x.hidden = i !== k; }); abas.forEach((x, i) => { x.setAttribute('aria-selected', String(i === k)); x.tabIndex = i === k ? 0 : -1; }); }
 
@@ -85,7 +86,8 @@ PASSOS.sql = (p, ctx) => {
         const cols = (await db.exec(`SELECT name, type, pk FROM pragma_table_info('${n}')`))[0].values, linhas = (await db.exec(`SELECT * FROM ${n} LIMIT 8`))[0]?.values || [], total = (await db.exec(`SELECT COUNT(*) FROM ${n}`))[0].values[0][0];
         const chave = cols.filter(c => c[2]).sort((a, b) => a[2] - b[2]).map(c => c[0]);
         blocos.push(h('div', { class: 'fonte-bloco' }, h('p', { class: 'fonte-nome' }, icone('tabela'), h('b', {}, n), ` · ${total === 1 ? L('1 linha', '1 row') : L(`${num(total)} linhas`, `${num(total)} rows`)}${chave.length ? L(` · chave: ${chave.join(', ')}`, ` · key: ${chave.join(', ')}`) : ''}`),
-          linhas.length ? tabela(cols.map(c => c[0]), linhas, { legenda: n }) : h('p', { class: 'small' }, L(`Vazia. Colunas: ${cols.map(c => c[0]).join(', ')}.`, `Empty. Columns: ${cols.map(c => c[0]).join(', ')}.`))));
+          linhas.length ? tabela(cols.map(c => c[0]), linhas, { legenda: n }) : h('p', { class: 'small' }, L(`Vazia. Colunas: ${cols.map(c => c[0]).join(', ')}.`, `Empty. Columns: ${cols.map(c => c[0]).join(', ')}.`)),
+          getLang() === 'en' ? h('p', { class: 'small glossario' }, glossario([n, ...cols.map(c => c[0])])) : null));
       }
       limpar(caixaTab).append(...blocos);
     }); } catch { tabelasProntas = false; limpar(caixaTab).append(h('p', { class: 'small' }, L('Não deu para abrir o banco. Feche e abra de novo.', 'Could not open the database. Close and open it again.'))); }
@@ -133,7 +135,7 @@ PASSOS.sql = (p, ctx) => {
       if (r.erro) { return { ok: false, msg: (k >= 0 ? `${tx(prova.nome)}: ` : '') + tx(r.erro), detalhe: `prova ${k + 1} erro` }; }
       if (v.tem || v.quer) {
         const dem = v.motivo === 'linhas' ? v.demais : null, pares = h('div', { class: 'tem-quer' });
-        pares.append(h('div', {}, h('p', { class: 'rotulo-lab' }, L('Seu resultado', 'Your result'), dem?.length ? L(' · em destaque, o que não devia estar aí', ' · highlighted, what should not be there') : ''), resultado(v.tem, L('Seu resultado', 'Your result'), dem)));
+        pares.append(h('div', {}, h('p', { class: 'rotulo-lab' }, L('Seu resultado', 'Your result'), dem?.length ? L(' · em destaque, o que está sobrando', ' · highlighted, what should not be there') : ''), resultado(v.tem, L('Seu resultado', 'Your result'), dem)));
         if (v.quer) pares.append(h('div', {}, h('p', { class: 'rotulo-lab' }, L('O combinado', 'What was agreed')), resultado(v.quer, L('O combinado', 'What was agreed'))));
         saida.append(h('p', { class: 'rotulo-lab' }, `${L('Prova', 'Check')} ${k + 1} · ${tx(prova.nome)}`));
         if (p.modo === 'dag' && v.diario) { try { saida.append(desenharDag(codigos()[p.arquivos[0].nome], v.diario)); } catch { /* o erro de leitura já foi explicado */ } }

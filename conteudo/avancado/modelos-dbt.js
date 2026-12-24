@@ -36,23 +36,23 @@ GROUP BY data`),
         t('As camadas do dbt conversam com Bronze, Silver e Gold. Um modelo de staging por tabela de origem: ali se renomeia, converte o tipo e tira repetição, e mais ninguém lê a origem direto. Daí para a frente, todo mundo parte do mesmo dado limpo.', 'dbt layers match Bronze, Silver and Gold. One staging model per source table: there you rename, cast and deduplicate, and nobody else reads the source directly. From there on, everyone starts from the same clean data.'),
       ] },
     { tipo: 'ordenar', quem: 'brook', pergunta: t('Leia os quatro modelos e ponha na ordem em que o dbt precisa construir.', 'Read the four models and put them in the order dbt must build them.'),
-      codigo: `-- painel_bairros.sql
-SELECT ... FROM {{ ref('consumo_por_casa') }}
-JOIN {{ ref('casas_com_bairro') }} USING (id_casa)
+      codigo: `-- aviso_do_dia.sql
+SELECT ... FROM {{ ref('stg_leituras') }}
+JOIN {{ ref('casas_em_alta') }} USING (id_casa)
 
--- casas_com_bairro.sql
-SELECT ... FROM {{ ref('stg_casas') }}
-WHERE id_casa IN (SELECT id_casa FROM {{ ref('consumo_por_casa') }})
+-- casas_em_alta.sql
+SELECT ... FROM {{ ref('consumo_por_casa') }}
+WHERE litros > 500
+
+-- stg_leituras.sql
+SELECT ... FROM {{ source('bronze', 'leituras') }}
 
 -- consumo_por_casa.sql
-SELECT ... FROM {{ source('bronze', 'leituras') }}
-WHERE id_casa IN (SELECT id_casa FROM {{ ref('stg_casas') }})
-
--- stg_casas.sql
-SELECT ... FROM {{ source('bronze', 'casas') }}`,
-      itens: ['stg_casas', 'consumo_por_casa', 'casas_com_bairro', 'painel_bairros'].map(x => t(x, x)),
-      fb: t('Só há uma ordem possível, e ela está nos ref. Ninguém numerou nada.', 'Only one order is possible, and it is in the refs. Nobody numbered anything.'),
-      dicas: [t('Qual modelo não dá ref em ninguém?', 'Which model has no ref at all?'), t('Um modelo entra quando todos os seus ref já estão prontos. source não conta: já existe.', 'A model gets in when all its refs are ready. source does not count: it already exists.'), t('stg_casas, consumo_por_casa, casas_com_bairro, painel_bairros.', 'stg_casas, consumo_por_casa, casas_com_bairro, painel_bairros.')] },
+SELECT ... FROM {{ ref('stg_leituras') }}
+GROUP BY id_casa`,
+      itens: ['stg_leituras', 'consumo_por_casa', 'casas_em_alta', 'aviso_do_dia'].map(x => t(x, x)),
+      fb: t('Só há uma ordem possível, e ela está nos ref. O aviso cita stg_leituras, que fica pronto cedo, mas também espera casas_em_alta. Ninguém numerou nada.', 'Only one order is possible, and it is in the refs. aviso_do_dia names stg_leituras, which is ready early, but it also waits for casas_em_alta. Nobody numbered anything.'),
+      dicas: [t('Qual modelo não dá ref em ninguém?', 'Which model has no ref at all?'), t('Um modelo entra quando todos os seus ref já estão prontos. source não conta: já existe.', 'A model gets in when all its refs are ready. source does not count: it already exists.'), t('stg_leituras, consumo_por_casa, casas_em_alta, aviso_do_dia.', 'stg_leituras, consumo_por_casa, casas_em_alta, aviso_do_dia.')] },
     { tipo: 'sql', modo: 'dbt', quem: 'brook', pergunta: t('Este projeto funciona na máquina de quem fez e quebra numa base nova. Os dois modelos escrevem nomes de tabela direto. Conserte para o dbt enxergar as dependências.', 'This project works on its author\'s machine and breaks on a fresh database. Both models write table names directly. Fix them so dbt can see the dependencies.'),
       esquema: ESQ, fontes: FONTES, prontos: { stg_leituras: STG, stg_casas: CASAS },
       arquivos: [
