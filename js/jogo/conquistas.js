@@ -2,6 +2,7 @@
 // (fechar um ato, prever bem, transferir sem ajuda, revisar). Não liberam nada.
 import { L } from './i18n.js';
 import { h } from './ui.js';
+import { AVANCADAS } from '../../conteudo/avancado/indice.js';
 
 const doAto = (ato, cor, icone, nome, desc) => ({
   id: `ato-${ato}`, cor, icone, nome, desc,
@@ -26,6 +27,8 @@ export const CONQUISTAS = [
     medir: (C, st) => ({ feitos: Math.min(Object.values(st.missoes).filter(r => r.transf && !r.transf.pista).length, 5), total: 5 }) },
   { id: 'memoria', cor: '#29463F', icone: 'corredeira', nome: { pt: 'Memória de rio', en: 'River memory' }, desc: { pt: 'Fez a revisão em 3 dias diferentes.', en: 'Did the review on 3 different days.' },
     medir: (C, st) => ({ feitos: Math.min((st.revisoes || []).length, 3), total: 3 }) },
+  { id: 'nivel-avancado', avancada: true, cor: '#7A3E2B', icone: 'reservatorio', nome: { pt: 'Nível avançado', en: 'Advanced level' }, desc: { pt: 'Concluiu as 14 missões da Grande Represa.', en: 'Completed the 14 missions of the Great Dam.' },
+    medir: (C, st) => ({ feitos: AVANCADAS.filter(m => st.avancado?.[m.id]?.concluida).length, total: AVANCADAS.length }) },
 ];
 
 export const calcularConquistas = (C, st) => CONQUISTAS.map(c => { const m = c.medir(C, st); return { ...c, ...m, ganha: m.feitos >= m.total }; });

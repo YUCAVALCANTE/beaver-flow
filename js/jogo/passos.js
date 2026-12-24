@@ -1,8 +1,8 @@
 // Beaver.flow: os tipos de passo de uma missão. Cada um devolve { el, pronto(), conferir() }:
 // pronto() diz se já dá para conferir; conferir() devolve { ok, msg, detalhe }.
 // O laboratório de fluxo e os desenhos de dependência ficam em lab.js.
-import { tx, L, num } from './i18n.js';
-import { h, tabela, icone } from './ui.js';
+import { tx, L, num, cel } from './i18n.js';
+import { h, tabela, icone, rolo } from './ui.js';
 import { som } from './som.js';
 import { ordemNaTela } from './ordem.js';
 
@@ -126,11 +126,11 @@ P.marcar = (p, ctx) => {
     e.currentTarget.setAttribute('aria-pressed', String(sel.has(i)));
     e.currentTarget.closest('tr').classList.toggle('marcada', sel.has(i));
     som('clique'); ctx.mudou();
-  } }, h('span', { class: 'so-leitor' }, `${L('Marcar', 'Mark')} ${l[0]}`)));
-  const t = h('div', { class: 'tabela-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Tabela para marcar', 'Table to mark') },
+  } }, h('span', { class: 'so-leitor' }, `${L('Marcar', 'Mark')} ${cel(l[0])}`)));
+  const t = rolo(h('div', { class: 'tabela-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Tabela para marcar', 'Table to mark') },
     h('table', { class: 'tabela marcavel' },
-      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'so-leitor' }, L('Marcar', 'Mark'))), p.colunas.map(c => h('th', { scope: 'col' }, c)))),
-      h('tbody', {}, p.linhas.map((l, i) => h('tr', {}, h('td', { class: 'td-marca' }, bts[i]), l.map(v => v === '' || v == null ? h('td', { class: 'nulo' }, L('vazio', 'empty')) : h('td', {}, String(v))))))));
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'so-leitor' }, L('Marcar', 'Mark'))), p.colunas.map(c => h('th', { scope: 'col' }, cel(c))))),
+      h('tbody', {}, p.linhas.map((l, i) => h('tr', {}, h('td', { class: 'td-marca' }, bts[i]), l.map(v => v === '' || v == null ? h('td', { class: 'nulo' }, L('vazio', 'empty')) : h('td', {}, String(cel(v))))))))));
   return {
     el: t, pronto: () => sel.size > 0,
     conferir: () => {
@@ -148,15 +148,15 @@ P.marcar = (p, ctx) => {
 
 P.previsao = (p, ctx) => {
   const id = `prev-${ctx.chave.replace(/\W/g, '')}`;
-  const campo = h('input', { id, type: 'number', inputmode: 'numeric', class: 'campo-num', oninput: () => ctx.mudou(), onkeydown: e => { if (e.key === 'Enter') ctx.enviar(); } });
+  const campo = h('input', { id, type: 'number', step: p.tolerancia ? 'any' : null, inputmode: p.tolerancia ? 'decimal' : 'numeric', class: 'campo-num', oninput: () => ctx.mudou(), onkeydown: e => { if (e.key === 'Enter') ctx.enviar(); } });
   return {
     el: h('div', { class: 'previsao' },
-      p.tabela ? tabela(p.tabela.colunas, p.tabela.linhas, { legenda: L('Dados', 'Data') }) : null,
+      p.tabela ? tabela(p.tabela.colunas.map(cel), p.tabela.linhas.map(l => l.map(cel)), { legenda: L('Dados', 'Data') }) : null,
       h('p', { class: 'campo-linha' }, h('label', { for: id }, L('Sua resposta', 'Your answer')), campo)),
     pronto: () => campo.value.trim() !== '',
     conferir: () => {
       const v = Number(campo.value.replace(',', '.'));
-      if (v === p.resposta) return { ok: true, msg: tx(p.fb) };
+      if (Math.abs(v - p.resposta) <= (p.tolerancia || 0) + 1e-9) return { ok: true, msg: tx(p.fb) };
       return { ok: false, msg: v > p.resposta ? L(`${num(v)} é mais do que o certo. Confira de novo.`, `${num(v)} is more than the right answer. Check again.`) : L(`${num(v)} é menos do que o certo. Confira de novo.`, `${num(v)} is less than the right answer. Check again.`), detalhe: `previu ${v}` };
     },
   };

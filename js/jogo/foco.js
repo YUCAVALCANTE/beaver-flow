@@ -30,11 +30,11 @@ export function voltarCF() {
     h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna'));
 }
 
-export function cabecaFoco(frac, rotulo) {
+export function cabecaFoco(frac, rotulo, sair = { href: '#/mapa', nome: L('Sair para o mapa', 'Leave to the map') }) {
   const agua = h('i', { style: { width: `${Math.round(frac * 100)}%` } });
   return h('header', { class: 'foco-cab' },
     voltarCF(),
-    h('a', { class: 'foco-sair', href: '#/mapa', 'aria-label': L('Sair para o mapa', 'Leave to the map') }, icone('fechar')),
+    h('a', { class: 'foco-sair', href: sair.href, 'aria-label': sair.nome }, icone('fechar')),
     h('div', { class: 'foco-prog' },
       h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': rotulo || L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(frac * 100)) }, agua)),
     botaoSom());

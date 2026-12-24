@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>SCD tipo 2 em SQL: histórico de dimensão na prática (avançado) · Beaver.flow</title>
+<meta name="description" content="Histórico de dimensão tipo 2: fechar a versão antiga, abrir a nova e responder pelo que valia na época.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/dimensao-historico-scd-tipo-2/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="SCD tipo 2 em SQL: histórico de dimensão na prática (avançado) · Beaver.flow">
+<meta property="og:description" content="Histórico de dimensão tipo 2: fechar a versão antiga, abrir a nova e responder pelo que valia na época.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/dimensao-historico-scd-tipo-2/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "SCD tipo 2 em SQL: histórico de dimensão na prática (avançado)",
+  "description": "Histórico de dimensão tipo 2: fechar a versão antiga, abrir a nova e responder pelo que valia na época.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/dimensao-historico-scd-tipo-2/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-oficina.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Oficina de Modelos" data-en="Advanced level · Model Workshop">Nível avançado · Oficina de Modelos</span></p>
+      <h1 data-pt="SCD tipo 2 em SQL: histórico de dimensão na prática (avançado)" data-en="SCD type 2 in SQL: dimension history in practice (advanced)">SCD tipo 2 em SQL: histórico de dimensão na prática (avançado)</h1>
+      <p class="lead" data-pt="Histórico de dimensão tipo 2: fechar a versão antiga, abrir a nova e responder pelo que valia na época." data-en="Type 2 dimension history: close the old version, open the new one and answer with what was true at the time.">Histórico de dimensão tipo 2: fechar a versão antiga, abrir a nova e responder pelo que valia na época.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/a-casa-mudou"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 04 · Layers. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 04 · Layers. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 04 · Layers. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="A casa mudou de bairro" data-en="The house moved">A casa mudou de bairro</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Cada versão com o seu prazo" data-en="Each version with its own term">Cada versão com o seu prazo</h2>
+        <p data-pt="Sobrescrever o bairro (tipo 1) serve para corrigir erro de digitação. Quando a mudança é real e o passado importa, usa-se o tipo 2: a dimensão ganha uma linha por versão, com o período em que ela valeu." data-en="Overwriting the neighbourhood (type 1) is fine for fixing a typo. When the change is real and the past matters, use type 2: the dimension gets one row per version, with the period in which it was true.">Sobrescrever o bairro (tipo 1) serve para corrigir erro de digitação. Quando a mudança é real e o passado importa, usa-se o tipo 2: a dimensão ganha uma linha por versão, com o período em que ela valeu.</p>
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela 1" data-aria-pt="Tabela 1" data-aria-en="Table 1"><table class="tabela"><thead><tr><th scope="col" data-pt="id_casa" data-en="id_casa">id_casa</th><th scope="col" data-pt="bairro" data-en="bairro">bairro</th><th scope="col" data-pt="valido_de" data-en="valido_de">valido_de</th><th scope="col" data-pt="valido_ate" data-en="valido_ate">valido_ate</th></tr></thead><tbody><tr><td data-pt="C1" data-en="C1">C1</td><td data-pt="Ribeira" data-en="Ribeira">Ribeira</td><td data-pt="2026-01-01" data-en="2026-01-01">2026-01-01</td><td data-pt="2026-03-10" data-en="2026-03-10">2026-03-10</td></tr><tr><td data-pt="C1" data-en="C1">C1</td><td data-pt="Ponte" data-en="Ponte">Ponte</td><td data-pt="2026-03-10" data-en="2026-03-10">2026-03-10</td><td data-pt="" data-en=""></td></tr></tbody></table></div>
+        <p class="small" data-pt="A versão atual tem valido_ate vazio" data-en="The current version has an empty valido_ate">A versão atual tem valido_ate vazio</p>
+        <p data-pt="O período é semiaberto: inclui o dia de início e não inclui o de fim. A Ribeira vale até o dia 9; no dia 10 já vale a Ponte. Com esse acordo, o fim de uma versão é o começo da outra, sem buraco e sem dia contado duas vezes." data-en="The period is half-open: it includes the start day and excludes the end day. Ribeira holds until day 9; on day 10 Ponte already holds. With this agreement, the end of one version is the start of the next, with no gap and no day counted twice.">O período é semiaberto: inclui o dia de início e não inclui o de fim. A Ribeira vale até o dia 9; no dia 10 já vale a Ponte. Com esse acordo, o fim de uma versão é o começo da outra, sem buraco e sem dia contado duas vezes.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 3" data-aria-pt="Exemplo de código 3" data-aria-en="Code example 3"><code data-pt="-- a versão que valia no dia da leitura
+JOIN dim_casas d
+  ON d.id_casa = l.id_casa
+ AND l.data &gt;= d.valido_de
+ AND (l.data &lt; d.valido_ate OR d.valido_ate IS NULL)" data-en="-- a versão que valia no dia da leitura
+JOIN dim_casas d
+  ON d.id_casa = l.id_casa
+ AND l.data &gt;= d.valido_de
+ AND (l.data &lt; d.valido_ate OR d.valido_ate IS NULL)">-- a versão que valia no dia da leitura
+JOIN dim_casas d
+  ON d.id_casa = l.id_casa
+ AND l.data &gt;= d.valido_de
+ AND (l.data &lt; d.valido_ate OR d.valido_ate IS NULL)</code></pre>
+        <p data-pt="Preço do tipo 2: toda junção com a dimensão precisa da data. Quem esquece multiplica as linhas da fato pelo número de versões da casa. Por isso muitas equipes gravam na fato a chave da versão, já resolvida na carga." data-en="The price of type 2: every join with the dimension needs the date. Whoever forgets multiplies the fact rows by the number of versions of the house. That is why many teams store the version key in the fact, resolved at load time.">Preço do tipo 2: toda junção com a dimensão precisa da data. Quem esquece multiplica as linhas da fato pelo número de versões da casa. Por isso muitas equipes gravam na fato a chave da versão, já resolvida na carga.</p>
+      </section>
+      <section class="aula-ideia">
+        <h2 data-pt="Fechar primeiro, abrir depois" data-en="Close first, open afterwards">Fechar primeiro, abrir depois</h2>
+        <p data-pt="Todo dia chega uma foto do cadastro, com todas as casas. A carga compara a foto com as versões abertas e faz dois movimentos: fecha as versões que mudaram, com valido_ate igual à data da rodada, e abre uma versão nova para toda casa que ficou sem versão aberta." data-en="Every day a snapshot of the house list arrives, with every house. The load compares the snapshot with the open versions and makes two moves: it closes the versions that changed, with valido_ate equal to the run date, and opens a new version for every house left without an open one.">Todo dia chega uma foto do cadastro, com todas as casas. A carga compara a foto com as versões abertas e faz dois movimentos: fecha as versões que mudaram, com valido_ate igual à data da rodada, e abre uma versão nova para toda casa que ficou sem versão aberta.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 5" data-aria-pt="Exemplo de código 5" data-aria-en="Code example 5"><code data-pt="-- &quot;mudou&quot; precisa enxergar o vazio
+WHERE f.bairro &lt;&gt; d.bairro       -- NULL &lt;&gt; &#39;Ponte&#39; não é verdadeiro: a mudança passa batida
+WHERE f.bairro IS NOT d.bairro   -- SQLite: compara contando o NULL
+WHERE f.bairro IS DISTINCT FROM d.bairro  -- padrão SQL, em PostgreSQL, BigQuery, Snowflake..." data-en="-- &quot;mudou&quot; precisa enxergar o vazio
+WHERE f.bairro &lt;&gt; d.bairro       -- NULL &lt;&gt; &#39;Ponte&#39; não é verdadeiro: a mudança passa batida
+WHERE f.bairro IS NOT d.bairro   -- SQLite: compara contando o NULL
+WHERE f.bairro IS DISTINCT FROM d.bairro  -- padrão SQL, em PostgreSQL, BigQuery, Snowflake...">-- &quot;mudou&quot; precisa enxergar o vazio
+WHERE f.bairro &lt;&gt; d.bairro       -- NULL &lt;&gt; &#39;Ponte&#39; não é verdadeiro: a mudança passa batida
+WHERE f.bairro IS NOT d.bairro   -- SQLite: compara contando o NULL
+WHERE f.bairro IS DISTINCT FROM d.bairro  -- padrão SQL, em PostgreSQL, BigQuery, Snowflake...</code></pre>
+        <p data-pt="Na oficina, :ds é a data da rodada. Escreva :ds sem aspas, como um valor. Ela vem do orquestrador, e não do relógio, para que refazer o dia 5 no dia 20 grave o dia 5." data-en="In the workshop, :ds is the run date. Write :ds without quotes, as a value. It comes from the orchestrator, not from the clock, so that redoing day 5 on day 20 writes day 5.">Na oficina, :ds é a data da rodada. Escreva :ds sem aspas, como um valor. Ela vem do orquestrador, e não do relógio, para que refazer o dia 5 no dia 20 grave o dia 5.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Marque as versões que valiam no dia 2026-03-10." data-en="Mark the versions that were valid on 2026-03-10.">Marque as versões que valiam no dia 2026-03-10.</span></li>
+        <li><span data-pt="Calcule o consumo por bairro usando o bairro em que a casa estava no dia da leitura. Colunas: bairro, litros." data-en="Compute usage per neighbourhood using the neighbourhood where the house was on the day of the reading. Columns: bairro, litros.">Calcule o consumo por bairro usando o bairro em que a casa estava no dia da leitura. Colunas: bairro, litros.</span></li>
+        <li><span data-pt="Um colega inverteu os dois comandos: primeiro abre versões para quem não tem versão aberta, depois fecha as que mudaram. O que acontece com uma casa que mudou de bairro hoje?" data-en="A colleague swapped the two commands: first it opens versions for houses with no open one, then it closes the ones that changed. What happens to a house that moved today?">Um colega inverteu os dois comandos: primeiro abre versões para quem não tem versão aberta, depois fecha as que mudaram. O que acontece com uma casa que mudou de bairro hoje?</span></li>
+        <li><span data-pt="Escreva a carga do dia :ds: compare foto_cadastro com as versões abertas, feche o que mudou e abra o que falta. Rodar o mesmo dia de novo não pode mudar nada." data-en="Write the load for day :ds: compare foto_cadastro with the open versions, close what changed and open what is missing. Running the same day again must change nothing.">Escreva a carga do dia :ds: compare foto_cadastro com as versões abertas, feche o que mudou e abra o que falta. Rodar o mesmo dia de novo não pode mudar nada.</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="A versão de produção tem duas regras a mais. Casa que some da foto tem a versão fechada. E a foto do dia pode ser reenviada corrigida: refazer o dia :ds (o mais recente) precisa dar o mesmo que se a foto certa tivesse vindo de primeira." data-en="The production version has two more rules. A house missing from the snapshot has its version closed. And the day&#39;s snapshot can be resent corrected: redoing day :ds (the latest one) must give the same as if the right snapshot had come first.">A versão de produção tem duas regras a mais. Casa que some da foto tem a versão fechada. E a foto do dia pode ser reenviada corrigida: refazer o dia :ds (o mais recente) precisa dar o mesmo que se a foto certa tivesse vindo de primeira.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../upsert-merge-deduplicacao-cdc/">← <span data-pt="Atualizar sem duplicar" data-en="Update without duplicating">Atualizar sem duplicar</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../testes-de-qualidade-de-dados-sql/"><span data-pt="Testes que pegam" data-en="Tests that catch">Testes que pegam</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

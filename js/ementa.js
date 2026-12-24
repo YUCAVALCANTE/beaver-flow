@@ -132,5 +132,59 @@ window.EMENTA = {
   projetoFinal: {
     pt: "Projetar um pipeline de ponta a ponta para os indicadores da comunidade: diagrama de dependências, regras de qualidade, trilha de linhagem, evidências de reprocessamento e justificativa de custo e latência. No fim, você simula uma falha e mostra a recuperação.",
     en: "Design an end-to-end pipeline for the community's indicators: dependency diagram, quality rules, lineage trail, reprocessing evidence and a justification of cost and latency. At the end, you simulate a failure and show the recovery."
-  }
+  },
+
+  /* Nível avançado, igual a conteudo/avancado/indice.js (testes/avancado.test.mjs compara). mundo = o que abre a missão; 11 é o projeto final. */
+  avancado: [
+    {
+      arte: "estacao-comportas", nome: { pt: "Casa das Comportas", en: "Sluice House" },
+      tema: { pt: "A água que entra: carga incremental, upsert, diário de mudanças e contrato com a fonte.", en: "The water coming in: incremental loads, upserts, change logs and contracts with the source." },
+      missoes: [
+        { mundo: 2, titulo: { pt: "Só o que mudou", en: "Only what changed" }, resumo: { pt: "Carga incremental com marca-d'água: ler pouco, não repetir e não perder o que chega atrasado.", en: "Incremental loads with a watermark: read little, never repeat and never lose what arrives late." } },
+        { mundo: 4, titulo: { pt: "Atualizar sem duplicar", en: "Update without duplicating" }, resumo: { pt: "Deduplicação com janela, upsert que aguenta repetição e o diário de mudanças (CDC).", en: "Deduplication with window functions, an upsert that survives repeats and the change log (CDC)." } },
+        { mundo: 5, titulo: { pt: "A fonte mudou sem avisar", en: "The source changed unannounced" }, resumo: { pt: "Contrato de dados, versões de JSON, quarentena com motivo e reprocesso do que ficou parado.", en: "Data contracts, JSON versions, quarantine with reasons and reprocessing what was held back." } }
+      ]
+    },
+    {
+      arte: "estacao-oficina", nome: { pt: "Oficina de Modelos", en: "Model Workshop" },
+      tema: { pt: "A forma dos dados: fato e dimensão, histórico, testes e modelos que sabem de quem dependem.", en: "The shape of data: facts and dimensions, history, tests and models that know what they depend on." },
+      missoes: [
+        { mundo: 3, titulo: { pt: "Uma linha é o quê?", en: "What is one row?" }, resumo: { pt: "Grão, fato e dimensão: modelar para a soma nunca dobrar sozinha.", en: "Grain, facts and dimensions: modelling so a sum never doubles by itself." } },
+        { mundo: 4, titulo: { pt: "A casa mudou de bairro", en: "The house moved" }, resumo: { pt: "Histórico de dimensão tipo 2: fechar a versão antiga, abrir a nova e responder pelo que valia na época.", en: "Type 2 dimension history: close the old version, open the new one and answer with what was true at the time." } },
+        { mundo: 5, titulo: { pt: "Testes que pegam", en: "Tests that catch" }, resumo: { pt: "Testes de dados que acusam o defeito, calam quando está tudo bem e avisam se o volume estranhar.", en: "Data tests that flag the defect, stay quiet when all is well and warn when the volume looks odd." } },
+        { mundo: 9, titulo: { pt: "Modelos que se conhecem", en: "Models that know each other" }, resumo: { pt: "ref, source, camada de staging e modelos incrementais no estilo do dbt, rodando de verdade.", en: "ref, source, a staging layer and incremental models in dbt style, really running." } }
+      ]
+    },
+    {
+      arte: "estacao-torre", nome: { pt: "Torre do Sino", en: "Bell Tower" },
+      tema: { pt: "A hora de cada coisa: refazer o passado sem estragar o presente e escrever o DAG.", en: "The time for everything: redoing the past without breaking the present, and writing the DAG." },
+      missoes: [
+        { mundo: 6, titulo: { pt: "Refazer três dias", en: "Redo three days" }, resumo: { pt: "Rodada parametrizada pela data, troca de partição inteira e backfill sem estragar o que já estava certo.", en: "Runs parameterised by date, whole-partition replacement and backfill without breaking what was right." } },
+        { mundo: 6, titulo: { pt: "O mapa vira código", en: "The map becomes code" }, resumo: { pt: "Ler, consertar e escrever um DAG do Airflow em Python, com data, tentativas e uma porta de qualidade.", en: "Read, fix and write an Airflow DAG in Python, with dates, retries and a quality gate." } }
+      ]
+    },
+    {
+      arte: "estacao-corredeiras", nome: { pt: "Corredeiras", en: "Rapids" },
+      tema: { pt: "A água que não para: janelas, atrasados, offsets e quedas no meio da leitura.", en: "The water that never stops: windows, late events, offsets and crashes halfway through." },
+      missoes: [
+        { mundo: 7, titulo: { pt: "Quando a janela fecha", en: "When the window closes" }, resumo: { pt: "Tempo do evento, janelas fixas, deslizantes e de sessão, e a marca-d'água que decide quem chegou tarde.", en: "Event time, tumbling, hopping and session windows, and the watermark that decides who was late." } },
+        { mundo: 7, titulo: { pt: "A queda no meio da leitura", en: "The crash halfway through" }, resumo: { pt: "Partições, offsets e o que é preciso para o efeito acontecer uma vez só, mesmo com queda e reenvio.", en: "Partitions, offsets and what it takes for the effect to happen exactly once, even with crashes and resends." } }
+      ]
+    },
+    {
+      arte: "estacao-cais", nome: { pt: "Cais das Barcaças", en: "Barge Dock" },
+      tema: { pt: "O peso e o preço: shuffle, chave pesada, formato colunar e a conta do mês.", en: "Weight and price: shuffle, heavy keys, columnar formats and the monthly bill." },
+      missoes: [
+        { mundo: 8, titulo: { pt: "A chave que pesa demais", en: "The key that weighs too much" }, resumo: { pt: "Shuffle, desequilíbrio entre partições, agregação em duas fases e junção com sal.", en: "Shuffle, partition skew, two-phase aggregation and salted joins." } },
+        { mundo: 10, titulo: { pt: "Quanto custa esta pergunta", en: "What does this question cost" }, resumo: { pt: "Formato colunar, poda de partições, arquivos pequenos e a conta no fim do mês.", en: "Columnar formats, partition pruning, small files and the bill at the end of the month." } }
+      ]
+    },
+    {
+      arte: "ilha-11", nome: { pt: "A noite da cheia", en: "The night of the flood" },
+      tema: { pt: "O projeto: um pipeline inteiro, seu, posto à prova com tudo o que dá errado.", en: "The project: a whole pipeline, yours, put to the test with everything that goes wrong." },
+      missoes: [
+        { mundo: 11, titulo: { pt: "Projeto: a noite da cheia", en: "Project: the night of the flood" }, resumo: { pt: "Um pipeline inteiro, em quatro arquivos, conferido com lotes repetidos, atrasados, com defeito e com queda.", en: "A whole pipeline, in four files, checked with repeated, late, defective batches and crashes." } }
+      ]
+    }
+  ]
 };

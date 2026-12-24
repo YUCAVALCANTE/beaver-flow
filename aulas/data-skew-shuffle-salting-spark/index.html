@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Data skew, shuffle e salting em Spark: aula avançada · Beaver.flow</title>
+<meta name="description" content="Shuffle, desequilíbrio entre partições, agregação em duas fases e junção com sal.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/data-skew-shuffle-salting-spark/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Data skew, shuffle e salting em Spark: aula avançada · Beaver.flow">
+<meta property="og:description" content="Shuffle, desequilíbrio entre partições, agregação em duas fases e junção com sal.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/data-skew-shuffle-salting-spark/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Data skew, shuffle e salting em Spark: aula avançada",
+  "description": "Shuffle, desequilíbrio entre partições, agregação em duas fases e junção com sal.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/data-skew-shuffle-salting-spark/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-cais.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Cais das Barcaças" data-en="Advanced level · Barge Dock">Nível avançado · Cais das Barcaças</span></p>
+      <h1 data-pt="Data skew, shuffle e salting em Spark: aula avançada" data-en="Data skew, shuffle and salting in Spark: advanced lesson">Data skew, shuffle e salting em Spark: aula avançada</h1>
+      <p class="lead" data-pt="Shuffle, desequilíbrio entre partições, agregação em duas fases e junção com sal." data-en="Shuffle, partition skew, two-phase aggregation and salted joins.">Shuffle, desequilíbrio entre partições, agregação em duas fases e junção com sal.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/chave-pesada"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 08 · Scale. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 08 · Scale. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 08 · Scale. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="A chave que pesa demais" data-en="The key that weighs too much">A chave que pesa demais</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Shuffle: cada chave no seu barco" data-en="Shuffle: each key in its boat">Shuffle: cada chave no seu barco</h2>
+        <p data-pt="Para somar por bacia ou juntar duas tabelas grandes, um motor como o Spark precisa pôr todas as linhas da mesma chave na mesma máquina. Ele faz uma conta com a chave e manda a linha pela rede. Isso é o shuffle, e costuma ser a parte cara do trabalho." data-en="To sum by basin or join two large tables, an engine such as Spark must put every row with the same key on the same machine. It runs a calculation on the key and sends the row over the network. That is the shuffle, usually the expensive part of the job.">Para somar por bacia ou juntar duas tabelas grandes, um motor como o Spark precisa pôr todas as linhas da mesma chave na mesma máquina. Ele faz uma conta com a chave e manda a linha pela rede. Isso é o shuffle, e costuma ser a parte cara do trabalho.</p>
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela 1" data-aria-pt="Tabela 1" data-aria-en="Table 1"><table class="tabela"><thead><tr><th scope="col" data-pt="tarefa" data-en="task">tarefa</th><th scope="col" data-pt="linhas" data-en="rows">linhas</th><th scope="col" data-pt="tempo" data-en="time">tempo</th></tr></thead><tbody><tr><td data-pt="1" data-en="1">1</td><td data-pt="184.000" data-en="184.000">184.000</td><td data-pt="55 s" data-en="55 s">55 s</td></tr><tr><td data-pt="2" data-en="2">2</td><td data-pt="179.000" data-en="179.000">179.000</td><td data-pt="52 s" data-en="52 s">52 s</td></tr><tr><td data-pt="7" data-en="7">7</td><td data-pt="6.690.000" data-en="6.690.000">6.690.000</td><td data-pt="39 min" data-en="39 min">39 min</td></tr><tr><td data-pt="20" data-en="20">20</td><td data-pt="188.000" data-en="188.000">188.000</td><td data-pt="56 s" data-en="56 s">56 s</td></tr></tbody></table></div>
+        <p class="small" data-pt="O sinal na tela do Spark: a mediana é de segundos e o máximo é de minutos. Valores simulados." data-en="The sign in the Spark UI: the median is seconds and the maximum is minutes. Simulated values.">O sinal na tela do Spark: a mediana é de segundos e o máximo é de minutos. Valores simulados.</p>
+        <p data-pt="O estágio só acaba quando a última tarefa acaba. Dobrar as máquinas não ajuda: a chave pesada continua inteira numa só. Isso se chama skew, ou desequilíbrio. Um suspeito comum é o vazio: se 30% das linhas têm chave NULL, todas vão juntas." data-en="The stage only ends when the last task ends. Doubling the machines does not help: the heavy key stays whole on one of them. This is called skew. A common suspect is the empty value: if 30% of the rows have a NULL key, they all go together.">O estágio só acaba quando a última tarefa acaba. Dobrar as máquinas não ajuda: a chave pesada continua inteira numa só. Isso se chama skew, ou desequilíbrio. Um suspeito comum é o vazio: se 30% das linhas têm chave NULL, todas vão juntas.</p>
+        <p data-pt="Três saídas, da mais simples à mais trabalhosa. Se um lado da junção é pequeno, mande uma cópia dele para todas as máquinas (broadcast) e não há shuffle do lado grande. Se é soma, faça em duas fases: parcial em cada pedaço, final depois. Se é junção de dois lados grandes, espalhe a chave pesada com um sal, um número a mais na chave. O Spark 3.2 em diante já tenta dividir partições pesadas em junções sozinho (AQE), e nem sempre basta." data-en="Three ways out, from simplest to hardest. If one side of the join is small, send a copy of it to every machine (broadcast) and the large side is not shuffled. If it is a sum, do it in two phases: partial in each piece, final afterwards. If it joins two large sides, spread the heavy key with a salt, an extra number in the key. Spark 3.2 and later already tries to split heavy join partitions by itself (AQE), and it is not always enough.">Três saídas, da mais simples à mais trabalhosa. Se um lado da junção é pequeno, mande uma cópia dele para todas as máquinas (broadcast) e não há shuffle do lado grande. Se é soma, faça em duas fases: parcial em cada pedaço, final depois. Se é junção de dois lados grandes, espalhe a chave pesada com um sal, um número a mais na chave. O Spark 3.2 em diante já tenta dividir partições pesadas em junções sozinho (AQE), e nem sempre basta.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="São 10.000.000 de linhas e 65% delas têm a mesma chave. O trabalho usa 20 tarefas e agrupa por essa chave, sem soma parcial antes. Quantas linhas, no mínimo, a tarefa mais pesada processa?" data-en="There are 10,000,000 rows and 65% of them have the same key. The job uses 20 tasks and groups by that key, with no partial sum before. How many rows, at least, does the heaviest task process?">São 10.000.000 de linhas e 65% delas têm a mesma chave. O trabalho usa 20 tarefas e agrupa por essa chave, sem soma parcial antes. Quantas linhas, no mínimo, a tarefa mais pesada processa?</span></li>
+        <li><span data-pt="Ache as chaves pesadas: as que têm mais de 3 vezes a média de linhas por chave. Colunas: id_bacia, linhas, parte (percentual do total, sem arredondar). O vazio também é uma chave." data-en="Find the heavy keys: those with more than 3 times the average rows per key. Columns: id_bacia, linhas, parte (percentage of the total, unrounded). Empty is a key too.">Ache as chaves pesadas: as que têm mais de 3 vezes a média de linhas por chave. Colunas: id_bacia, linhas, parte (percentual do total, sem arredondar). O vazio também é uma chave.</span></li>
+        <li><span data-pt="Calcule a média de litros por bacia em duas fases. Fase 1, tabela parcial: soma e n por (id_bacia, sal), com sal = id_leitura % 4. Fase 2, media_bacia, usando só a parcial. As tabelas começam vazias a cada rodada." data-en="Compute the average litres per basin in two phases. Phase 1, table parcial: soma and n per (id_bacia, sal), with sal = id_leitura % 4. Phase 2, media_bacia, using only parcial. Both tables start empty on each run.">Calcule a média de litros por bacia em duas fases. Fase 1, tabela parcial: soma e n por (id_bacia, sal), com sal = id_leitura % 4. Fase 2, media_bacia, usando só a parcial. As tabelas começam vazias a cada rodada.</span></li>
+        <li><span data-pt="Junção de 2 bilhões de leituras com o cadastro de casas, 800 MB em Parquet. Cada máquina tem 4 GB de memória, divididos entre 4 tarefas ao mesmo tempo. Alguém propõe forçar o broadcast do cadastro. Qual a melhor resposta?" data-en="A join of 2 billion readings with the house list, 800 MB in Parquet. Each machine has 4 GB of memory, shared by 4 tasks at once. Someone suggests forcing a broadcast of the house list. What is the best answer?">Junção de 2 bilhões de leituras com o cadastro de casas, 800 MB em Parquet. Cada máquina tem 4 GB de memória, divididos entre 4 tarefas ao mesmo tempo. Alguém propõe forçar o broadcast do cadastro. Qual a melhor resposta?</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Monte a junção com sal. lado_fato: cada leitura com sal = id_leitura % 4 se a bacia está em pesadas, 0 se não. lado_dim: a bacia pesada repetida com sal 0 a 3, as outras uma vez com sal 0. por_nome: litros por nome, juntando os dois lados por (id_bacia, sal). Bacia fora do cadastro não entra no total." data-en="Build the salted join. lado_fato: each reading with sal = id_leitura % 4 if the basin is in pesadas, 0 otherwise. lado_dim: the heavy basin repeated with sal 0 to 3, the others once with sal 0. por_nome: litres per nome, joining both sides by (id_bacia, sal). Basins not in the list do not enter the total.">Monte a junção com sal. lado_fato: cada leitura com sal = id_leitura % 4 se a bacia está em pesadas, 0 se não. lado_dim: a bacia pesada repetida com sal 0 a 3, as outras uma vez com sal 0. por_nome: litros por nome, juntando os dois lados por (id_bacia, sal). Bacia fora do cadastro não entra no total.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../kafka-offsets-exactly-once/">← <span data-pt="A queda no meio da leitura" data-en="The crash halfway through">A queda no meio da leitura</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../dbt-modelos-incrementais-ref-staging/"><span data-pt="Modelos que se conhecem" data-en="Models that know each other">Modelos que se conhecem</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 # Gera as imagens de img/maquete/ (diorama do rio, 11 ilhas, margem e jangada das lições, bichos, pacotes e ícones).
 # Preparar:  python3.11 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy==5.0.1 pillow numpy
-# Usar:      /tmp/bl/bin/python ferramentas/arte/gerar_maquete.py [diorama | ilhas | 1..11 | margem | bichos | pacotes]
+# Usar:      /tmp/bl/bin/python ferramentas/arte/gerar_maquete.py [diorama | ilhas | 1..11 | margem | bichos | pacotes | represa | estacoes | comportas | oficina | torre | corredeiras | cais]
 # RASCUNHO=.5 renderiza menor, para conferir rápido. As letras das placas usam FONTE (padrão: DejaVu Sans Bold).
 import io, os, sys, tempfile, base64
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from maquete import *
-import bichos, cenario
+import bichos, cenario, represa
 from PIL import Image, ImageOps
 
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'img'); SAIDA = os.path.join(IMG, 'maquete'); os.makedirs(SAIDA, exist_ok=True)
@@ -40,6 +40,20 @@ def margem():
     limpa(6); grupo(cenario.jangada, gira=-14); luz_dia(); camera((0, 0, .42), 3.9); grava('jangada', 520, 320, 48, 84)
 
 
+def estacao(nome):  # estações do nível avançado, na mesma moldura das ilhas
+    n, f = represa.ESTACOES[nome]; limpa(n + 2); f(); luz_dia(); camera((0, 0, .21), 260 / 24); grava(f'estacao-{nome}', 680, 458, 48, 82)
+
+
+def panorama():
+    limpa(21); represa.panorama(); sol(d=(.45, .7, -.8)); area(0, -14, 9, 700, 12, '#FFF3DE'); camera((0, 0, 1.62), 30); grava('represa', 2200, 860, 40, 80); fechar_vaos()
+
+
+def fechar_vaos():
+    """abaixo da passarela nada é céu: a fresta ao lado das quedas vira madeira na sombra"""
+    f = os.path.join(SAIDA, 'represa.webp'); im = Image.open(f).convert('RGBA'); y = int(im.height * .44)
+    baixo = im.crop((0, y, im.width, im.height)); fundo = Image.new('RGBA', baixo.size, '#4A3220'); fundo.alpha_composite(baixo); im.paste(fundo, (0, y)); im.save(f, quality=84, method=6)
+
+
 def estudio(alvo, larg, elev=12): sol(3.4, d=(.5, .6, -.8)); area(-5, -6, 5, 420, 4, '#FFF3DE', (0, 0, 1)); area(5, 2, 5, 300, 3, '#CFE6FF', (0, 0, 1)); camera(alvo, larg, elev=elev)
 
 
@@ -61,6 +75,7 @@ def pacotes():
     for n, c in (('cru', '#6B4C33'), ('bronze', 'bronze'), ('silver', 'silver'), ('gold', 'gold'), ('repetido', 'telha')): limpa(); grupo(cenario.pacote, c, gira=28); estudio((0, 0, .32), 1.75, 28); grava('pacote-' + n, 84, 72, 48, 88)
 
 
-G = dict(diorama=diorama, margem=margem, bichos=grupo_bichos, pacotes=pacotes, ilhas=lambda: [ilha(n) for n in cenario.ILHAS])
+G = dict(diorama=diorama, margem=margem, bichos=grupo_bichos, pacotes=pacotes, ilhas=lambda: [ilha(n) for n in cenario.ILHAS], represa=panorama,
+         estacoes=lambda: [estacao(n) for n in represa.ESTACOES], **{n: (lambda n=n: estacao(n)) for n in represa.ESTACOES})
 if __name__ == '__main__':
-    for a in sys.argv[1:] or G: ilha(int(a)) if a.isdigit() else G[a]()
+    for a in sys.argv[1:] or ('diorama', 'margem', 'bichos', 'pacotes', 'ilhas', 'represa', 'estacoes'): ilha(int(a)) if a.isdigit() else G[a]()

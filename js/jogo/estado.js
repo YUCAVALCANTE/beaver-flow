@@ -1,11 +1,13 @@
 // Beaver.flow: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
+import { IDS_AVANCADAS } from '../../conteudo/avancado/indice.js';
 const CHAVE = 'beaver-flow:v1';
+const RASCUNHOS = 'beaver-flow:rascunhos'; // o que a pessoa escreveu nos exercícios de código (fica só no aparelho)
 const VERSAO = 1;
 
 const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, metricas: true, som: true },
-  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, liberado: 0,
+  missoes: {}, avancado: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, liberado: 0,
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -34,16 +36,14 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberado } = E;
-  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberado };
+  const { missoes, avancado, licoes, dias, meta, revisao, revisoes, antesVisto, liberado } = E;
+  return { v: VERSAO, missoes, avancado, licoes, dias, meta, revisao, revisoes, antesVisto, liberado };
 }
 
-// Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
-export function juntarProgresso(nuvem) {
-  if (!nuvem || nuvem.v !== VERSAO) return;
-  for (const [id, m] of Object.entries(nuvem.missoes || {})) {
-    const l = E.missoes[id];
-    if (!l) { E.missoes[id] = m; continue; }
+function juntarMissoes(aqui, la) {
+  for (const [id, m] of Object.entries(la || {})) {
+    const l = aqui[id];
+    if (!l) { aqui[id] = m; continue; }
     l.etapas = { ...m.etapas, ...l.etapas };
     l.transf = l.transf || m.transf || null;
     l.concluida = l.concluida || m.concluida;
@@ -53,6 +53,13 @@ export function juntarProgresso(nuvem) {
     l.erros = [...(m.erros || []), ...(l.erros || [])].slice(-10);
     l.passo = Math.max(l.passo || 0, m.passo || 0);
   }
+}
+
+// Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
+export function juntarProgresso(nuvem) {
+  if (!nuvem || nuvem.v !== VERSAO) return;
+  juntarMissoes(E.missoes, nuvem.missoes);
+  juntarMissoes(E.avancado, nuvem.avancado);
   E.licoes = { ...nuvem.licoes, ...E.licoes };
   E.dias = [...new Set([...(nuvem.dias || []), ...E.dias])].sort((a, b) => a - b).slice(-400);
   if (!E.meta?.porSemana && nuvem.meta?.porSemana) E.meta = nuvem.meta;
@@ -66,10 +73,13 @@ export function juntarProgresso(nuvem) {
   salvar();
 }
 
-export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; salvar(); }
+export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; try { localStorage.removeItem(RASCUNHOS); } catch { /* sem armazenamento */ } salvar(); }
 
+// As missões avançadas ficam numa chave à parte: "missoes" é o que a conta usa para conferir o certificado.
+const ehAvancada = id => IDS_AVANCADAS.includes(id);
 export function missao(id) {
-  return E.missoes[id] || (E.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [] });
+  const onde = ehAvancada(id) ? E.avancado : E.missoes;
+  return onde[id] || (onde[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [] });
 }
 
 export function registrarAtividade() {
@@ -93,7 +103,7 @@ export function registrarErro(id, texto) {
   m.erros = [...(m.erros || []), String(texto).slice(0, 200)].slice(-10);
   salvar();
 }
-export function salvarPasso(id, passo) { missao(id).passo = passo; E.ultima = id; salvar(); }
+export function salvarPasso(id, passo) { missao(id).passo = passo; E[ehAvancada(id) ? 'ultimaAv' : 'ultima'] = id; salvar(); }
 export function concluirMissao(id) {
   const m = missao(id);
   if (!m.concluida) { m.concluida = true; m.concluidaEm = Date.now(); }
@@ -127,4 +137,13 @@ export function inicioDaSemana(d = hoje()) { return d - ((d + 3) % 7); }
 export function diasNaSemana(d = hoje()) {
   const ini = inicioDaSemana(d);
   return E.dias.filter(x => x >= ini && x <= d).length;
+}
+
+// ---------- rascunhos de código ----------
+const lerRascunhos = () => { try { return JSON.parse(localStorage.getItem(RASCUNHOS)) || {}; } catch { return {}; } };
+export const rascunho = chave => lerRascunhos()[chave] || {};
+export function guardarRascunho(chave, codigos) {
+  const r = lerRascunhos();
+  if (codigos) r[chave] = codigos; else delete r[chave];
+  try { localStorage.setItem(RASCUNHOS, JSON.stringify(r)); } catch { /* sem espaço: o texto segue na tela */ }
 }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Backfill e reprocessamento idempotente em SQL: aula avançada · Beaver.flow</title>
+<meta name="description" content="Rodada parametrizada pela data, troca de partição inteira e backfill sem estragar o que já estava certo.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/backfill-reprocessamento-idempotente/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Backfill e reprocessamento idempotente em SQL: aula avançada · Beaver.flow">
+<meta property="og:description" content="Rodada parametrizada pela data, troca de partição inteira e backfill sem estragar o que já estava certo.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/backfill-reprocessamento-idempotente/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Backfill e reprocessamento idempotente em SQL: aula avançada",
+  "description": "Rodada parametrizada pela data, troca de partição inteira e backfill sem estragar o que já estava certo.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/backfill-reprocessamento-idempotente/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-torre.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Torre do Sino" data-en="Advanced level · Bell Tower">Nível avançado · Torre do Sino</span></p>
+      <h1 data-pt="Backfill e reprocessamento idempotente em SQL: aula avançada" data-en="Backfill and idempotent reprocessing in SQL: advanced lesson">Backfill e reprocessamento idempotente em SQL: aula avançada</h1>
+      <p class="lead" data-pt="Rodada parametrizada pela data, troca de partição inteira e backfill sem estragar o que já estava certo." data-en="Runs parameterised by date, whole-partition replacement and backfill without breaking what was right.">Rodada parametrizada pela data, troca de partição inteira e backfill sem estragar o que já estava certo.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/refazer-tres-dias"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 06 · Schedule. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 06 · Schedule. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 06 · Schedule. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Refazer três dias" data-en="Redo three days">Refazer três dias</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="A rodada tem uma data, e ela não é hoje" data-en="The run has a date, and it is not today">A rodada tem uma data, e ela não é hoje</h2>
+        <p data-pt="Um pipeline que pergunta as horas ao relógio só sabe fazer hoje. Se a data vem de fora, a mesma rodada faz hoje, ontem ou o dia 2 de março. E se a rodada troca a partição inteira do seu dia, repetir não soma: substitui." data-en="A pipeline that asks the clock only knows how to do today. If the date comes from outside, the same run does today, yesterday or 2 March. And if the run replaces the whole partition of its day, repeating does not add: it replaces.">Um pipeline que pergunta as horas ao relógio só sabe fazer hoje. Se a data vem de fora, a mesma rodada faz hoje, ontem ou o dia 2 de março. E se a rodada troca a partição inteira do seu dia, repetir não soma: substitui.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="BEGIN;
+DELETE FROM painel WHERE data = :ds;     -- esvazia a gaveta do dia
+INSERT INTO painel
+SELECT data, COUNT(*) FROM visitas
+WHERE data = :ds                         -- a mesma data na leitura
+GROUP BY data;
+COMMIT;" data-en="BEGIN;
+DELETE FROM painel WHERE data = :ds;     -- esvazia a gaveta do dia
+INSERT INTO painel
+SELECT data, COUNT(*) FROM visitas
+WHERE data = :ds                         -- a mesma data na leitura
+GROUP BY data;
+COMMIT;">BEGIN;
+DELETE FROM painel WHERE data = :ds;     -- esvazia a gaveta do dia
+INSERT INTO painel
+SELECT data, COUNT(*) FROM visitas
+WHERE data = :ds                         -- a mesma data na leitura
+GROUP BY data;
+COMMIT;</code></pre>
+        <p class="small" data-pt="Troca de partição: a data aparece no DELETE e no SELECT" data-en="Partition replacement: the date appears in the DELETE and in the SELECT">Troca de partição: a data aparece no DELETE e no SELECT</p>
+        <p data-pt="Por que não um upsert? Imagine que a Ilha tinha 40 litros no dia 2 e a correção mostrou que aquelas leituras eram de outro dia. O upsert atualiza os bairros que ainda existem e deixa a linha velha da Ilha lá, para sempre. Trocar a partição inteira também apaga o que deixou de existir." data-en="Why not an upsert? Imagine the Island had 40 litres on day 2 and the correction showed those readings belonged to another day. The upsert updates the neighbourhoods that still exist and leaves the old Island row there forever. Replacing the whole partition also removes what no longer exists.">Por que não um upsert? Imagine que a Ilha tinha 40 litros no dia 2 e a correção mostrou que aquelas leituras eram de outro dia. O upsert atualiza os bairros que ainda existem e deixa a linha velha da Ilha lá, para sempre. Trocar a partição inteira também apaga o que deixou de existir.</p>
+        <p data-pt="Em tabelas Iceberg e Delta, o mesmo desenho aparece como INSERT OVERWRITE da partição. No BigQuery, como DELETE e INSERT do dia na mesma transação. Refazer uma faixa de dias antigos se chama backfill." data-en="On Iceberg and Delta tables the same design appears as INSERT OVERWRITE of the partition. On BigQuery, as DELETE and INSERT of the day in the same transaction. Redoing a range of old days is called a backfill.">Em tabelas Iceberg e Delta, o mesmo desenho aparece como INSERT OVERWRITE da partição. No BigQuery, como DELETE e INSERT do dia na mesma transação. Refazer uma faixa de dias antigos se chama backfill.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Só o dia 10 de março foi corrigido. O painel guarda, para cada dia, a soma daquele dia com os 6 anteriores. Hoje é dia 30. Quantos dias do painel precisam ser refeitos?" data-en="Only 10 March was corrected. The dashboard stores, for each day, the sum of that day and the 6 before it. Today is the 30th. How many days of the dashboard must be redone?">Só o dia 10 de março foi corrigido. O painel guarda, para cada dia, a soma daquele dia com os 6 anteriores. Hoje é dia 30. Quantos dias do painel precisam ser refeitos?</span></li>
+        <li><span data-pt="Este script soma o Gold do dia, mas usa a tabela inteira e só acrescenta. Conserte: a rodada de :ds troca apenas o dia :ds, quantas vezes for preciso." data-en="This script builds Gold for the day, but it uses the whole table and only appends. Fix it: the :ds run replaces only day :ds, as many times as needed.">Este script soma o Gold do dia, mas usa a tabela inteira e só acrescenta. Conserte: a rodada de :ds troca apenas o dia :ds, quantas vezes for preciso.</span></li>
+        <li><span data-pt="Uma tarefa leva 5 minutos até falhar. Ela tem 3 novas tentativas (retries=3), com 2 minutos de espera antes de cada uma. Quantos minutos do início até a falha definitiva, se todas falharem?" data-en="A task takes 5 minutes to fail. It has 3 retries (retries=3), with a 2-minute wait before each. How many minutes from the start to the final failure, if they all fail?">Uma tarefa leva 5 minutos até falhar. Ela tem 3 novas tentativas (retries=3), com 2 minutos de espera antes de cada uma. Quantos minutos do início até a falha definitiva, se todas falharem?</span></li>
+        <li><span data-pt="É preciso refazer 90 dias do Silver por causa de uma regra corrigida. A fonte é a API dos medidores, que guarda 30 dias, e o Bronze tem tudo. Como fazer?" data-en="90 days of Silver must be redone because of a corrected rule. The source is the meters API, which keeps 30 days, and Bronze has everything. How to do it?">É preciso refazer 90 dias do Silver por causa de uma regra corrigida. A fonte é a API dos medidores, que guarda 30 dias, e o Bronze tem tudo. Como fazer?</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Escreva o backfill de uma faixa. A tabela pedido traz o começo (de) e o fim (ate). Para cada dia da faixa e cada bairro de bairros: litros do dia (0 se não houve leitura) e soma3, a soma do dia com os 2 anteriores. Fora da faixa, nada muda." data-en="Write a range backfill. The table pedido brings the start (de) and the end (ate). For each day in the range and each neighbourhood in bairros: litros of the day (0 if no reading) and soma3, the sum of the day and the 2 before it. Outside the range, nothing changes.">Escreva o backfill de uma faixa. A tabela pedido traz o começo (de) e o fim (ate). Para cada dia da faixa e cada bairro de bairros: litros do dia (0 se não houve leitura) e soma3, a soma do dia com os 2 anteriores. Fora da faixa, nada muda.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../contrato-de-dados-quarentena-json/">← <span data-pt="A fonte mudou sem avisar" data-en="The source changed unannounced">A fonte mudou sem avisar</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../airflow-dag-python-na-pratica/"><span data-pt="O mapa vira código" data-en="The map becomes code">O mapa vira código</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

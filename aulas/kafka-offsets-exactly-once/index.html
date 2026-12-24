@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Offsets, partições e exactly-once na prática: aula avançada · Beaver.flow</title>
+<meta name="description" content="Partições, offsets e o que é preciso para o efeito acontecer uma vez só, mesmo com queda e reenvio.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/kafka-offsets-exactly-once/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Offsets, partições e exactly-once na prática: aula avançada · Beaver.flow">
+<meta property="og:description" content="Partições, offsets e o que é preciso para o efeito acontecer uma vez só, mesmo com queda e reenvio.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/kafka-offsets-exactly-once/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Offsets, partições e exactly-once na prática: aula avançada",
+  "description": "Partições, offsets e o que é preciso para o efeito acontecer uma vez só, mesmo com queda e reenvio.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/kafka-offsets-exactly-once/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-corredeiras.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Corredeiras" data-en="Advanced level · Rapids">Nível avançado · Corredeiras</span></p>
+      <h1 data-pt="Offsets, partições e exactly-once na prática: aula avançada" data-en="Offsets, partitions and exactly-once in practice: advanced lesson">Offsets, partições e exactly-once na prática: aula avançada</h1>
+      <p class="lead" data-pt="Partições, offsets e o que é preciso para o efeito acontecer uma vez só, mesmo com queda e reenvio." data-en="Partitions, offsets and what it takes for the effect to happen exactly once, even with crashes and resends.">Partições, offsets e o que é preciso para o efeito acontecer uma vez só, mesmo com queda e reenvio.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/offsets-e-queda"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 07 · Rapids. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 07 · Rapids. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 07 · Rapids. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="A queda no meio da leitura" data-en="The crash halfway through">A queda no meio da leitura</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="A fila não esquece; quem esquece é o leitor" data-en="The queue does not forget; the reader does">A fila não esquece; quem esquece é o leitor</h2>
+        <p data-pt="Numa fila como o Kafka, a mensagem fica guardada e cada leitor anota até onde leu. Essa anotação é o offset. Quando o leitor cai e volta, ele recomeça da última anotação. Tudo depende de quando a anotação é feita." data-en="In a queue such as Kafka the message stays stored and each reader notes how far it has read. That note is the offset. When the reader crashes and returns, it restarts from the last note. Everything depends on when the note is made.">Numa fila como o Kafka, a mensagem fica guardada e cada leitor anota até onde leu. Essa anotação é o offset. Quando o leitor cai e volta, ele recomeça da última anotação. Tudo depende de quando a anotação é feita.</p>
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela 1" data-aria-pt="Tabela 1" data-aria-en="Table 1"><table class="tabela"><thead><tr><th scope="col" data-pt="Ordem" data-en="Order">Ordem</th><th scope="col" data-pt="Queda entre os dois passos" data-en="Crash between the two steps">Queda entre os dois passos</th><th scope="col" data-pt="Nome" data-en="Name">Nome</th></tr></thead><tbody><tr><td data-pt="anota, depois grava" data-en="note, then write">anota, depois grava</td><td data-pt="a mensagem se perde" data-en="the message is lost">a mensagem se perde</td><td data-pt="no máximo uma vez" data-en="at most once">no máximo uma vez</td></tr><tr><td data-pt="grava, depois anota" data-en="write, then note">grava, depois anota</td><td data-pt="a mensagem é gravada de novo" data-en="the message is written again">a mensagem é gravada de novo</td><td data-pt="pelo menos uma vez" data-en="at least once">pelo menos uma vez</td></tr><tr><td data-pt="grava e anota juntos" data-en="write and note together">grava e anota juntos</td><td data-pt="nenhum dos dois aconteceu" data-en="neither happened">nenhum dos dois aconteceu</td><td data-pt="efeito de uma vez só" data-en="effect of exactly once">efeito de uma vez só</td></tr></tbody></table></div>
+        <p data-pt="Para juntar os dois, há dois caminhos. Se o resultado mora num banco, guarde o offset no mesmo banco e na mesma transação. Se não dá, aceite a repetição e torne a gravação idempotente, com uma chave por evento." data-en="There are two ways to put them together. If the result lives in a database, store the offset in the same database and the same transaction. If you cannot, accept repeats and make the write idempotent, with a key per event.">Para juntar os dois, há dois caminhos. Se o resultado mora num banco, guarde o offset no mesmo banco e na mesma transação. Se não dá, aceite a repetição e torne a gravação idempotente, com uma chave por evento.</p>
+        <p data-pt="A fila se divide em partições. A ordem só é garantida dentro de uma partição, e a chave da mensagem decide para qual ela vai. Num grupo de leitores, cada partição é lida por um leitor de cada vez." data-en="The queue is split into partitions. Order is only guaranteed inside a partition, and the message key decides which one it goes to. In a consumer group, each partition is read by one reader at a time.">A fila se divide em partições. A ordem só é garantida dentro de uma partição, e a chave da mensagem decide para qual ela vai. Num grupo de leitores, cada partição é lida por um leitor de cada vez.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="O leitor grava cada mensagem na hora e anota o offset a cada 100. Ele processou a de número 476 e caiu. Quantas mensagens ele vai processar de novo ao voltar?" data-en="The reader writes each message right away and notes the offset every 100. It processed number 476 and crashed. How many messages will it process again when it returns?">O leitor grava cada mensagem na hora e anota o offset a cada 100. Ele processou a de número 476 e caiu. Quantas mensagens ele vai processar de novo ao voltar?</span></li>
+        <li><span data-pt="O fluxo traz abrir e fechar de comportas, e a ordem dentro de cada comporta importa. São 40 comportas e 8 partições. Qual chave usar nas mensagens?" data-en="The stream carries sluice gates opening and closing, and order within each gate matters. There are 40 gates and 8 partitions. Which key should the messages use?">O fluxo traz abrir e fechar de comportas, e a ordem dentro de cada comporta importa. São 40 comportas e 8 partições. Qual chave usar nas mensagens?</span></li>
+        <li><span data-pt="Escreva o passo do leitor: some em consumo as mensagens da fila depois da posição anotada e anote a nova posição. Vou derrubá-lo depois de cada comando e ligar de novo." data-en="Write the reader step: add into consumo the messages in fila after the noted position and note the new position. I will crash it after each command and switch it back on.">Escreva o passo do leitor: some em consumo as mensagens da fila depois da posição anotada e anote a nova posição. Vou derrubá-lo depois de cada comando e ligar de novo.</span></li>
+        <li><span data-pt="A fila tem 6 partições e o grupo tem 6 leitores no limite. O atraso cresce. Você sobe mais 2 leitores no mesmo grupo. O que acontece?" data-en="The queue has 6 partitions and the group has 6 readers at their limit. The lag grows. You add 2 more readers to the same group. What happens?">A fila tem 6 partições e o grupo tem 6 leitores no limite. O atraso cresce. Você sobe mais 2 leitores no mesmo grupo. O que acontece?</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Agora a fila tem partições e quem envia repete: o mesmo id_evento pode vir em outra posição, ou em outra partição. Escreva a rodada: no máximo 3 mensagens por partição, cada evento soma uma vez só na vida, e uma queda não estraga nada. A tabela vistos guarda os ids já somados." data-en="Now the queue has partitions and the sender repeats: the same id_evento may come at another position, or in another partition. Write the run: at most 3 messages per partition, each event is added once in its life, and a crash breaks nothing. The table vistos keeps the ids already added.">Agora a fila tem partições e quem envia repete: o mesmo id_evento pode vir em outra posição, ou em outra partição. Escreva a rodada: no máximo 3 mensagens por partição, cada evento soma uma vez só na vida, e uma queda não estraga nada. A tabela vistos guarda os ids já somados.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../streaming-janelas-watermark-dados-atrasados/">← <span data-pt="Quando a janela fecha" data-en="When the window closes">Quando a janela fecha</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../data-skew-shuffle-salting-spark/"><span data-pt="A chave que pesa demais" data-en="The key that weighs too much">A chave que pesa demais</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

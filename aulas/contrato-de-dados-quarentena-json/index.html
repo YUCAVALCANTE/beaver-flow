@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Contrato de dados, evolução de esquema e quarentena: aula avançada · Beaver.flow</title>
+<meta name="description" content="Contrato de dados, versões de JSON, quarentena com motivo e reprocesso do que ficou parado.">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/contrato-de-dados-quarentena-json/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Contrato de dados, evolução de esquema e quarentena: aula avançada · Beaver.flow">
+<meta property="og:description" content="Contrato de dados, versões de JSON, quarentena com motivo e reprocesso do que ficou parado.">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/contrato-de-dados-quarentena-json/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Contrato de dados, evolução de esquema e quarentena: aula avançada",
+  "description": "Contrato de dados, versões de JSON, quarentena com motivo e reprocesso do que ficou parado.",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/contrato-de-dados-quarentena-json/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-comportas.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Casa das Comportas" data-en="Advanced level · Sluice House">Nível avançado · Casa das Comportas</span></p>
+      <h1 data-pt="Contrato de dados, evolução de esquema e quarentena: aula avançada" data-en="Data contracts, schema evolution and quarantine: advanced lesson">Contrato de dados, evolução de esquema e quarentena: aula avançada</h1>
+      <p class="lead" data-pt="Contrato de dados, versões de JSON, quarentena com motivo e reprocesso do que ficou parado." data-en="Data contracts, JSON versions, quarantine with reasons and reprocessing what was held back.">Contrato de dados, versões de JSON, quarentena com motivo e reprocesso do que ficou parado.</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/fonte-mudou"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 05 · Quality. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 05 · Quality. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 05 · Quality. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="A fonte mudou sem avisar" data-en="The source changed unannounced">A fonte mudou sem avisar</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Guarde o que veio, prometa o que entrega" data-en="Keep what came, promise what you deliver">Guarde o que veio, prometa o que entrega</h2>
+        <p data-pt="O Bronze guarda o JSON como chegou, sem interpretar. A leitura acontece no caminho para o Silver, e lá vale um contrato: quais campos, de que tipo, em que unidade, com que prazo e quem avisa antes de mudar." data-en="Bronze keeps the JSON as it arrived, without interpreting it. Reading happens on the way to Silver, where a contract applies: which fields, of what type, in which unit, by when, and who warns before a change.">O Bronze guarda o JSON como chegou, sem interpretar. A leitura acontece no caminho para o Silver, e lá vale um contrato: quais campos, de que tipo, em que unidade, com que prazo e quem avisa antes de mudar.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="SELECT id_evento,
+       json_extract(corpo, &#39;$.casa&#39;)          AS id_casa,
+       json_extract(corpo, &#39;$.consumo.valor&#39;) AS valor   -- campo dentro de campo
+FROM bronze_eventos;" data-en="SELECT id_evento,
+       json_extract(corpo, &#39;$.casa&#39;)          AS id_casa,
+       json_extract(corpo, &#39;$.consumo.valor&#39;) AS valor   -- campo dentro de campo
+FROM bronze_eventos;">SELECT id_evento,
+       json_extract(corpo, &#39;$.casa&#39;)          AS id_casa,
+       json_extract(corpo, &#39;$.consumo.valor&#39;) AS valor   -- campo dentro de campo
+FROM bronze_eventos;</code></pre>
+        <p class="small" data-pt="Campo que não existe vira NULL, sem erro: foi assim que três semanas passaram" data-en="A missing field becomes NULL, with no error: that is how three weeks went by">Campo que não existe vira NULL, sem erro: foi assim que três semanas passaram</p>
+        <p data-pt="Nem toda mudança quebra. Campo novo e opcional não atrapalha quem não o lê. Renomear, tirar um campo ou mudar o tipo quebra. A pior é a mudança de sentido: o campo se chama igual, o tipo é o mesmo, e a unidade passou de litros para metros cúbicos. Nenhum esquema acusa, só um teste de faixa ou uma conversa." data-en="Not every change breaks things. A new optional field does not bother those who do not read it. Renaming, removing a field or changing its type breaks. The worst is a change of meaning: same field name, same type, and the unit went from litres to cubic metres. No schema flags it, only a range test or a conversation.">Nem toda mudança quebra. Campo novo e opcional não atrapalha quem não o lê. Renomear, tirar um campo ou mudar o tipo quebra. A pior é a mudança de sentido: o campo se chama igual, o tipo é o mesmo, e a unidade passou de litros para metros cúbicos. Nenhum esquema acusa, só um teste de faixa ou uma conversa.</p>
+        <p data-pt="Quem produz pode mudar sem quebrar ninguém em três tempos: escreve o campo novo junto com o antigo, espera os leitores passarem para o novo e só então tira o velho. Em inglês, expand and contract." data-en="A producer can change without breaking anyone in three beats: write the new field along with the old one, wait for readers to move, and only then drop the old one. The name is expand and contract.">Quem produz pode mudar sem quebrar ninguém em três tempos: escreve o campo novo junto com o antigo, espera os leitores passarem para o novo e só então tira o velho. Em inglês, expand and contract.</p>
+      </section>
+      <section class="aula-ideia">
+        <h2 data-pt="Quarentena com motivo" data-en="Quarantine with a reason">Quarentena com motivo</h2>
+        <p data-pt="Linha ruim tem três destinos possíveis. Derrubar a carga inteira para por causa de uma linha. Descartar esconde a perda. A quarentena guarda a linha como veio, com o motivo, e deixa a água boa passar." data-en="A bad row has three possible fates. Failing the whole load stops everything because of one row. Dropping it hides the loss. Quarantine keeps the row as it came, with the reason, and lets the good water through.">Linha ruim tem três destinos possíveis. Derrubar a carga inteira para por causa de uma linha. Descartar esconde a perda. A quarentena guarda a linha como veio, com o motivo, e deixa a água boa passar.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 4" data-aria-pt="Exemplo de código 4" data-aria-en="Code example 4"><code data-pt="WITH lido AS (
+  SELECT id_evento, corpo,
+         CASE WHEN json_valid(corpo) THEN json_extract(corpo, &#39;$.casa&#39;) END AS id_casa
+  FROM bronze_eventos
+)
+SELECT *, CASE WHEN NOT json_valid(corpo) THEN &#39;json_invalido&#39;
+               WHEN id_casa IS NULL       THEN &#39;sem_casa&#39; END AS motivo
+FROM lido;" data-en="WITH lido AS (
+  SELECT id_evento, corpo,
+         CASE WHEN json_valid(corpo) THEN json_extract(corpo, &#39;$.casa&#39;) END AS id_casa
+  FROM bronze_eventos
+)
+SELECT *, CASE WHEN NOT json_valid(corpo) THEN &#39;json_invalido&#39;
+               WHEN id_casa IS NULL       THEN &#39;sem_casa&#39; END AS motivo
+FROM lido;">WITH lido AS (
+  SELECT id_evento, corpo,
+         CASE WHEN json_valid(corpo) THEN json_extract(corpo, &#39;$.casa&#39;) END AS id_casa
+  FROM bronze_eventos
+)
+SELECT *, CASE WHEN NOT json_valid(corpo) THEN &#39;json_invalido&#39;
+               WHEN id_casa IS NULL       THEN &#39;sem_casa&#39; END AS motivo
+FROM lido;</code></pre>
+        <p class="small" data-pt="json_extract para com erro em JSON cortado: proteja com json_valid" data-en="json_extract stops with an error on truncated JSON: guard it with json_valid">json_extract para com erro em JSON cortado: proteja com json_valid</p>
+        <p data-pt="Duas regras mantêm a quarentena útil. Ela tem dono e alguém olha o tamanho dela todo dia. E dela se sai: quando a regra é corrigida, a linha é reprocessada a partir do Bronze e deixa a quarentena. Se 40% de um lote cai na quarentena, aí sim pare tudo, porque o problema é da fonte e não de algumas linhas." data-en="Two rules keep quarantine useful. It has an owner and someone checks its size daily. And rows leave it: when the rule is fixed, the row is reprocessed from Bronze and leaves quarantine. If 40% of a batch falls into quarantine, then do stop everything, because the problem is the source and not a few rows.">Duas regras mantêm a quarentena útil. Ela tem dono e alguém olha o tamanho dela todo dia. E dela se sai: quando a regra é corrigida, a linha é reprocessada a partir do Bronze e deixa a quarentena. Se 40% de um lote cai na quarentena, aí sim pare tudo, porque o problema é da fonte e não de algumas linhas.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="O time dos medidores mandou a lista do que quer mudar. Para o nosso Silver, que lê casa e litros, o que acontece com cada mudança?" data-en="The meters team sent a list of planned changes. For our Silver, which reads casa and litros, what does each change do?">O time dos medidores mandou a lista do que quer mudar. Para o nosso Silver, que lê casa e litros, o que acontece com cada mudança?</span></li>
+        <li><span data-pt="Leia as versões 1 e 2 na mesma consulta. Colunas: id_evento, id_casa, litros. Na versão 1 os campos são casa e litros; na 2, id_casa e consumo_litros." data-en="Read versions 1 and 2 in the same query. Columns: id_evento, id_casa, litros. In version 1 the fields are casa and litros; in 2, id_casa and consumo_litros.">Leia as versões 1 e 2 na mesma consulta. Colunas: id_evento, id_casa, litros. Na versão 1 os campos são casa e litros; na 2, id_casa e consumo_litros.</span></li>
+        <li><span data-pt="Separe bronze_eventos: linha boa vai para silver_leituras, ruim vai para quarentena com um motivo só. Na ordem: &#39;json_invalido&#39;, &#39;sem_casa&#39;, &#39;litros_invalido&#39; (vazio, texto ou negativo). O script refaz as duas tabelas." data-en="Split bronze_eventos: good rows go to silver_leituras, bad ones to quarentena with a single reason. In order: &#39;json_invalido&#39;, &#39;sem_casa&#39;, &#39;litros_invalido&#39; (empty, text or negative). The script rebuilds both tables.">Separe bronze_eventos: linha boa vai para silver_leituras, ruim vai para quarentena com um motivo só. Na ordem: &#39;json_invalido&#39;, &#39;sem_casa&#39;, &#39;litros_invalido&#39; (vazio, texto ou negativo). O script refaz as duas tabelas.</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="A versão 3 chegou com unidade: {&quot;consumo&quot;: {&quot;valor&quot;: 1.5, &quot;unidade&quot;: &quot;m3&quot;}}; 1 m3 = 1.000 L. Reescreva a leitura para as três versões e reprocesse o Bronze. Unidade fora de L e m3 vai para &#39;unidade_desconhecida&#39;; versão fora de 1, 2 e 3 vai para &#39;versao_desconhecida&#39;. O que ficou válido sai da quarentena." data-en="Version 3 arrived with a unit: {&quot;consumo&quot;: {&quot;valor&quot;: 1.5, &quot;unidade&quot;: &quot;m3&quot;}}; 1 m3 = 1,000 L. Rewrite the reading for all three versions and reprocess Bronze. Units other than L and m3 go to &#39;unidade_desconhecida&#39;; versions other than 1, 2 and 3 go to &#39;versao_desconhecida&#39;. Whatever became valid leaves quarantine.">A versão 3 chegou com unidade: {&quot;consumo&quot;: {&quot;valor&quot;: 1.5, &quot;unidade&quot;: &quot;m3&quot;}}; 1 m3 = 1.000 L. Reescreva a leitura para as três versões e reprocesse o Bronze. Unidade fora de L e m3 vai para &#39;unidade_desconhecida&#39;; versão fora de 1, 2 e 3 vai para &#39;versao_desconhecida&#39;. O que ficou válido sai da quarentena.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../testes-de-qualidade-de-dados-sql/">← <span data-pt="Testes que pegam" data-en="Tests that catch">Testes que pegam</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../backfill-reprocessamento-idempotente/"><span data-pt="Refazer três dias" data-en="Redo three days">Refazer três dias</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>

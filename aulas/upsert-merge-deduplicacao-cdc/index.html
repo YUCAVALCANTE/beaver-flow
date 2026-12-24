@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Gerado por ferramentas/gerar_paginas.mjs a partir de conteudo/. Não edite à mão. -->
+<title>Upsert, MERGE, deduplicação com ROW_NUMBER e CDC: aula avançada · Beaver.flow</title>
+<meta name="description" content="Deduplicação com janela, upsert que aguenta repetição e o diário de mudanças (CDC).">
+<meta name="theme-color" content="#29463F">
+<link rel="canonical" href="https://yucavalcante.com/beaver-flow/aulas/upsert-merge-deduplicacao-cdc/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Upsert, MERGE, deduplicação com ROW_NUMBER e CDC: aula avançada · Beaver.flow">
+<meta property="og:description" content="Deduplicação com janela, upsert que aguenta repetição e o diário de mudanças (CDC).">
+<meta property="og:url" content="https://yucavalcante.com/beaver-flow/aulas/upsert-merge-deduplicacao-cdc/">
+<meta property="og:image" content="https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/beaver.css">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script src="/code-fauna/js/medicao.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Upsert, MERGE, deduplicação com ROW_NUMBER e CDC: aula avançada",
+  "description": "Deduplicação com janela, upsert que aguenta repetição e o diário de mudanças (CDC).",
+  "url": "https://yucavalcante.com/beaver-flow/aulas/upsert-merge-deduplicacao-cdc/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Avançado",
+  "learningResourceType": "Exercício interativo",
+  "image": "https://yucavalcante.com/beaver-flow/img/og-beaver-flow.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de engenharia de dados grátis e jogando · Beaver.flow",
+    "url": "https://yucavalcante.com/beaver-flow/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body class="pagina-aula">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span><strong>Beaver<span class="ponto-flow">.flow</span></strong></span></a>
+  <nav class="menu" aria-label="Seções"><a href="../../" data-pt="Jogar" data-en="Play">Jogar</a><a href="../../aulas/" data-pt="Aulas" data-en="Lessons">Aulas</a><a href="../../ementa/" data-pt="Ementa" data-en="Syllabus">Ementa</a></nav>
+  <div class="controles"><button type="button" class="b-icone b-idioma" id="b-idioma" aria-label="EN: switch to English">EN</button></div>
+</div></header>
+<main id="principal" class="aula wrap">
+  <header class="aula-cab">
+    <div class="aula-ilha" aria-hidden="true"><svg viewBox="0 0 260 175" class="ilha-svg" aria-hidden="true" focusable="false"><ellipse class="ondula" cx="130" cy="124" rx="122" ry="43" fill="#77B3C7" opacity=".4"/><ellipse class="ondula lenta" cx="130" cy="122" rx="109" ry="37" fill="none" stroke="#D8EEF4" stroke-width="1.8" stroke-dasharray="14 10" opacity=".9"/><g class="ilha-boia"><image href="../../img/maquete/estacao-comportas.webp" width="260" height="175"/></g></svg></div>
+    <div>
+      <p class="placa-sobre"><span data-pt="Nível avançado · Casa das Comportas" data-en="Advanced level · Sluice House">Nível avançado · Casa das Comportas</span></p>
+      <h1 data-pt="Upsert, MERGE, deduplicação com ROW_NUMBER e CDC: aula avançada" data-en="Upsert, MERGE, ROW_NUMBER deduplication and CDC: advanced lesson">Upsert, MERGE, deduplicação com ROW_NUMBER e CDC: aula avançada</h1>
+      <p class="lead" data-pt="Deduplicação com janela, upsert que aguenta repetição e o diário de mudanças (CDC)." data-en="Deduplication with window functions, an upsert that survives repeats and the change log (CDC).">Deduplicação com janela, upsert que aguenta repetição e o diário de mudanças (CDC).</p>
+      <p class="acoes"><a class="btn grande" href="../../#/avancada/sem-duplicar"><span data-pt="Jogar esta missão" data-en="Play this mission">Jogar esta missão</span></a> <a class="btn alt" href="../../#/represa"><span data-pt="Ver a Grande Represa" data-en="See the Great Dam">Ver a Grande Represa</span></a></p>
+      <p class="small" data-pt="No jogo, esta missão abre quando você conclui: Mundo 04 · Layers. Quem já terminou o curso encontra tudo aberto." data-en="In the game, this mission opens when you complete: World 04 · Layers. If you have finished the course, everything is open.">No jogo, esta missão abre quando você conclui: Mundo 04 · Layers. Quem já terminou o curso encontra tudo aberto.</p>
+    </div>
+  </header>
+  <article class="placa-madeira aula-corpo">
+    <h2 class="aula-missao" data-pt="Atualizar sem duplicar" data-en="Update without duplicating">Atualizar sem duplicar</h2>
+      <section class="aula-ideia">
+        <h2 data-pt="Escolher uma por chave, sempre a mesma" data-en="Pick one per key, always the same one">Escolher uma por chave, sempre a mesma</h2>
+        <p data-pt="No Mole.sql você conheceu as funções de janela. Aqui elas viram ferramenta de limpeza: numere as versões de cada chave da melhor para a pior e fique com a número 1." data-en="In Mole.sql you met window functions. Here they become a cleaning tool: number the versions of each key from best to worst and keep number 1.">No Mole.sql você conheceu as funções de janela. Aqui elas viram ferramenta de limpeza: numere as versões de cada chave da melhor para a pior e fique com a número 1.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 1" data-aria-pt="Exemplo de código 1" data-aria-en="Code example 1"><code data-pt="SELECT id_leitura, litros, versao, arquivo,
+       ROW_NUMBER() OVER (
+         PARTITION BY id_leitura           -- um grupo por leitura
+         ORDER BY versao DESC, arquivo DESC -- a melhor primeiro
+       ) AS n
+FROM bronze_leituras;" data-en="SELECT id_leitura, litros, versao, arquivo,
+       ROW_NUMBER() OVER (
+         PARTITION BY id_leitura           -- um grupo por leitura
+         ORDER BY versao DESC, arquivo DESC -- a melhor primeiro
+       ) AS n
+FROM bronze_leituras;">SELECT id_leitura, litros, versao, arquivo,
+       ROW_NUMBER() OVER (
+         PARTITION BY id_leitura           -- um grupo por leitura
+         ORDER BY versao DESC, arquivo DESC -- a melhor primeiro
+       ) AS n
+FROM bronze_leituras;</code></pre>
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela 2" data-aria-pt="Tabela 2" data-aria-en="Table 2"><table class="tabela"><thead><tr><th scope="col" data-pt="id_leitura" data-en="id_leitura">id_leitura</th><th scope="col" data-pt="litros" data-en="litros">litros</th><th scope="col" data-pt="versao" data-en="versao">versao</th><th scope="col" data-pt="arquivo" data-en="arquivo">arquivo</th><th scope="col" data-pt="n" data-en="n">n</th></tr></thead><tbody><tr><td data-pt="L1" data-en="L1">L1</td><td data-pt="120" data-en="120">120</td><td data-pt="1" data-en="1">1</td><td data-pt="b.json" data-en="b.json">b.json</td><td data-pt="1" data-en="1">1</td></tr><tr><td data-pt="L1" data-en="L1">L1</td><td data-pt="120" data-en="120">120</td><td data-pt="1" data-en="1">1</td><td data-pt="a.json" data-en="a.json">a.json</td><td data-pt="2" data-en="2">2</td></tr><tr><td data-pt="L2" data-en="L2">L2</td><td data-pt="90" data-en="90">90</td><td data-pt="2" data-en="2">2</td><td data-pt="b.json" data-en="b.json">b.json</td><td data-pt="1" data-en="1">1</td></tr><tr><td data-pt="L2" data-en="L2">L2</td><td data-pt="900" data-en="900">900</td><td data-pt="1" data-en="1">1</td><td data-pt="a.json" data-en="a.json">a.json</td><td data-pt="2" data-en="2">2</td></tr></tbody></table></div>
+        <p data-pt="Por que dois critérios no ORDER BY? Se duas linhas empatam em versao, o banco pode numerar como quiser, e a escolha muda de uma rodada para a outra. O desempate por uma coluna que nunca empata dentro do grupo deixa o resultado repetível. SELECT DISTINCT não serve aqui: ele só junta linhas idênticas em todas as colunas." data-en="Why two criteria in ORDER BY? If two rows tie on versao, the database may number them however it likes, and the choice changes from one run to the next. Breaking the tie with a column that never ties inside the group makes the result repeatable. SELECT DISTINCT does not work here: it only merges rows identical in every column.">Por que dois critérios no ORDER BY? Se duas linhas empatam em versao, o banco pode numerar como quiser, e a escolha muda de uma rodada para a outra. O desempate por uma coluna que nunca empata dentro do grupo deixa o resultado repetível. SELECT DISTINCT não serve aqui: ele só junta linhas idênticas em todas as colunas.</p>
+      </section>
+      <section class="aula-ideia">
+        <h2 data-pt="Upsert: insere o novo, atualiza o que já existe" data-en="Upsert: insert what is new, update what exists">Upsert: insere o novo, atualiza o que já existe</h2>
+        <p data-pt="Anexar (INSERT puro) duplica quando o lote volta. Apagar tudo e recarregar é caro. O upsert olha a chave: se não existe, insere; se existe, atualiza. No SQLite e no PostgreSQL ele se escreve com ON CONFLICT." data-en="Appending (plain INSERT) duplicates when the batch comes back. Deleting everything and reloading is expensive. The upsert looks at the key: if it does not exist, insert; if it does, update. In SQLite and PostgreSQL it is written with ON CONFLICT.">Anexar (INSERT puro) duplica quando o lote volta. Apagar tudo e recarregar é caro. O upsert olha a chave: se não existe, insere; se existe, atualiza. No SQLite e no PostgreSQL ele se escreve com ON CONFLICT.</p>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 4" data-aria-pt="Exemplo de código 4" data-aria-en="Code example 4"><code data-pt="INSERT INTO casas (id_casa, bairro)
+SELECT id_casa, bairro FROM lote_casas
+WHERE true                      -- o SQLite exige um WHERE aqui
+ON CONFLICT (id_casa) DO UPDATE
+SET bairro = excluded.bairro;   -- excluded = a linha que chegou" data-en="INSERT INTO casas (id_casa, bairro)
+SELECT id_casa, bairro FROM lote_casas
+WHERE true                      -- o SQLite exige um WHERE aqui
+ON CONFLICT (id_casa) DO UPDATE
+SET bairro = excluded.bairro;   -- excluded = a linha que chegou">INSERT INTO casas (id_casa, bairro)
+SELECT id_casa, bairro FROM lote_casas
+WHERE true                      -- o SQLite exige um WHERE aqui
+ON CONFLICT (id_casa) DO UPDATE
+SET bairro = excluded.bairro;   -- excluded = a linha que chegou</code></pre>
+        <pre class="codigo" tabindex="0" role="region" aria-label="Exemplo de código 5" data-aria-pt="Exemplo de código 5" data-aria-en="Code example 5"><code data-pt="MERGE INTO casas AS c
+USING lote_casas AS l ON c.id_casa = l.id_casa
+WHEN MATCHED THEN UPDATE SET bairro = l.bairro
+WHEN NOT MATCHED THEN INSERT (id_casa, bairro) VALUES (l.id_casa, l.bairro);" data-en="MERGE INTO casas AS c
+USING lote_casas AS l ON c.id_casa = l.id_casa
+WHEN MATCHED THEN UPDATE SET bairro = l.bairro
+WHEN NOT MATCHED THEN INSERT (id_casa, bairro) VALUES (l.id_casa, l.bairro);">MERGE INTO casas AS c
+USING lote_casas AS l ON c.id_casa = l.id_casa
+WHEN MATCHED THEN UPDATE SET bairro = l.bairro
+WHEN NOT MATCHED THEN INSERT (id_casa, bairro) VALUES (l.id_casa, l.bairro);</code></pre>
+        <p class="small" data-pt="O mesmo em MERGE, como em BigQuery, Snowflake, Databricks e PostgreSQL 15 ou mais novo" data-en="The same with MERGE, as in BigQuery, Snowflake, Databricks and PostgreSQL 15 or later">O mesmo em MERGE, como em BigQuery, Snowflake, Databricks e PostgreSQL 15 ou mais novo</p>
+        <p data-pt="Quando a mesma chave vem duas vezes no lote, o MERGE costuma parar com erro, e o ON CONFLICT do SQLite fica com a última que passar, sem avisar. Por isso a ordem é sempre a mesma: deduplicar o lote e só depois gravar." data-en="When the same key comes twice in the batch, MERGE usually stops with an error, and SQLite&#39;s ON CONFLICT keeps whichever passes last, without telling you. That is why the order is always the same: deduplicate the batch, then write.">Quando a mesma chave vem duas vezes no lote, o MERGE costuma parar com erro, e o ON CONFLICT do SQLite fica com a última que passar, sem avisar. Por isso a ordem é sempre a mesma: deduplicar o lote e só depois gravar.</p>
+      </section>
+    <section>
+      <h2 data-pt="O que você pratica nesta missão" data-en="What you practise in this mission">O que você pratica nesta missão</h2>
+      <ol class="aula-pratica">
+        <li><span data-pt="Devolva uma linha por leitura (id_leitura, id_casa, litros): vale a maior versao; no empate, o arquivo de nome maior." data-en="Return one row per reading (id_leitura, id_casa, litros): the highest versao wins; on a tie, the file with the greater name.">Devolva uma linha por leitura (id_leitura, id_casa, litros): vale a maior versao; no empate, o arquivo de nome maior.</span></li>
+        <li><span data-pt="O Silver tem 5 leituras (L1 a L5). Chega um lote com L4, L5 e L6, e por engano ele é gravado três vezes seguidas com upsert. Quantas linhas o Silver tem no fim?" data-en="Silver has 5 readings (L1 to L5). A batch arrives with L4, L5 and L6, and by mistake it is written three times in a row with an upsert. How many rows does Silver have at the end?">O Silver tem 5 leituras (L1 a L5). Chega um lote com L4, L5 e L6, e por engano ele é gravado três vezes seguidas com upsert. Quantas linhas o Silver tem no fim?</span></li>
+        <li><span data-pt="Grave o lote no Silver com upsert. O lote pode trazer a mesma leitura mais de uma vez, e um lote velho pode ser entregue depois do novo: versão antiga nunca passa por cima da mais nova." data-en="Write the batch into Silver with an upsert. The batch may bring the same reading more than once, and an old batch may be delivered after the new one: an old version never overwrites a newer one.">Grave o lote no Silver com upsert. O lote pode trazer a mesma leitura mais de uma vez, e um lote velho pode ser entregue depois do novo: versão antiga nunca passa por cima da mais nova.</span></li>
+        <li><b><span data-pt="Quase sem ajuda:" data-en="With almost no help:">Quase sem ajuda:</span></b> <span data-pt="Aplique o diário de mudanças do cadastro (cdc_casas) em silver_casas. op é I, U ou D; lsn é a ordem de confirmação. Exclusão marca apagada = 1 e limpa nome e bairro. O diário inteiro é relido a cada rodada, e pedaços podem chegar atrasados." data-en="Apply the house list change log (cdc_casas) to silver_casas. op is I, U or D; lsn is the commit order. A delete sets apagada = 1 and clears nome and bairro. The whole log is reread on each run, and pieces may arrive late.">Aplique o diário de mudanças do cadastro (cdc_casas) em silver_casas. op é I, U ou D; lsn é a ordem de confirmação. Exclusão marca apagada = 1 e limpa nome e bairro. O diário inteiro é relido a cada rodada, e pedaços podem chegar atrasados.</span></li>
+      </ol>
+      <p class="small" data-pt="O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql." data-en="The code runs in your browser, with nothing to install, and is checked by what it does: repeated loads, late data, defects and crashes halfway. You need basic SQL (SELECT, JOIN and GROUP BY), which Mole.sql teaches.">O código roda no seu navegador, sem instalar nada, e é conferido pelo que faz: carga repetida, dado atrasado, defeito e queda no meio. É preciso saber SQL básico (SELECT, JOIN e GROUP BY), que se aprende no Mole.sql.</p>
+    </section>
+  </article>
+  <nav class="aula-nav" aria-label="Outras aulas">
+    <a class="btn alt" href="../modelagem-dimensional-grao-fato-dimensao/">← <span data-pt="Uma linha é o quê?" data-en="What is one row?">Uma linha é o quê?</span></a>
+    <a class="btn alt" href="../"><span data-pt="Todas as aulas" data-en="All lessons">Todas as aulas</span></a>
+    <a class="btn alt" href="../dimensao-historico-scd-tipo-2/"><span data-pt="A casa mudou de bairro" data-en="The house moved">A casa mudou de bairro</span> →</a>
+  </nav>
+</main>
+<footer class="rodape"><div class="wrap rodape-int">
+  <p><strong>Beaver.flow</strong> <span data-pt="faz parte da" data-en="is part of">faz parte da</span> <a href="/code-fauna/">Code Fauna</a>. Different worlds. Different languages. One journey.</p>
+  <p class="pequeno"><a href="../../ementa/"><span data-pt="Ementa do curso" data-en="Course syllabus">Ementa do curso</span></a> · <a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a> · <a href="https://github.com/YUCAVALCANTE/beaver-flow"><span data-pt="Código no GitHub" data-en="Code on GitHub">Código no GitHub</span></a></p>
+</div></footer>
+<script src="../../js/aula.js"></script>
+</body>
+</html>
