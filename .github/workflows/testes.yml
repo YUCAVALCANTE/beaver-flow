@@ -44,6 +44,7 @@ jobs:
           node testes/jogo.cjs http://localhost:8765/
           node testes/nuvem.mjs http://localhost:8765/
           node testes/aparelhos.mjs http://localhost:8765/
+          node testes/espera.mjs http://localhost:8765/
           node testes/porta.mjs http://localhost:8765/
           node testes/avancado.cjs http://localhost:8765/
 

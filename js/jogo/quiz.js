@@ -1,6 +1,7 @@
 // Beaver.flow: revisão espaçada (caixas de Leitner) e o teste "Já sei um pouco".
 // As perguntas são as escolhas das próprias missões. Na revisão, só entram missões já concluídas;
 // acertar empurra a pergunta para mais longe (1, 3, 7, 16 e 35 dias) e errar a traz de volta.
+import { nomeCurto } from './nomes.js';
 import { tx, L } from './i18n.js';
 import { h, limpar, fala, anunciar, icone } from './ui.js';
 import * as E from './estado.js';
@@ -108,7 +109,7 @@ export function telaDiagnostico(C, raiz) {
       limpar(palco).append(h('section', { class: 'passo passo-fim' }, h('div', { class: 'fim-cena', 'aria-hidden': 'true' }, castorVivo('castor-fim')),
         h('h1', { tabindex: '-1' }, ultimoOk ? L('Rio liberado', 'River opened') : L('Vamos da nascente', 'Let\'s start at the source')),
         h('p', { class: 'fim-exp' }, ultimoOk
-          ? L(`Você mostrou que já conhece até o mundo ${String(ultimoOk).padStart(2, '0')} (${m.nome}). As ilhas até ele estão abertas e o seu próximo passo é o mundo seguinte. Dá para voltar em qualquer uma.`, `You showed you already know up to world ${String(ultimoOk).padStart(2, '0')} (${m.nome}). The islands up to it are open and your next step is the following world. You can go back to any of them.`)
+          ? L(`Você mostrou que já conhece até o mundo ${String(ultimoOk).padStart(2, '0')} (${nomeCurto(m.nome)}). As ilhas até ele estão abertas e o seu próximo passo é o mundo seguinte. Dá para voltar em qualquer uma.`, `You showed you already know up to world ${String(ultimoOk).padStart(2, '0')} (${nomeCurto(m.nome)}). The islands up to it are open and your next step is the following world. You can go back to any of them.`)
           : L('Sem problema: o jogo começa do zero e explica cada ideia. Nada do que você respondeu conta contra você.', 'No problem: the game starts from scratch and explains every idea. Nothing you answered counts against you.'))));
       limpar(barra).append(h('a', { class: 'btn b-principal', href: '#/mapa' }, L('Ver o mapa do rio', 'See the river map')));
       palco.querySelector('h1').focus();

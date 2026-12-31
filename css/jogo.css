@@ -785,3 +785,20 @@ body:not(.carregando) .seo-estatico { display: none; }
 @media (prefers-reduced-motion: reduce) { .comporta-porta, .comporta-agua { transition: none; } }
 .sem-movimento .comporta-porta, .sem-movimento .comporta-agua { transition: none; }
 .pergunta code { font: 700 .88em/1.3 ui-monospace, "Cascadia Code", Consolas, monospace; background: color-mix(in srgb, var(--agua) 22%, transparent); border-radius: 6px; padding: .05em .3em; overflow-wrap: anywhere; }
+.proxima .nome-mundo, .proxima .nome-en { display: inline; }
+.nome-en { font-size: max(.68em, .75rem); font-weight: 500; margin-left: .3em; letter-spacing: 0; text-transform: none; }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/jogo/espera.js) ---------- */
+.oi { position: fixed; z-index: 40; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #FBF4E6; color: #3D2D20; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oi { display: none; } }
+.sem-movimento .oi { display: none; }
+/* enquanto o jogo abre: só o castor da marca, sem a lista de aulas piscando */
+.com-js body.carregando .seo-estatico { display: none; }
+.com-js body.carregando #app { background: url("../img/icone.svg") 50% 38vh / 84px 84px no-repeat; }
+/* no celular, só o diorama cede altura: o botão de começar aparece na primeira tela */
+@media (max-width: 700px) {
+  .heroi-jogo { gap: 6px; padding-top: 6px; }
+  .heroi-jogo .diorama { width: min(100%, calc((100svh - 650px) * 1.43)); min-width: 190px; }
+  .placa-jornada .lead { font-size: .95rem; line-height: 1.4; }
+}
