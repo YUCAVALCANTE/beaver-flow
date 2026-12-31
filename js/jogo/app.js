@@ -6,7 +6,7 @@ import * as E from './estado.js';
 import { abrirMissao } from './missao.js';
 import { telaRevisao, telaDiagnostico, itensDevidos, itensDisponiveis } from './quiz.js';
 import { secaoConquistas } from './conquistas.js';
-import { iniciarConta, botaoConta } from './conta.js';
+import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado } from './certificado.js';
 import { castorFalante, castorVivo } from './mascote.js';
@@ -82,8 +82,8 @@ function abrirAjustes() {
   let confirmar = false;
   const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = L('Tem certeza? Clique de novo para apagar.', 'Are you sure? Click again to delete.'); return; }
-    E.limparProgresso(); anunciar(L('Progresso apagado.', 'Progress deleted.')); fechar(); rota();
-  } }, L('Apagar meu progresso neste aparelho', 'Delete my progress on this device'));
+    E.limparProgresso(usuario()?.id); anunciar(L('Progresso apagado.', 'Progress deleted.')); fechar(); rota();
+  } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : L('Apagar meu progresso neste aparelho', 'Delete my progress on this device'));
   const fechar = () => { dlg.close(); dlg.remove(); document.querySelectorAll('.som-botao').forEach(x => x.dispatchEvent(new Event('repintar'))); voltar?.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, L('Ajustes', 'Settings')), h('button', { class: 'b-icone', type: 'button', 'aria-label': L('Fechar', 'Close'), onclick: () => fechar() }, icone('fechar'))),
@@ -260,6 +260,17 @@ async function iniciar() {
   addEventListener('hashchange', rota);
   rota();
   iniciarMetricas();
-  iniciarConta(() => { montarTopo(); if (!document.body.classList.contains('modo-foco')) rota(); });
+  const aoMudarConta = () => { montarTopo(); if (!document.body.classList.contains('modo-foco')) rota(); };
+  // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.
+  let quem = usuario()?.id;
+  const semAtrapalhar = () => {
+    const trocou = quem !== usuario()?.id, foco = document.activeElement, campos = 'input, textarea, select, [contenteditable="true"]';
+    quem = usuario()?.id;
+    const ocupada = raiz.contains(foco) && (trocou ? foco.matches(campos) : foco !== raiz && !foco.matches('h1'));
+    if (ocupada || (!trocou && (!telaDeConsulta() || raiz.querySelector('input[type="text"], textarea, [contenteditable="true"]')))) { montarTopo(); return; }
+    const y = scrollY; aoMudarConta(); if (!trocou) scrollTo(0, y);
+  };
+  E.quandoVierDeFora(() => { aplicarAjustes(); semAtrapalhar(); });
+  iniciarConta(semAtrapalhar);
 }
 iniciar();
