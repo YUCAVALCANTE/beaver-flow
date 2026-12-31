@@ -1,6 +1,7 @@
 // Beaver.flow: a Grande Represa, o lugar do nível avançado. Rio abaixo do curso, a barragem inteira com as suas seis
 // estações: a cena com as placas em cima e, embaixo, cada estação com as pedras das missões. A ordem é livre.
 // Não mexe no curso: as missões daqui ficam em estado.avancado e não contam para o mapa nem para o certificado.
+import { nomeCurto } from './nomes.js';
 import { tx, L } from './i18n.js';
 import { h, limpar, icone, fala } from './ui.js';
 import * as E from './estado.js';
@@ -11,7 +12,7 @@ import { abrirMissao } from './missao.js';
 
 const dois = n => String(n).padStart(2, '0');
 const TOTAL = AVANCADAS.length;
-const nomeMundo = (C, n) => { const m = C.mundos.find(x => x.n === n); return m.projeto ? L('o projeto final', 'the final project') : L(`o mundo ${dois(n)}, ${m.nome}`, `world ${dois(n)}, ${m.nome}`); };
+const nomeMundo = (C, n) => { const m = C.mundos.find(x => x.n === n); return m.projeto ? L('o projeto final', 'the final project') : L(`o mundo ${dois(n)}, ${nomeCurto(m.nome)}`, `world ${dois(n)}, ${nomeCurto(m.nome)}`); };
 const abertas = C => AVANCADAS.filter(m => avancadaAberta(C, m)).length;
 
 // O que falta para abrir a próxima, em uma frase

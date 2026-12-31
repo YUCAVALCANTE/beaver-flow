@@ -1,5 +1,7 @@
 // Beaver.flow: a missão em tela focada. Um passo por vez, barra de progresso no topo (o canal enchendo)
 // e o botão principal preso embaixo. Dicas em três degraus: uma pergunta, onde olhar e, por fim, a resposta.
+import { nomeCurto } from './nomes.js';
+import { oiDaTela } from './espera.js';
 import { tx, L, cel } from './i18n.js';
 import { h, limpar, fala, anunciar, icone, retrato, papel, tabela } from './ui.js';
 import * as E from './estado.js';
@@ -24,7 +26,7 @@ const extra = x => x.codigo ? h('figure', { class: 'ideia-codigo' }, codigo(tx(x
 export function abrirMissao(C, raiz, id, av = null) {
   const def = av ? av.def : C.missoes[id];
   const mundo = av ? null : mundoDe(C, id);
-  const lugar = av ? `${L('Nível avançado', 'Advanced level')} · ${tx(av.estacao.nome)}` : mundo.projeto ? L('Projeto final', 'Final project') : `${L('Mundo', 'World')} ${String(mundo.n).padStart(2, '0')} · ${mundo.nome}`;
+  const lugar = av ? `${L('Nível avançado', 'Advanced level')} · ${tx(av.estacao.nome)}` : mundo.projeto ? L('Projeto final', 'Final project') : `${L('Mundo', 'World')} ${String(mundo.n).padStart(2, '0')} · ${nomeCurto(mundo.nome)}`;
   const passos = def.passos;
   const reg = E.missao(id);
   const xpAntes = xp(reg);
@@ -37,6 +39,7 @@ export function abrirMissao(C, raiz, id, av = null) {
   const palco = h('main', { class: 'palco', id: 'principal', tabindex: '-1' });
   const barra = h('div', { class: 'barra-acao' });
   limpar(raiz).append(h('div', { class: `tela-missao ${av ? 'avancada' : `mundo-${mundo.n}`}` }, cab, h('div', { class: 'palco-rio' }, palco), margemDoRio(av ? av.estacao.arte : mundo.n), barra));
+  oiDaTela(raiz.firstChild, () => [...raiz.querySelectorAll('.castor-margem .castor-vivo, .palco .castor-vivo')], b => reagir('feliz', b.parentElement));
 
   function mostrar() {
     E.salvarPasso(id, i);

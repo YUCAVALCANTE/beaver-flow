@@ -1,5 +1,6 @@
 // Beaver.flow: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (o rio), #/mapa, #/missao/<id>, #/revisao, #/diagnostico, #/certificado, #/represa (nível avançado), #/avancada/<id>.
+import { nomeDoMundo } from './nomes.js';
 import { tx, L, setLang, getLang, num } from './i18n.js';
 import { h, limpar, anunciar, icone } from './ui.js';
 import * as E from './estado.js';
@@ -137,7 +138,7 @@ function telaInicio() {
     novo ? h('p', { class: 'lead' }, L('A comunidade do rio precisa saber quanta água cada bairro usa, e os números chegam de todo lado. Com o castor Beaver, você constrói o caminho dessa informação: canais, reservatórios e estações que continuam de pé quando algo falha. Não precisa saber programar.', 'The river community needs to know how much water each neighbourhood uses, and the numbers come from everywhere. With Beaver the beaver, you build the path for that information: channels, reservoirs and stations that keep standing when something fails. No programming needed.')) : null,
     prox ? h('div', { class: 'proxima' },
       h('span', { class: 'proxima-ilha', arte: ilhaSVG(m.n) }),
-      h('span', {}, h('small', {}, andamento ? L('Continuar de onde parou', 'Continue where you left off') : m.projeto ? L('Projeto final', 'Final project') : `${L('Mundo', 'World')} ${dois(m.n)} · ${m.nome}`), h('b', {}, tx(def.titulo)), h('span', { class: 'proxima-resumo' }, tx(def.resumo))))
+      h('span', {}, h('small', {}, andamento ? L('Continuar de onde parou', 'Continue where you left off') : m.projeto ? L('Projeto final', 'Final project') : [`${L('Mundo', 'World')} ${dois(m.n)} · `, nomeDoMundo(m.nome)]), h('b', {}, tx(def.titulo)), h('span', { class: 'proxima-resumo' }, tx(def.resumo))))
       : h('p', { class: 'lead' }, L('Você completou o rio inteiro. O certificado está pronto, a revisão mantém tudo fresco e a Grande Represa está aberta logo abaixo.', 'You completed the whole river. Your certificate is ready, review keeps it all fresh and the Great Dam is open just below.')),
     h('div', { class: 'acoes' },
       prox ? h('a', { class: 'btn b-principal grande', href: `#/missao/${prox}` }, novo ? L('Começar a jornada', 'Start the journey') : andamento ? L('Continuar', 'Continue') : L('Próxima missão', 'Next mission'))
@@ -190,7 +191,7 @@ function telaMapa() {
         h('div', { class: 'ilha-arte', 'aria-hidden': 'true', arte: ilhaSVG(m.n) }),
         estado === 'travado' ? h('span', { class: 'neblina', 'aria-hidden': 'true' }) : null,
         h('div', { class: 'ilha-placa' },
-          h('h2', {}, h('span', { class: 'ilha-num' }, m.projeto ? icone('estrela') : dois(m.n)), h('span', {}, m.projeto ? L('Projeto final', 'Final project') : m.nome)),
+          h('h2', {}, h('span', { class: 'ilha-num' }, m.projeto ? icone('estrela') : dois(m.n)), h('span', {}, m.projeto ? L('Projeto final', 'Final project') : nomeDoMundo(m.nome))),
           h('p', { class: 'ilha-comp' }, tx(m.competencia)),
           h('p', { class: `ilha-estado e-${estado}` }, rotEstado),
           pedras)));
