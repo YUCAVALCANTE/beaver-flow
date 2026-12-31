@@ -43,6 +43,7 @@ jobs:
           node testes/e2e.js http://localhost:8765/ementa/
           node testes/jogo.cjs http://localhost:8765/
           node testes/nuvem.mjs http://localhost:8765/
+          node testes/porta.mjs http://localhost:8765/
           node testes/avancado.cjs http://localhost:8765/
 
   acessibilidade:
