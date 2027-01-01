@@ -810,3 +810,11 @@ body:not(.carregando) .seo-estatico { display: none; }
 .marco-anda .castor-vivo { display: block; width: 100%; }
 .castor-vivo { cursor: pointer; }
 @media (max-width: 760px) { .marco-anda, .ilha.dir .marco-anda { width: 78px; left: auto; right: 12%; top: 84px; } }
+
+/* conquista nova: a rodela de tronco rola pela margem, tomba e assenta; uma vez só */
+.fim-selo > :first-child { display: inline-block; animation: tronco-rola 1.05s ease-out 0.35s both; }
+.fim-selo:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.fim-selo:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes tronco-rola { 0% { opacity: 0; transform: translateX(-90px) rotate(-250deg); } 12% { opacity: 1; } 62% { opacity: 1; transform: translateX(5px) rotate(14deg); } 80% { transform: translateX(-2px) rotate(-6deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fim-selo > :first-child { animation: none; } }
+.sem-movimento .fim-selo > :first-child { animation: none; }
