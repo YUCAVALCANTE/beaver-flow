@@ -802,3 +802,11 @@ body:not(.carregando) .seo-estatico { display: none; }
   .heroi-jogo .diorama { width: min(100%, calc((100svh - 650px) * 1.43)); min-width: 190px; }
   .placa-jornada .lead { font-size: .95rem; line-height: 1.4; }
 }
+
+/* o Beaver vai de um mundo para o outro no mapa; clicar nele faz ele falar */
+.ilha:has(> .marco-anda) { z-index: 3; }
+.marco-anda { position: absolute; z-index: 5; pointer-events: none; width: 96px; left: calc(4% + 196px); top: 50%; }
+.ilha.dir .marco-anda { left: auto; right: calc(4% + 196px); }
+.marco-anda .castor-vivo { display: block; width: 100%; }
+.castor-vivo { cursor: pointer; }
+@media (max-width: 760px) { .marco-anda, .ilha.dir .marco-anda { width: 78px; left: auto; right: 12%; top: 84px; } }
