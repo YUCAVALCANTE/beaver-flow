@@ -15,6 +15,8 @@ import { ilhaSVG, desenharRio } from './ilhas.js';
 import { telaRepresa, convite, abrirAvancada } from './represa.js';
 import { encerrar } from './banco.js';
 import { som } from './som.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
+import { andarNoMapa } from './caminho.js';
 import { botaoSom, voltarCF } from './foco.js';
 import { xpTotal, nivelJornada, sequencia, mundoDe, mundoFeito, mundoIniciado, mundoAberto, desbloqueada, proximaMissao, temProgresso } from './jornada.js';
 
@@ -32,9 +34,12 @@ async function carregarConteudo() {
   return { missoes, ordem, mundos: mapa.mundos, atos: mapa.atos, diag: diag.mundos };
 }
 
+// clicar no bicho, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.castor-vivo')) vozDoBicho(); });
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ligarVoz(a.somBicho ?? a.som !== false); // quem já jogava sem som continua sem som
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
@@ -88,7 +93,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); document.querySelectorAll('.som-botao').forEach(x => x.dispatchEvent(new Event('repintar'))); voltar?.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, L('Ajustes', 'Settings')), h('button', { class: 'b-icone', type: 'button', 'aria-label': L('Fechar', 'Close'), onclick: () => fechar() }, icone('fechar'))),
-    caixa(L('Sons', 'Sounds'), a.som !== false, v => E.ajustar('som', v)),
+    caixa(L('Sons do jogo', 'Game sounds'), a.som !== false, v => { E.ajustar('somBicho', vozLigada()); E.ajustar('som', v); }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); ligarVoz(v); vozDoBicho(); }),
     caixa(L('Texto maior', 'Larger text'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(L('Alto contraste', 'High contrast'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(L('Animações', 'Animations'), !document.documentElement.classList.contains('sem-movimento'), v => { E.ajustar('animacoes', v); }),
@@ -187,9 +193,11 @@ function telaMapa() {
         return h('li', {}, lib ? h('a', { class: `pedra${ok ? ' ok' : ''}${id === proximaMissao(C) ? ' atual' : ''}`, href: `#/missao/${id}` }, conteudo)
           : h('span', { class: 'pedra travada' }, conteudo));
       }));
+      const aqui = m.missoes.includes(proximaMissao(C));
       lista.append(h('li', { class: `ilha ${lado++ % 2 ? 'dir' : 'esq'} ${estado}${m.projeto ? ' projeto' : ''}`, 'data-n': String(m.n) },
         h('div', { class: 'ilha-arte', 'aria-hidden': 'true', arte: ilhaSVG(m.n) }),
         estado === 'travado' ? h('span', { class: 'neblina', 'aria-hidden': 'true' }) : null,
+        aqui ? h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, castorVivo()) : null, // quem anda pelo rio até a ilha da vez
         h('div', { class: 'ilha-placa' },
           h('h2', {}, h('span', { class: 'ilha-num' }, m.projeto ? icone('estrela') : dois(m.n)), h('span', {}, m.projeto ? L('Projeto final', 'Final project') : nomeDoMundo(m.nome))),
           h('p', { class: 'ilha-comp' }, tx(m.competencia)),
@@ -215,6 +223,7 @@ function telaMapa() {
   pararCena = () => ro.disconnect();
   const atual = lista.querySelector('.pedra.atual');
   if (atual) requestAnimationFrame(() => atual.closest('.ilha').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.ilha[data-n]')].map(el => ({ id: el.dataset.n, el: el.querySelector('.ilha-arte') })), atual?.closest('.ilha').dataset.n);
 }
 
 // ---------- rotas ----------

@@ -11,6 +11,7 @@ import { codigo, comNomes } from './editor.js';
 import { cabecaFoco, atualizarBarra, margemDoRio } from './foco.js';
 import { castorVivo, reagir } from './mascote.js';
 import { som } from './som.js';
+import { vozDoBicho } from './voz.js';
 import { ev } from './metricas.js';
 import { xp, nivelMissao, mundoDe, proximaMissao, proximaAvancada } from './jornada.js';
 import { idsGanhas, calcularConquistas, seloSVG } from './conquistas.js';
@@ -133,6 +134,7 @@ export function abrirMissao(C, raiz, id, av = null) {
     const r = E.missao(id), ganho = xp(r) - xpAntes, nv = nivelMissao(r);
     const novas = calcularConquistas(C, E.estado()).filter(c => c.ganha && !ganhasAntes.has(c.id));
     if (novas.length) setTimeout(() => som('conquista'), 900);
+    setTimeout(() => { if (palco.querySelector('.passo-fim')) vozDoBicho(); }, 2000); // depois da música, o bicho comemora
     const prox = av ? proximaAvancada(C, id)?.id : proximaMissao(C);
     const nomesNivel = [null, [L('Reconhecer', 'Recognise'), L('Você concluiu vendo alguma resposta. Volte mais tarde sem ela para subir de nível.', 'You finished after seeing an answer. Come back later without it to level up.')],
       [L('Aplicar', 'Apply'), L('Você resolveu as etapas sozinho. Resolva o caso novo sem dica para chegar a Transferir.', 'You solved the steps on your own. Solve the new case without a hint to reach Transfer.')],
