@@ -1,5 +1,6 @@
 // Beaver.flow: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (o rio), #/mapa, #/missao/<id>, #/revisao, #/diagnostico, #/certificado, #/represa (nível avançado), #/avancada/<id>.
+import { aindaFechada } from './cuidados.js';
 import { nomeDoMundo } from './nomes.js';
 import { tx, L, setLang, getLang, num } from './i18n.js';
 import { h, limpar, anunciar, icone, cliqueSeparado } from './ui.js';
@@ -237,7 +238,7 @@ function rota() {
   document.getElementById('topo').hidden = foco;
   marcarMenu();
   if (tela === 'missao' && C.missoes[arg]) {
-    if (!desbloqueada(C, arg)) { location.replace('#/mapa'); return; }
+    if (!desbloqueada(C, arg)) { aindaFechada(); location.replace('#/mapa'); return; }
     document.title = `${tx(C.missoes[arg].titulo)} · Beaver.flow`;
     return abrirMissao(C, raiz, arg);
   }
